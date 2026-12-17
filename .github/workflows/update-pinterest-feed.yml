@@ -1,0 +1,51 @@
+name: Refresh Pinterest RSS Feed
+
+on:
+  schedule:
+    - cron: '10 11 * * *' # 11:10 UTC diario (10 min tras publishAt 11:00Z)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-feed:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate static pinterest/feed.xml from schedule.json
+        run: |
+          node -e '
+            const fs = require("fs");
+            const data = JSON.parse(fs.readFileSync("pinterest/schedule.json", "utf8"));
+            const now = Date.now();
+            const esc = (v) => String(v ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'\''/g,"&apos;");
+            const mime = (f) => /\.jpe?g$/i.test(f) ? "image/jpeg" : /\.webp$/i.test(f) ? "image/webp" : "image/png";
+            const items = (data.pins || [])
+              .filter(p => p && p.id && p.title && p.link && p.imageFile && Date.parse(p.publishAt) <= now)
+              .sort((a, b) => Date.parse(b.publishAt) - Date.parse(a.publishAt))
+              .map(p => {
+                const img = `https://ordentools.com/pinterest/assets/${encodeURIComponent(p.imageFile)}`;
+                const len = p.sizeBytes > 0 ? ` length="${p.sizeBytes}"` : "";
+                return [
+                  "    <item>",
+                  `      <title>${esc(p.title)}</title>`,
+                  `      <link>${esc(p.link)}</link>`,
+                  `      <guid isPermaLink="false">${esc(p.id)}</guid>`,
+                  `      <pubDate>${new Date(p.publishAt).toUTCString()}</pubDate>`,
+                  `      <description>${esc(p.description || p.title)}</description>`,
+                  `      <enclosure url="${esc(img)}" type="${mime(p.imageFile)}"${len} />`,
+                  `      <media:content url="${esc(img)}" medium="image" type="${mime(p.imageFile)}" />`,
+                  "    </item>"
+                ].join("\n");
+              }).join("\n");
+            const c = data.channel || {};
+            const rss = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n    <title>${esc(c.title || "OrdenTools Pinterest Feed")}</title>\n    <link>${esc(c.link || "https://ordentools.com/")}</link>\n    <description>${esc(c.description || "Pines programados de OrdenTools")}</description>\n    <language>${esc(c.language || "es-es")}</language>\n    <atom:link href="https://ordentools.com/pinterest/feed.xml" rel="self" type="application/rss+xml" />\n    <lastBuildDate>${new Date(now).toUTCString()}</lastBuildDate>\n${items}\n  </channel>\n</rss>\n`;
+            fs.writeFileSync("pinterest/feed.xml", rss, "utf8");
+          '
+      - name: Commit feed.xml if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add pinterest/feed.xml
+          git diff --cached --quiet || (git commit -m "chore: refresh pinterest feed.xml" && git push)

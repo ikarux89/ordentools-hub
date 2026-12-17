@@ -1,0 +1,993 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OrdenTools — Local-First Privacy, Compliance &amp; Tax Tools</title>
+  <meta name="description" content="Independent software studio building precision, local-first web tools for PDF redaction, PDF/UA accessibility triage, and Spanish tax planning." />
+  <link rel="canonical" href="https://ordentools.com/" />
+  <meta property="og:title" content="OrdenTools — Precision Local-First Web Tools" />
+  <meta property="og:description" content="Four focused browser utilities for PDF privacy, ADA/EAA compliance, and Spanish tax planning. Zero accounts, zero bloat." />
+  <meta property="og:url" content="https://ordentools.com/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://ordentools.com/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="OrdenTools — Precision Local-First Web Tools" />
+  <meta name="twitter:description" content="Four focused browser utilities for PDF privacy, ADA/EAA compliance, and Spanish tax planning. Zero accounts, zero bloat." />
+  <meta name="twitter:image" content="https://ordentools.com/og-image.jpg" />
+  <meta name="theme-color" content="#FBF8F1" />
+  <meta name="p:domain_verify" content="bb13250a1eb38ccaf41148c33825d8a0" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var q = params.get('lang');
+      var saved = null;
+      try { saved = localStorage.getItem('ordentools_lang'); } catch (e) {}
+      var geo = document.documentElement.getAttribute('data-geo-lang');
+      var lang = null;
+      if (q === 'es' || q === 'en') {
+        lang = q;
+      } else if (saved === 'es' || saved === 'en') {
+        lang = saved;
+      } else if (geo === 'es' || geo === 'en') {
+        lang = geo;
+      } else {
+        var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+        lang = langs.some(function (l) { return String(l).toLowerCase().indexOf('es') === 0; }) ? 'es' : 'en';
+      }
+      document.documentElement.lang = lang;
+      document.documentElement.setAttribute('data-lang', lang);
+    })();
+  </script>
+  <style>
+    :root {
+      --bg: #FBF8F1;
+      --surface: #FFFFFF;
+      --surface-alt: #F2ECE0;
+      --ink: #161614;
+      --muted: #5C584F;
+      --border: #D6CEBE;
+      --border-strong: #161614;
+      --primary: #14532D;
+      --primary-hover: #0F3F22;
+      --primary-tint: #ECFDF3;
+      --accent: #D9532F;
+      --accent-tint: #FFF2ED;
+      --amber: #B45309;
+      --amber-tint: #FEF6E4;
+      --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      --display: "Fraunces", Georgia, "Times New Roman", serif;
+      --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+
+    /* Top studio masthead */
+    .rail {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 2px solid var(--border-strong);
+      background: rgba(251, 248, 241, 0.96);
+      backdrop-filter: blur(8px);
+    }
+    .rail-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 13px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--display);
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+    .brand strong { color: var(--primary); font-weight: 800; }
+
+    .rail-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .rail-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-tint);
+      border: 1px solid #B7E4C7;
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+      display: inline-block;
+    }
+    .rail-mail {
+      color: var(--ink);
+      font-weight: 500;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+    .rail-mail:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Language switcher */
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .lang-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 6px 10px;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .lang-btn:hover {
+      color: var(--ink);
+      background: var(--surface-alt);
+    }
+    .lang-btn.is-active {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    /* Main container */
+    .shell {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px 40px;
+      min-height: calc(100vh - 68px);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 48px 0 36px;
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 32px;
+      align-items: end;
+      border-bottom: 2px solid var(--border-strong);
+    }
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .kicker::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 2px;
+      display: inline-block;
+    }
+    h1 {
+      margin: 0;
+      font-family: var(--display);
+      font-size: clamp(34px, 4.6vw, 56px);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+      max-width: 15ch;
+      font-variation-settings: "SOFT" 45, "WONK" 1;
+    }
+    .hero-side {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .hero-desc {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.58;
+      color: var(--muted);
+    }
+    .spec-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .spec-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .spec-pill span {
+      color: var(--primary);
+    }
+
+    /* Catalogue section */
+    .catalog-section {
+      padding: 32px 0 36px;
+    }
+    .catalog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+    .section-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .section-title {
+      margin: 0;
+      font-family: var(--display);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .section-count {
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    /* Category filter pills */
+    .filters {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .filter-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 7px 13px;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .filter-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--ink);
+    }
+    .filter-btn.is-active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: var(--bg);
+    }
+
+    /* Editorial showcase canvas + asymmetric 12-col rhythm */
+    .catalog-canvas {
+      background: var(--surface-alt);
+      border: 1.5px solid var(--border-strong);
+      border-radius: 2px;
+      padding: 24px;
+    }
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    /* Editorial App Card (no hard drop shadows, varied radii & rhythm) */
+    .app-card {
+      grid-column: span 6;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-top-width: 3px;
+      border-radius: 4px;
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, background-color 0.16s ease;
+      position: relative;
+    }
+    .app-card.card-lead {
+      grid-column: span 7;
+      border-top-color: var(--accent);
+      border-radius: 18px 3px 18px 3px;
+    }
+    .app-card.card-compact {
+      grid-column: span 5;
+      border-top-color: var(--primary);
+      border-radius: 3px 14px 3px 3px;
+    }
+    .app-card.card-tax-a {
+      grid-column: span 5;
+      border-top-color: var(--amber);
+      border-radius: 3px 3px 14px 3px;
+    }
+    .app-card.card-tax-b {
+      grid-column: span 7;
+      border-top-color: var(--primary);
+      border-radius: 3px 18px 3px 18px;
+    }
+    .app-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      background: #FFFDF8;
+      box-shadow: 0 12px 26px -18px rgba(22, 22, 20, 0.34);
+    }
+    .app-card:focus-visible {
+      outline: 2.5px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .app-card.is-hidden {
+      display: none;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .app-icon-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 4px;
+      border: 1.5px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .app-icon-wrap.tone-terracotta { background: var(--accent-tint); color: var(--accent); }
+    .app-icon-wrap.tone-forest { background: var(--primary-tint); color: var(--primary); }
+    .app-icon-wrap.tone-amber { background: var(--amber-tint); color: var(--amber); }
+    .app-icon-wrap.tone-sage { background: #EDF5F0; color: var(--primary); }
+
+    .card-meta-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .cat-badge {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 9px;
+      border-radius: 2px;
+      border: 1px solid currentColor;
+    }
+    .cat-badge.tone-terracotta { color: var(--accent); background: var(--accent-tint); }
+    .cat-badge.tone-forest { color: var(--primary); background: var(--primary-tint); }
+    .cat-badge.tone-amber { color: var(--amber); background: var(--amber-tint); }
+    .cat-badge.tone-sage { color: var(--primary); background: #EDF5F0; }
+
+    .card-head {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .app-title {
+      margin: 0;
+      font-family: var(--display);
+      font-size: 25px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.12;
+      color: var(--ink);
+    }
+    .app-domain {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .app-desc {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .feature-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 2px;
+    }
+    .chip {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 4px 8px;
+    }
+
+    .card-foot {
+      margin-top: auto;
+      padding-top: 16px;
+      border-top: 1px solid #E6DFCE;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .price-tag {
+      font-family: var(--mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .cta-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 3px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .app-card:hover .cta-pill {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--bg);
+    }
+
+    /* Principles — typographic editorial strip (varied rhythm, no boxed cards) */
+    .principles {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 0.95fr;
+      gap: 28px;
+      padding: 8px 0 40px;
+    }
+    .principle {
+      background: transparent;
+      border-top: 1.5px solid var(--border-strong);
+      padding: 18px 4px 0 0;
+    }
+    .principle-id {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .principle h3 {
+      margin: 0 0 8px;
+      font-family: var(--display);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .principle p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    footer {
+      margin-top: auto;
+      padding-top: 20px;
+      border-top: 2px solid var(--border-strong);
+      font-family: var(--mono);
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    footer a {
+      color: var(--ink);
+      border-bottom: 1px solid var(--border);
+    }
+    footer a:hover {
+      border-bottom-color: var(--accent);
+      color: var(--accent);
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 34px 0 28px;
+      }
+      .catalog-grid {
+        grid-template-columns: 1fr;
+      }
+      .app-card,
+      .app-card.card-lead,
+      .app-card.card-compact,
+      .app-card.card-tax-a,
+      .app-card.card-tax-b {
+        grid-column: span 1;
+      }
+      .principles {
+        grid-template-columns: 1fr;
+      }
+      .rail-mail { display: none; }
+    }
+    @media (max-width: 560px) {
+      .rail-inner { padding: 12px 16px; }
+      .shell { padding: 0 16px 32px; }
+      .catalog-canvas { padding: 16px; }
+      .app-card { padding: 18px; }
+      .status-pill { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="rail">
+    <div class="rail-inner">
+      <a class="brand" href="https://ordentools.com/">
+        <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="display:block;flex-shrink:0;"><rect x="2" y="2" width="36" height="36" rx="4" fill="#14532D" stroke="#161614" stroke-width="2.2"/><rect x="10" y="10" width="20" height="20" rx="2" stroke="#FBF8F1" stroke-width="4.2"/><rect x="24" y="8" width="8" height="8" rx="1.5" fill="#D9532F" stroke="#161614" stroke-width="1.5"/></svg>
+        <span>Orden<strong>Tools</strong></span>
+      </a>
+      <div class="rail-right">
+        <div class="rail-meta">
+          <span class="status-pill"><span class="status-dot" aria-hidden="true"></span><span data-i18n="rail_live">4 tools live</span></span>
+          <a class="rail-mail" href="mailto:hola@ordentools.com">hola@ordentools.com</a>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-set-lang="es" aria-pressed="false">ES</button>
+          <button type="button" class="lang-btn" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <section class="hero">
+      <div>
+        <div class="kicker" data-i18n="hero_kicker">Independent Software Studio · 2026–2027</div>
+        <h1 data-i18n="hero_title">Small, sharp web tools.</h1>
+      </div>
+      <div class="hero-side">
+        <p class="hero-desc" data-i18n="hero_desc">
+          Focused browser utilities for PDF privacy, accessibility compliance, and Spanish tax planning. Everything runs cleanly with no accounts, no subscriptions, and no cloud lock-in.
+        </p>
+        <div class="spec-strip">
+          <span class="spec-pill"><span>●</span> <b data-i18n="spec_local">100% Client-side</b></span>
+          <span class="spec-pill"><span>●</span> <b data-i18n="spec_accounts">Zero accounts</b></span>
+          <span class="spec-pill"><span>●</span> <b data-i18n="spec_pricing">Free / One-time</b></span>
+          <span class="spec-pill"><span>●</span> <b data-i18n="spec_cookies">Zero cookies</b></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalog-section" aria-labelledby="catalog-heading">
+      <div class="catalog-header">
+        <div class="section-title-group">
+          <h2 id="catalog-heading" class="section-title" data-i18n="catalog_heading">Applications</h2>
+          <span class="section-count" data-i18n="catalog_sub">Choose a tool to launch</span>
+        </div>
+        <div class="filters" role="group" aria-label="Filter applications">
+          <button type="button" class="filter-btn is-active" data-filter="all" aria-pressed="true" data-i18n="filter_all">All (4)</button>
+          <button type="button" class="filter-btn" data-filter="pdf" aria-pressed="false" data-i18n="filter_pdf">PDF &amp; Privacy (2)</button>
+          <button type="button" class="filter-btn" data-filter="tax" aria-pressed="false" data-i18n="filter_tax">Spain Tax (2)</button>
+        </div>
+      </div>
+
+      <main class="catalog-canvas">
+        <div class="catalog-grid">
+          <!-- Redakto -->
+          <a class="app-card card-lead" data-category="pdf" href="https://redakto.ordentools.com/">
+            <div class="card-top">
+              <div class="app-icon-wrap tone-terracotta" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <rect x="7.5" y="12" width="9" height="3" rx="0.8" fill="currentColor"/>
+                  <line x1="8" y1="18" x2="13" y2="18"/>
+                </svg>
+              </div>
+              <div class="card-meta-top">
+                <span class="cat-badge tone-terracotta" data-i18n="app1_cat">PDF Privacy</span>
+              </div>
+            </div>
+            <div class="card-head">
+              <h3 class="app-title">Redakto</h3>
+              <span class="app-domain">redakto.ordentools.com</span>
+            </div>
+            <p class="app-desc" data-i18n="app1_desc">
+              Permanent PDF &amp; image redaction 100% offline on your device: run locally as a PWA or open the standalone .html app without internet. True pixel-burn sanitization, metadata wipe, and 0-text verification.
+            </p>
+            <div class="feature-chips">
+              <span class="chip" data-i18n="app1_f1">Offline App + PWA</span>
+              <span class="chip" data-i18n="app1_f2">True pixel-burn</span>
+              <span class="chip">EN · ES</span>
+            </div>
+            <div class="card-foot">
+              <span class="price-tag" data-i18n="app1_price">Free + Pro €15</span>
+              <span class="cta-pill" data-i18n="cta_open">Open tool ↗</span>
+            </div>
+          </a>
+
+          <!-- BatchUA -->
+          <a class="app-card card-compact" data-category="pdf" href="https://batchua.ordentools.com/">
+            <div class="card-top">
+              <div class="app-icon-wrap tone-forest" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 11l3 3L22 4"/>
+                  <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                </svg>
+              </div>
+              <div class="card-meta-top">
+                <span class="cat-badge tone-forest" data-i18n="app2_cat">ADA / PDF-UA</span>
+              </div>
+            </div>
+            <div class="card-head">
+              <h3 class="app-title">BatchUA</h3>
+              <span class="app-domain">batchua.ordentools.com</span>
+            </div>
+            <p class="app-desc" data-i18n="app2_desc">
+              Bulk PDF accessibility triage for ADA Title II, WCAG 2.1 AA, and EU EAA. Audit entire folders locally with 0–100 Triage Scores and 1-click metadata Quick-Fix.
+            </p>
+            <div class="feature-chips">
+              <span class="chip" data-i18n="app2_f1">Folder batch audit</span>
+              <span class="chip" data-i18n="app2_f2">0–100 Score</span>
+              <span class="chip">EN · ES</span>
+            </div>
+            <div class="card-foot">
+              <span class="price-tag" data-i18n="app2_price">Free + Pro $39</span>
+              <span class="cta-pill" data-i18n="cta_open">Open tool ↗</span>
+            </div>
+          </a>
+
+          <!-- Autónomos 2027 -->
+          <a class="app-card card-tax-a" data-category="tax" href="https://autonomos.ordentools.com/">
+            <div class="card-top">
+              <div class="app-icon-wrap tone-amber" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="2" width="16" height="20" rx="2"/>
+                  <line x1="8" y1="6" x2="16" y2="6"/>
+                  <line x1="8" y1="11" x2="10" y2="11"/>
+                  <line x1="14" y1="11" x2="16" y2="11"/>
+                  <line x1="8" y1="15" x2="10" y2="15"/>
+                  <line x1="14" y1="15" x2="16" y2="15"/>
+                  <line x1="8" y1="19" x2="16" y2="19"/>
+                </svg>
+              </div>
+              <div class="card-meta-top">
+                <span class="cat-badge tone-amber" data-i18n="app3_cat">Spain Tax</span>
+              </div>
+            </div>
+            <div class="card-head">
+              <h3 class="app-title">Autónomos 2027</h3>
+              <span class="app-domain">autonomos.ordentools.com</span>
+            </div>
+            <p class="app-desc" data-i18n="app3_desc">
+              Spanish self-employed tax simulator: income-based social security, IRPF, VAT, and net monthly take-home pay, with updated guides and a PRO Excel workbook.
+            </p>
+            <div class="feature-chips">
+              <span class="chip" data-i18n="app3_f1">2027 Rules</span>
+              <span class="chip" data-i18n="app3_f2">IRPF · VAT · Quota</span>
+              <span class="chip" data-i18n="app3_f3">Spain · ES</span>
+            </div>
+            <div class="card-foot">
+              <span class="price-tag" data-i18n="app3_price">Free + PRO Excel</span>
+              <span class="cta-pill" data-i18n="cta_open">Open tool ↗</span>
+            </div>
+          </a>
+
+          <!-- PYME / SL 2027 -->
+          <a class="app-card card-tax-b" data-category="tax" href="https://pymes.ordentools.com/">
+            <div class="card-top">
+              <div class="app-icon-wrap tone-sage" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="2"/>
+                  <line x1="12" y1="4" x2="12" y2="20"/>
+                  <path d="M7 10h2"/>
+                  <path d="M7 14h2"/>
+                  <path d="M15 10h2"/>
+                  <path d="M15 14h2"/>
+                </svg>
+              </div>
+              <div class="card-meta-top">
+                <span class="cat-badge tone-sage" data-i18n="app4_cat">Spain SME / SL</span>
+              </div>
+            </div>
+            <div class="card-head">
+              <h3 class="app-title">PYME / SL 2027</h3>
+              <span class="app-domain">pymes.ordentools.com</span>
+            </div>
+            <p class="app-desc" data-i18n="app4_desc">
+              Sole trader vs. Spanish SL (LLC) comparator: corporate tax for micro-SMEs, director salary optimization, and dividend breakdown.
+            </p>
+            <div class="feature-chips">
+              <span class="chip" data-i18n="app4_f1">Sole Trader vs SL</span>
+              <span class="chip" data-i18n="app4_f2">Corporate Tax</span>
+              <span class="chip" data-i18n="app4_f3">Spain · ES</span>
+            </div>
+            <div class="card-foot">
+              <span class="price-tag" data-i18n="app4_price">Free + PRO Excel</span>
+              <span class="cta-pill" data-i18n="cta_open">Open tool ↗</span>
+            </div>
+          </a>
+        </div>
+      </main>
+    </section>
+
+    <section class="principles" aria-label="Studio principles">
+      <div class="principle">
+        <span class="principle-id" data-i18n="p1_id">PRIVACY</span>
+        <h3 data-i18n="p1_title">Files stay on your device</h3>
+        <p data-i18n="p1_desc">Redakto and BatchUA process every byte locally on your device (offline PWA or standalone .html app). No document is ever uploaded to a remote server.</p>
+      </div>
+      <div class="principle">
+        <span class="principle-id" data-i18n="p2_id">FAIR PRICING</span>
+        <h3 data-i18n="p2_title">Pay once, or use free</h3>
+        <p data-i18n="p2_desc">Core calculators and triage tiers are free without signup. Pro unlocks are one-time licenses—never recurring subscriptions.</p>
+      </div>
+      <div class="principle">
+        <span class="principle-id" data-i18n="p3_id">CRAFT</span>
+        <h3 data-i18n="p3_title">Built to finish the job</h3>
+        <p data-i18n="p3_desc">No popups, no bloated dashboards, and no artificial delays. Open the URL, run the calculation or audit, and export.</p>
+      </div>
+    </section>
+
+    <footer>
+      <span data-i18n="footer_copy">&copy; 2026 ORDENTOOLS — INDEPENDENT SOFTWARE STUDIO</span>
+      <span>
+        <span data-i18n="footer_support">Support:</span> <a href="mailto:support@ordentools.com">support@ordentools.com</a>
+        &middot;
+        <span data-i18n="footer_general">General:</span> <a href="mailto:hola@ordentools.com">hola@ordentools.com</a>
+      </span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var COPY = {
+        es: {
+          page_title: 'OrdenTools — Herramientas web rápidas de privacidad, PDF y fiscalidad',
+          page_desc: 'Estudio independiente de software con herramientas locales en el navegador para censura real de PDFs, auditoría de accesibilidad PDF/UA y simuladores fiscales en España.',
+          rail_live: '4 herramientas activas',
+          hero_kicker: 'Estudio independiente de software · 2026–2027',
+          hero_title: 'Herramientas web precisas y sin rodeos.',
+          hero_desc: 'Utilidades directas en tu navegador para privacidad en PDF, accesibilidad documental y planificación fiscal en España. Sin cuentas, sin suscripciones y sin subir tus archivos a la nube.',
+          spec_local: '100% en tu navegador',
+          spec_accounts: 'Sin registro',
+          spec_pricing: 'Gratis / Pago único',
+          spec_cookies: 'Cero cookies',
+          catalog_heading: 'Aplicaciones',
+          catalog_sub: 'Elige una herramienta para abrirla',
+          filter_all: 'Todas (4)',
+          filter_pdf: 'PDF y Privacidad (2)',
+          filter_tax: 'Fiscalidad España (2)',
+          app1_cat: 'Privacidad PDF',
+          app1_desc: 'Censura permanente de PDFs e imágenes 100 % offline en local: úsalo en web/PWA o descarga la app .html autocontenida sin internet. Quemado real de píxeles, borrado de metadatos y verificación de 0 texto recuperable.',
+          app1_f1: 'App offline + PWA',
+          app1_f2: 'Borrado real',
+          app1_price: 'Gratis + Pro 15 €',
+          app2_cat: 'Accesibilidad PDF',
+          app2_desc: 'Triaje masivo de accesibilidad PDF para ADA Title II, WCAG 2.1 AA y EAA europea. Audita carpetas enteras en local con puntuación 0–100 y corrección rápida en 1 clic.',
+          app2_f1: 'Auditoría por carpetas',
+          app2_f2: 'Puntuación 0–100',
+          app2_price: 'Gratis + Pro 39 $',
+          app3_cat: 'Fiscalidad España',
+          app3_desc: 'Simulador fiscal de autónomos en España: cuota por ingresos reales, IRPF, IVA y sueldo neto mensual, con guías actualizadas y plantilla Excel PRO.',
+          app3_f1: 'Reglas 2027',
+          app3_f2: 'IRPF · IVA · Cuota',
+          app3_f3: 'España · ES',
+          app3_price: 'Gratis + Pro 24 €',
+          app4_cat: 'Empresas / SL',
+          app4_desc: 'Comparador Autónomo vs. Sociedad Limitada (SL): Impuesto de Sociedades para micropymes, retribución del administrador y reparto de dividendos.',
+          app4_f1: 'Autónomo vs SL',
+          app4_f2: 'Impuesto Sociedades',
+          app4_f3: 'España · ES',
+          app4_price: 'Gratis + Pro 39 €',
+          cta_open: 'Abrir app ↗',
+          p1_id: 'PRIVACIDAD',
+          p1_title: 'Tus archivos no salen de tu equipo',
+          p1_desc: 'Redakto y BatchUA procesan cada byte en local en tu equipo (web offline o app .html descargable). Ningún documento se sube jamás a un servidor externo.',
+          p2_id: 'PRECIO JUSTO',
+          p2_title: 'Pago único o uso gratuito',
+          p2_desc: 'Las calculadoras base y el triaje inicial son gratis y sin registro. Las versiones Pro son licencias de pago único, nunca suscripciones.',
+          p3_id: 'OFICIO',
+          p3_title: 'Hechas para terminar el trabajo',
+          p3_desc: 'Sin popups molestos, sin paneles sobrecargados ni esperas artificiales. Abres la URL, haces el cálculo o la auditoría y exportas.',
+          footer_copy: '© 2026 ORDENTOOLS — ESTUDIO INDEPENDIENTE DE SOFTWARE',
+          footer_support: 'Soporte:',
+          footer_general: 'General:'
+        },
+        en: {
+          page_title: 'OrdenTools — Local-First Privacy, Compliance & Tax Tools',
+          page_desc: 'Independent software studio building precision, local-first web tools for PDF redaction, PDF/UA accessibility triage, and Spanish tax planning.',
+          rail_live: '4 tools live',
+          hero_kicker: 'Independent Software Studio · 2026–2027',
+          hero_title: 'Small, sharp web tools.',
+          hero_desc: 'Focused browser utilities for PDF privacy, accessibility compliance, and Spanish tax planning. Everything runs cleanly with no accounts, no subscriptions, and no cloud lock-in.',
+          spec_local: '100% Client-side',
+          spec_accounts: 'Zero accounts',
+          spec_pricing: 'Free / One-time',
+          spec_cookies: 'Zero cookies',
+          catalog_heading: 'Applications',
+          catalog_sub: 'Choose a tool to launch',
+          filter_all: 'All (4)',
+          filter_pdf: 'PDF & Privacy (2)',
+          filter_tax: 'Spain Tax (2)',
+          app1_cat: 'PDF Privacy',
+          app1_desc: 'Permanent PDF & image redaction 100% offline on your device: run locally as a PWA or open the standalone .html app without internet. True pixel-burn sanitization, metadata wipe, and 0-text verification.',
+          app1_f1: 'Offline App + PWA',
+          app1_f2: 'True pixel-burn',
+          app1_price: 'Free + Pro €15',
+          app2_cat: 'ADA / PDF-UA',
+          app2_desc: 'Bulk PDF accessibility triage for ADA Title II, WCAG 2.1 AA, and EU EAA. Audit entire folders locally with 0–100 Triage Scores and 1-click metadata Quick-Fix.',
+          app2_f1: 'Folder batch audit',
+          app2_f2: '0–100 Score',
+          app2_price: 'Free + Pro $39',
+          app3_cat: 'Spain Tax',
+          app3_desc: 'Spanish self-employed tax simulator: income-based social security, IRPF, VAT, and net monthly take-home pay, with updated guides and a PRO Excel workbook.',
+          app3_f1: '2027 Rules',
+          app3_f2: 'IRPF · VAT · Quota',
+          app3_f3: 'Spain · ES',
+          app3_price: 'Free + Pro €24',
+          app4_cat: 'Spain SME / SL',
+          app4_desc: 'Sole trader vs. Spanish SL (LLC) comparator: corporate tax for micro-SMEs, director salary optimization, and dividend breakdown.',
+          app4_f1: 'Sole Trader vs SL',
+          app4_f2: 'Corporate Tax',
+          app4_f3: 'Spain · ES',
+          app4_price: 'Free + Pro €39',
+          cta_open: 'Open tool ↗',
+          p1_id: 'PRIVACY',
+          p1_title: 'Files stay on your device',
+          p1_desc: 'Redakto and BatchUA process every byte locally on your device (offline PWA or standalone .html app). No document is ever uploaded to a remote server.',
+          p2_id: 'FAIR PRICING',
+          p2_title: 'Pay once, or use free',
+          p2_desc: 'Core calculators and triage tiers are free without signup. Pro unlocks are one-time licenses—never recurring subscriptions.',
+          p3_id: 'CRAFT',
+          p3_title: 'Built to finish the job',
+          p3_desc: 'No popups, no bloated dashboards, and no artificial delays. Open the URL, run the calculation or audit, and export.',
+          footer_copy: '© 2026 ORDENTOOLS — INDEPENDENT SOFTWARE STUDIO',
+          footer_support: 'Support:',
+          footer_general: 'General:'
+        }
+      };
+
+      function applyLang(lang, persist) {
+        var dict = COPY[lang] || COPY.en;
+        document.documentElement.lang = lang;
+        document.documentElement.setAttribute('data-lang', lang);
+        document.title = dict.page_title;
+        var metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc) metaDesc.setAttribute('content', dict.page_desc);
+
+        var nodes = document.querySelectorAll('[data-i18n]');
+        for (var i = 0; i < nodes.length; i++) {
+          var key = nodes[i].getAttribute('data-i18n');
+          if (dict[key] !== undefined) {
+            nodes[i].textContent = dict[key];
+          }
+        }
+
+        var btns = document.querySelectorAll('[data-set-lang]');
+        for (var j = 0; j < btns.length; j++) {
+          var isActive = btns[j].getAttribute('data-set-lang') === lang;
+          btns[j].classList.toggle('is-active', isActive);
+          btns[j].setAttribute('aria-pressed', isActive ? 'true' : 'false');
+        }
+
+        if (persist) {
+          try { localStorage.setItem('ordentools_lang', lang); } catch (e) {}
+          document.cookie = 'ot_lang=' + lang + '; Path=/; Max-Age=31536000; SameSite=Lax';
+        }
+      }
+
+      var initialLang = document.documentElement.getAttribute('data-lang') || 'en';
+      applyLang(initialLang, false);
+
+      var langBtns = document.querySelectorAll('[data-set-lang]');
+      for (var i = 0; i < langBtns.length; i++) {
+        langBtns[i].addEventListener('click', function () {
+          applyLang(this.getAttribute('data-set-lang'), true);
+        });
+      }
+
+      var filterBtns = document.querySelectorAll('[data-filter]');
+      var cards = document.querySelectorAll('.app-card');
+      for (var k = 0; k < filterBtns.length; k++) {
+        filterBtns[k].addEventListener('click', function () {
+          var target = this.getAttribute('data-filter');
+          for (var m = 0; m < filterBtns.length; m++) {
+            var active = filterBtns[m] === this;
+            filterBtns[m].classList.toggle('is-active', active);
+            filterBtns[m].setAttribute('aria-pressed', active ? 'true' : 'false');
+          }
+          for (var c = 0; c < cards.length; c++) {
+            var show = target === 'all' || cards[c].getAttribute('data-category') === target;
+            cards[c].classList.toggle('is-hidden', !show);
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

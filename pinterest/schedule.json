@@ -1,0 +1,63 @@
+{
+  "channel": {
+    "title": "OrdenTools — Herramientas Offline y Fiscalidad España 2027",
+    "link": "https://ordentools.com/",
+    "description": "Pines programados de OrdenTools (Redakto ES, Autónomos 2027 y PYME / SL 2027). 100 % en español.",
+    "language": "es-es",
+    "defaultBoard": "Herramientas Autónomos y PYMES España 2027"
+  },
+  "pins": [
+    {
+      "id": "pin-2026-12-18-redakto-dni",
+      "publishAt": "2026-12-18T11:00:00Z",
+      "board": "Plantillas Excel Autónomos España 2027",
+      "boardId": "221450575366575536",
+      "title": "Cómo tachar datos en PDF y proteger tu DNI 100 % offline (0 texto oculto)",
+      "description": "Tachar un PDF con un recuadro negro NO borra el texto debajo. Con Redakto todo ocurre 100 % offline en tu navegador: quema cada censura en píxeles, limpia metadatos y verifica 0 caracteres extraíbles. Pruébalo gratis sin registro en redakto.ordentools.com/es/",
+      "link": "https://redakto.ordentools.com/es/proteger-dni-online/",
+      "imageFile": "pin_01_redakto_antes_despues_es.png",
+      "sizeBytes": 368977,
+      "altText": "Comparativa antes y después de censurar un DNI en PDF de forma irreversible 100 % offline con Redakto",
+      "keywords": "privacidad,dni,pdf,autonomos,ciberseguridad,herramientas gratis,ordentools"
+    },
+    {
+      "id": "pin-2026-12-20-autonomos-2027",
+      "publishAt": "2026-12-20T11:00:00Z",
+      "board": "Plantillas Excel Autónomos España 2027",
+      "boardId": "",
+      "title": "Calculadora Autónomos España 2027 + Plantilla Excel (303, 130 y Tramos RETA)",
+      "description": "Calcula al instante tu Modelo 303 (IVA), Modelo 130 (IRPF), los 15 tramos RETA 2027 (con MEI 1 %) y tu neto real sin registrarte ni pagar cuotas mensuales. Calculadora gratis en autonomos.ordentools.com",
+      "link": "https://autonomos.ordentools.com/",
+      "imageFile": "pin_02_autonomos_2027_es.png",
+      "sizeBytes": 498642,
+      "altText": "Calculadora gratuita para autónomos en España 2027 con tramos RETA, IVA 303 e IRPF 130",
+      "keywords": "autonomos,autonomos espana,hacienda,modelo 303,modelo 130,fiscalidad 2027,ordentools"
+    },
+    {
+      "id": "pin-2026-12-22-pymes-sl-2027",
+      "publishAt": "2026-12-22T11:00:00Z",
+      "board": "Plantillas Excel Autónomos España 2027",
+      "boardId": "",
+      "title": "Autónomo vs SL en España 2027: Simulador gratis + Excel Hucha Fiscal y EBITDA",
+      "description": "¿Seguir como autónomo o montar una Sociedad Limitada en 2027? Compáralo con tus propios números: Impuesto de Sociedades micropymes (17 % / 20 %), hucha fiscal mensual, EBITDA y tesorería a 12 meses. Simulador gratis en pymes.ordentools.com",
+      "link": "https://pymes.ordentools.com/",
+      "imageFile": "pin_03_pymes_sl_2027_es.png",
+      "sizeBytes": 638327,
+      "altText": "Simulador comparativo Autónomo vs Sociedad Limitada en España 2027 con tipos de Impuesto de Sociedades",
+      "keywords": "pymes,sociedad limitada,autonomo vs sl,emprender espana,impuesto de sociedades,finanzas pymes,ordentools"
+    },
+    {
+      "id": "pin-2026-12-13-hub-ordentools",
+      "publishAt": "2026-12-13T00:00:00Z",
+      "board": "Plantillas Excel Autónomos España 2027",
+      "boardId": "221450575366575536",
+      "title": "OrdenTools: Calculadoras gratis 2027 y herramientas 100 % offline sin suscripciones",
+      "description": "Accede gratis al hub de herramientas offline para autónomos y pymes en España: Calculadora Autónomos 2027, Simulador Autónomo vs SL y Redakto para censurar PDF y DNI sin subir archivos a la nube.",
+      "link": "https://ordentools.com/",
+      "imageFile": "pin_03_autonomo_vs_sl_2027.png",
+      "sizeBytes": 502031,
+      "altText": "Infografía comparativa Autónomo vs SL 2027 y enlace al hub gratuito OrdenTools",
+      "keywords": "ordentools,autonomos 2027,pymes espana,herramientas gratis,excel fiscalidad"
+    }
+  ]
+}
