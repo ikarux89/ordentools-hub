@@ -3,6 +3,11 @@ name: Refresh Pinterest RSS Feed
 on:
   schedule:
     - cron: '10 11 * * *' # 11:10 UTC diario (10 min tras publishAt 11:00Z)
+    - cron: '45 11 * * *' # Respaldo 11:45 UTC ante jitter de cola de GitHub Actions
+  push:
+    branches: [main]
+    paths:
+      - 'pinterest/schedule.json'
   workflow_dispatch:
 
 permissions:
@@ -13,7 +18,78 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Validate schedule.json (JSON_OK, UTC, forbidden strings, assets)
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            let data;
+            try {
+              data = JSON.parse(fs.readFileSync("pinterest/schedule.json", "utf8"));
+            } catch (err) {
+              console.error("[FAIL] JSON_ERROR:", err.message);
+              process.exit(1);
+            }
+            console.log("JSON_OK");
+            const errors = [];
+            const utcRe = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
+            const forbidden = [
+              { label: "showmesheets", re: /showmesheets/i },
+              { label: ".pages.dev", re: /\.pages\.dev/i },
+              { label: "en tu navegador", re: /en tu navegador/i }
+            ];
+            const checkForbidden = (ctx, val) => {
+              const s = String(val ?? "");
+              for (const rule of forbidden) {
+                if (rule.re.test(s)) {
+                  errors.push(`${ctx}: contiene texto prohibido "${rule.label}"`);
+                }
+              }
+            };
+            const ch = data.channel || {};
+            checkForbidden("channel.title", ch.title);
+            checkForbidden("channel.link", ch.link);
+            checkForbidden("channel.description", ch.description);
+
+            const pins = Array.isArray(data.pins) ? data.pins : [];
+            if (pins.length === 0) errors.push("pins[] esta vacio");
+            const seenIds = new Set();
+            for (const p of pins) {
+              const id = p?.id || "<sin-id>";
+              if (!p?.id) errors.push("Pin sin id");
+              else if (seenIds.has(p.id)) errors.push(`ID duplicado: ${p.id}`);
+              else seenIds.add(p.id);
+
+              if (!p?.publishAt || !utcRe.test(p.publishAt) || Number.isNaN(Date.parse(p.publishAt))) {
+                errors.push(`${id}: publishAt debe ser ISO-8601 UTC estricto (YYYY-MM-DDTHH:MM:SSZ), recibido "${p?.publishAt}"`);
+              }
+              if (!p?.title || p.title.length > 100) {
+                errors.push(`${id}: title ausente o >100 chars`);
+              }
+              if (p?.description && p.description.length > 500) {
+                errors.push(`${id}: description >500 chars`);
+              }
+              if (!p?.link || !/^https:\/\//.test(p.link)) {
+                errors.push(`${id}: link invalido (debe iniciar con https://)`);
+              }
+              const assetPath = path.join("pinterest", "assets", p?.imageFile || "");
+              if (!p?.imageFile || !fs.existsSync(assetPath)) {
+                errors.push(`${id}: falta asset ${assetPath}`);
+              }
+              for (const field of ["title", "description", "link", "altText", "keywords"]) {
+                checkForbidden(`${id}.${field}`, p?.[field]);
+              }
+            }
+            if (errors.length > 0) {
+              console.error("[FAIL] Validacion preventiva fallida:\n - " + errors.join("\n - "));
+              process.exit(1);
+            }
+            console.log(`[OK] ${pins.length} pines validados (UTC estricto, 0 textos prohibidos, assets presentes).`);
+          '
+
       - name: Generate static pinterest/feed.xml from schedule.json
+        id: gen
         run: |
           node -e '
             const fs = require("fs");
@@ -21,31 +97,95 @@ jobs:
             const now = Date.now();
             const esc = (v) => String(v ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'\''/g,"&apos;");
             const mime = (f) => /\.jpe?g$/i.test(f) ? "image/jpeg" : /\.webp$/i.test(f) ? "image/webp" : "image/png";
-            const items = (data.pins || [])
+            const duePins = (data.pins || [])
               .filter(p => p && p.id && p.title && p.link && p.imageFile && Date.parse(p.publishAt) <= now)
-              .sort((a, b) => Date.parse(b.publishAt) - Date.parse(a.publishAt))
-              .map(p => {
-                const img = `https://ordentools.com/pinterest/assets/${encodeURIComponent(p.imageFile)}`;
-                const len = p.sizeBytes > 0 ? ` length="${p.sizeBytes}"` : "";
-                return [
-                  "    <item>",
-                  `      <title>${esc(p.title)}</title>`,
-                  `      <link>${esc(p.link)}</link>`,
-                  `      <guid isPermaLink="false">${esc(p.id)}</guid>`,
-                  `      <pubDate>${new Date(p.publishAt).toUTCString()}</pubDate>`,
-                  `      <description>${esc(p.description || p.title)}</description>`,
-                  `      <enclosure url="${esc(img)}" type="${mime(p.imageFile)}"${len} />`,
-                  `      <media:content url="${esc(img)}" medium="image" type="${mime(p.imageFile)}" />`,
-                  "    </item>"
-                ].join("\n");
-              }).join("\n");
+              .sort((a, b) => Date.parse(b.publishAt) - Date.parse(a.publishAt));
+            const items = duePins.map(p => {
+              const img = `https://ordentools.com/pinterest/assets/${encodeURIComponent(p.imageFile)}`;
+              const len = p.sizeBytes > 0 ? ` length="${p.sizeBytes}"` : "";
+              return [
+                "    <item>",
+                `      <title>${esc(p.title)}</title>`,
+                `      <link>${esc(p.link)}</link>`,
+                `      <guid isPermaLink="false">${esc(p.id)}</guid>`,
+                `      <pubDate>${new Date(p.publishAt).toUTCString()}</pubDate>`,
+                `      <description>${esc(p.description || p.title)}</description>`,
+                `      <enclosure url="${esc(img)}" type="${mime(p.imageFile)}"${len} />`,
+                `      <media:content url="${esc(img)}" medium="image" type="${mime(p.imageFile)}" />`,
+                "    </item>"
+              ].join("\n");
+            }).join("\n");
             const c = data.channel || {};
-            const rss = `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n    <title>${esc(c.title || "OrdenTools Pinterest Feed")}</title>\n    <link>${esc(c.link || "https://ordentools.com/")}</link>\n    <description>${esc(c.description || "Pines programados de OrdenTools")}</description>\n    <language>${esc(c.language || "es-es")}</language>\n    <atom:link href="https://ordentools.com/pinterest/feed.xml" rel="self" type="application/rss+xml" />\n    <lastBuildDate>${new Date(now).toUTCString()}</lastBuildDate>\n${items}\n  </channel>\n</rss>\n`;
-            fs.writeFileSync("pinterest/feed.xml", rss, "utf8");
+            const buildRss = (buildDate) => `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom">\n  <channel>\n    <title>${esc(c.title || "OrdenTools Pinterest Feed")}</title>\n    <link>${esc(c.link || "https://ordentools.com/")}</link>\n    <description>${esc(c.description || "Pines programados de OrdenTools")}</description>\n    <language>${esc(c.language || "es-es")}</language>\n    <atom:link href="https://ordentools.com/pinterest/feed.xml" rel="self" type="application/rss+xml" />\n    <lastBuildDate>${buildDate}</lastBuildDate>\n${items}\n  </channel>\n</rss>\n`;
+            const stripDate = (s) => s.replace(/<lastBuildDate>[^<]*<\/lastBuildDate>/, "<lastBuildDate>__IGNORED__</lastBuildDate>");
+            const prev = fs.existsSync("pinterest/feed.xml") ? fs.readFileSync("pinterest/feed.xml", "utf8") : "";
+            const next = buildRss(new Date(now).toUTCString());
+            if (stripDate(prev) !== stripDate(next)) {
+              fs.writeFileSync("pinterest/feed.xml", next, "utf8");
+              console.log(`[OK] feed.xml actualizado con ${duePins.length} items activos: ${duePins.map(p => p.id).join(", ")}`);
+            } else {
+              console.log(`[OK] feed.xml sin cambios funcionales (${duePins.length} items activos).`);
+            }
           '
+
       - name: Commit feed.xml if changed
+        id: commit
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add pinterest/feed.xml
-          git diff --cached --quiet || (git commit -m "chore: refresh pinterest feed.xml" && git push)
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "chore: refresh pinterest feed.xml"
+            git push
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Post-deploy verification (live feed.xml HTTP 200 + due pins)
+        run: |
+          node -e '
+            const fs = require("fs");
+            const data = JSON.parse(fs.readFileSync("pinterest/schedule.json", "utf8"));
+            const now = Date.now();
+            const escAmp = (v) => String(v ?? "").replace(/&/g, "&amp;");
+            const due = (data.pins || []).filter(p => p && p.id && Date.parse(p.publishAt) <= now);
+            const changed = process.env.FEED_CHANGED === "true";
+            const maxAttempts = changed ? 12 : 2;
+            const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+            (async () => {
+              let lastErr = "";
+              for (let i = 1; i <= maxAttempts; i++) {
+                if (i > 1) await sleep(10000);
+                const url = `https://ordentools.com/pinterest/feed.xml?cb=${Date.now()}`;
+                const res = await fetch(url, { headers: { "Cache-Control": "no-cache" } });
+                if (res.status !== 200) {
+                  lastErr = `HTTP ${res.status}`;
+                  continue;
+                }
+                const xml = await res.text();
+                if (/showmesheets|\.pages\.dev|en tu navegador/i.test(xml)) {
+                  console.error("[FAIL] feed.xml en vivo contiene texto prohibido.");
+                  process.exit(1);
+                }
+                const missing = [];
+                for (const p of due) {
+                  if (!xml.includes(`<guid isPermaLink="false">${p.id}</guid>`)) {
+                    missing.push(`guid:${p.id}`);
+                  }
+                  if (!xml.includes(`<link>${escAmp(p.link)}</link>`)) {
+                    missing.push(`link:${p.id}`);
+                  }
+                }
+                if (missing.length === 0) {
+                  console.log(`[OK] Post-deploy PASS (intento ${i}/${maxAttempts}): HTTP 200, ${due.length}/${due.length} pines activos verificados en live feed.xml.`);
+                  process.exit(0);
+                }
+                lastErr = `Faltan en live feed.xml: ${missing.join(", ")}`;
+              }
+              console.error(`[FAIL] Post-deploy timeout tras ${maxAttempts} intentos: ${lastErr}`);
+              process.exit(1);
+            })();
+          '
+        env:
+          FEED_CHANGED: ${{ steps.commit.outputs.changed }}
