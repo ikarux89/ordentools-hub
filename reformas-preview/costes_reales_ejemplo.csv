@@ -1,0 +1,6 @@
+cost_id;date;item_id;change_id;cost_type;supplier_or_worker;description;qty;unit;amount_net;vat_rate;deductible_pct
+C-101;2027-01-17;P-01;;maquinaria;Contenedores Sur SL;Alquiler contenedor escombros y tasa vertedero;1;pa;245.00;0.21;1.0
+C-102;2027-01-20;P-02;EXT-01;material;Saneamientos Ibérica;Válvulas termostáticas y codos extra radiador toallero;1;pa;185.00;0.21;1.0
+C-103;2027-01-22;P-03;;material;Cerámicas Levante;Reposición 4 m2 porcelánico rectificado + junta epoxi;4;m2;290.00;0.21;1.0
+C-104;2027-01-23;P-03;;mano_obra;Oficial 1ª (14 h);Colocación alicatado y rejuntado epoxi;14;h;560.00;0.00;1.0
+C-105;2027-01-24;P-02;;subcontrata;Fontanería Norte SL;Prueba estanqueidad y sellado plato de ducha;1;pa;260.00;0.21;1.0

@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /reformas-preview/
 
 Sitemap: https://ordentools.com/sitemap.xml

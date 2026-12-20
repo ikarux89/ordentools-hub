@@ -1,0 +1,5059 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>OrdenTools · Suite Reformas + Flip vs. Alquiler (Preview privada)</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+/* OrdenTools — Warm Studio Design System */
+:root {
+  --paper: #F4F5F7;
+  --paper-alt: #E9ECEF;
+  --surface: #FFFFFF;
+  --ink: #111315;
+  --ink-soft: #343A40;
+  --ink-muted: #4E555E;
+  --rule: #CBD2D9;
+  --rule-strong: #111315;
+  --forest: #14532D;
+  --forest-hover: #0F3F22;
+  --forest-tint: #ECFDF3;
+  --forest-border: #86EFAC;
+  --ochre: #D9532F;
+  --ochre-tint: #FFF2ED;
+  --ochre-border: #F5B8A6;
+  --slate-tint: #E9ECEF;
+  --shadow-hard: 3px 3px 0 #111315;
+  --font-serif: 'Archivo', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+.container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+/* Topbar — Warm Studio masthead with prominent logo */
+.topbar {
+  background: var(--paper);
+  border-bottom: 2px solid var(--rule-strong);
+  position: sticky; top: 0; z-index: 50;
+}
+.topbar-inner {
+  display: flex; align-items: center; justify-content: space-between; height: 74px;
+}
+.brand {
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  display: flex; align-items: center; gap: 12px;
+}
+.brand strong { color: var(--forest); font-weight: 800; }
+.brand-dot {
+  width: 8px; height: 8px; border-radius: 2px; background: var(--ochre);
+}
+.top-actions { display: flex; align-items: center; gap: 22px; }
+.nav-link {
+  color: var(--ink-soft); text-decoration: none; font-size: 0.9rem; font-weight: 500;
+  transition: color 0.15s;
+}
+.nav-link:hover { color: var(--ink); }
+
+/* Buttons — restrained, tactile, no plastic gradients */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 10px 18px; border-radius: 6px; font-weight: 600; font-size: 0.9rem;
+  text-decoration: none; cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  border: 1px solid transparent;
+}
+.btn-sm { padding: 7px 14px; font-size: 0.84rem; }
+.btn-lg { padding: 13px 22px; font-size: 0.94rem; }
+.btn-emerald { background: var(--forest); color: #FFFFFF; border-color: var(--forest); }
+.btn-emerald:hover { background: var(--forest-hover); border-color: var(--forest-hover); }
+.btn-outline { background: transparent; border-color: var(--rule-strong); color: var(--ink); }
+.btn-outline:hover { background: var(--paper-alt); border-color: var(--ink); }
+.btn-dark-outline { background: transparent; border-color: rgba(255,255,255,0.35); color: #FAF8F4; }
+.btn-dark-outline:hover { background: rgba(255,255,255,0.1); border-color: #FFFFFF; }
+
+/* Hero — editorial masthead, zero dark gradient */
+.hero {
+  background: var(--paper);
+  color: var(--ink);
+  padding: 36px 0 34px;
+  text-align: left;
+  border-bottom: 1px solid var(--rule);
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.18fr 0.82fr;
+  gap: 32px;
+  align-items: center;
+}
+.hero-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--forest);
+  background: var(--forest-tint);
+  border: 1px solid var(--forest-border);
+  border-radius: 4px;
+  padding: 3px 9px;
+  margin-bottom: 14px;
+}
+.hero h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.85rem, 3.4vw, 2.65rem);
+  line-height: 1.09;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+  margin-bottom: 14px;
+  max-width: 640px;
+}
+.hero h1 span { color: var(--forest); font-style: normal; }
+.hero-sub {
+  max-width: 58ch;
+  margin: 0 0 20px;
+  color: var(--ink-soft);
+  font-size: 0.98rem;
+  line-height: 1.58;
+}
+.hero-tiers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.tier-pill {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tier-pro {
+  border-color: var(--forest);
+  background: var(--forest-tint);
+}
+.tier-top {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.tier-tag {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+}
+.tier-pro .tier-tag { color: var(--forest); }
+.tier-top strong {
+  font-family: var(--font-serif);
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.tier-pill p {
+  font-size: 0.79rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+  margin: 0;
+}
+.tier-link {
+  margin-top: auto;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--forest);
+  text-decoration: none;
+}
+.tier-link:hover { text-decoration: underline; }
+
+.hero-example-card {
+  background: var(--surface);
+  border: 2px solid var(--rule-strong);
+  border-radius: 8px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow-hard);
+}
+.hec-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 14px;
+}
+.hec-badge {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #FFFFFF;
+  background: var(--ink);
+  padding: 2px 7px;
+  border-radius: 3px;
+}
+.hec-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+.hec-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 14px;
+}
+.hec-kpi-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+}
+.hec-kpi-val {
+  font-family: var(--font-mono);
+  font-size: 1.95rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--forest);
+  font-variant-numeric: tabular-nums;
+}
+.hec-kpi-val small {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+}
+.hec-kpi-sub {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+.hec-rows {
+  display: grid;
+  gap: 8px;
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 12px;
+}
+.hec-rows div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 0.82rem;
+}
+.hec-rows dt { color: var(--ink-soft); }
+.hec-rows dd {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.hec-foot {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--forest);
+  text-decoration: none;
+}
+.hec-foot:hover { text-decoration: underline; }
+@media (max-width: 900px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 22px; }
+}
+@media (max-width: 600px) {
+  .hero-tiers { grid-template-columns: 1fr; }
+}
+
+/* Calculator layout — crisp accounting ledger sheet */
+.calc-section { margin-top: 38px; padding-bottom: 64px; }
+.calc-grid {
+  display: grid; grid-template-columns: 0.95fr 1.15fr; gap: 24px; align-items: start;
+}
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 28px;
+  box-shadow: 0 1px 2px rgba(23, 23, 21, 0.04);
+}
+.panel-header {
+  display: flex; justify-content: space-between; align-items: baseline;
+  margin-bottom: 22px; padding-bottom: 12px; border-bottom: 1px solid var(--rule);
+}
+.panel-header h2 {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.hint {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  background: transparent;
+  padding: 0;
+}
+
+.field { margin-bottom: 18px; }
+.field label {
+  display: block; font-size: 0.85rem; font-weight: 600; color: var(--ink); margin-bottom: 6px;
+}
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.input-wrap { position: relative; display: flex; align-items: center; }
+.input-wrap input, select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.96rem;
+  font-weight: 500;
+  color: var(--ink);
+  background: var(--paper);
+  outline: none;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+select { font-family: var(--font-sans); font-size: 0.9rem; font-weight: 500; }
+.input-wrap input {
+  padding-right: 68px;
+  -moz-appearance: textfield;
+}
+.input-wrap input::-webkit-outer-spin-button,
+.input-wrap input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.input-wrap input:focus, select:focus {
+  border-color: var(--forest);
+  background: var(--surface);
+}
+.unit {
+  position: absolute; right: 12px;
+  font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted); pointer-events: none;
+}
+.is-disabled { opacity: 0.55; }
+.checkbox-field {
+  background: var(--forest-tint);
+  border: 1px solid var(--forest-border);
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+.checkbox-label {
+  display: flex !important;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  margin-bottom: 0 !important;
+  font-size: 0.84rem;
+}
+.checkbox-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--forest);
+  cursor: pointer;
+}
+.slider { width: 100%; margin-top: 8px; accent-color: var(--forest); cursor: pointer; }
+.label-split { display: flex; justify-content: space-between; align-items: center; }
+.label-split strong { font-family: var(--font-mono); color: var(--forest); font-size: 0.9rem; }
+.help-text { display: block; margin-top: 5px; font-size: 0.8rem; color: var(--ink-muted); }
+
+/* Collapsible advanced inputs */
+.advanced-inputs {
+  margin-top: 16px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 6px;
+  background: var(--paper);
+  overflow: hidden;
+}
+.advanced-inputs[open] {
+  background: var(--surface);
+  border-color: var(--forest-border);
+}
+.advanced-summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 12px 38px 12px 14px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  user-select: none;
+  transition: background-color 0.15s ease;
+}
+.advanced-summary::-webkit-details-marker { display: none; }
+.advanced-summary:hover { background: var(--forest-tint); }
+.advanced-summary::after {
+  content: "+";
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--forest);
+  line-height: 1;
+}
+.advanced-inputs[open] .advanced-summary {
+  background: var(--forest-tint);
+  border-bottom: 1px solid var(--forest-border);
+}
+.advanced-inputs[open] .advanced-summary::after { content: "−"; }
+.adv-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.adv-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+.advanced-body {
+  padding: 16px 14px 4px;
+}
+
+/* Results — structured liquidation statement */
+.hero-result {
+  background: var(--forest-tint);
+  border: 1.5px solid var(--forest-border);
+  color: var(--ink);
+  border-radius: 6px;
+  padding: 20px 22px;
+  text-align: left;
+  margin-bottom: 20px;
+}
+.hr-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--forest);
+  margin-bottom: 6px;
+}
+.hr-value {
+  font-family: var(--font-mono);
+  font-size: clamp(1.95rem, 3.6vw, 2.55rem);
+  font-weight: 600;
+  line-height: 1.1;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.hr-sub { font-size: 0.84rem; color: var(--ink-soft); margin-top: 6px; }
+
+.split-block { margin-bottom: 20px; }
+.split-bar {
+  height: 8px; border-radius: 2px; overflow: hidden; display: flex; background: var(--paper-alt);
+}
+.seg-neto { background: var(--forest); transition: width 0.25s ease; }
+.seg-imp { background: #C2410C; transition: width 0.25s ease; }
+.seg-gas { background: #78716C; transition: width 0.25s ease; }
+.split-legend {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  font-size: 0.8rem; color: var(--ink-soft); margin-top: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.split-legend i { display: inline-block; width: 8px; height: 8px; border-radius: 2px; margin-right: 5px; }
+.dot-neto { background: var(--forest); }
+.dot-imp { background: #C2410C; }
+.dot-gas { background: #78716C; }
+
+/* Ledger metrics — asymmetric editorial rhythm (no uniform 2x2 card grid) */
+.res-grid {
+  display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 12px; margin-bottom: 16px;
+}
+.res-card {
+  border-radius: 2px;
+  padding: 14px 16px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  color: var(--ink);
+}
+.res-card.amber { background: var(--ochre-tint); border-color: var(--ochre-border); }
+.res-card.indigo { background: var(--paper); border-color: var(--rule); }
+.res-card.dark {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #FAF8F4;
+}
+.res-card.emerald {
+  grid-column: 1 / -1;
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  padding: 14px 2px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+.rc-title {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-muted);
+  margin-bottom: 5px;
+}
+.res-card.amber .rc-title { color: var(--ochre); }
+.res-card.emerald .rc-title { color: var(--forest); }
+.res-card.dark .rc-title { color: #A8A29E; }
+.rc-val {
+  font-family: var(--font-mono);
+  font-size: 1.28rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.rc-note { font-size: 0.76rem; color: var(--ink-muted); margin-top: 3px; }
+.res-card.dark .rc-note { color: #D6D3D1; }
+
+.alert-box {
+  border-radius: 6px;
+  padding: 12px 14px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  margin-bottom: 18px;
+  border: 1px solid var(--ochre-border);
+  background: var(--ochre-tint);
+  color: #5C2109;
+}
+.alert-box.ok {
+  border-color: var(--forest-border);
+  background: var(--forest-tint);
+  color: #14532D;
+}
+
+.inline-cta {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 16px 18px;
+}
+.icta-text strong { display: block; font-size: 0.92rem; color: var(--ink); margin-bottom: 4px; }
+.icta-text span { display: block; font-size: 0.83rem; color: var(--ink-soft); margin-bottom: 12px; }
+.icta-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+
+/* Showcase — dark charcoal editorial band (solid ink, no neon gradient) */
+.showcase { padding: 12px 0 60px; }
+.sc-card {
+  background: var(--ink);
+  color: #FAF8F4;
+  border-radius: 10px;
+  padding: 40px 42px;
+  display: grid; grid-template-columns: 1.2fr 0.95fr; gap: 38px; align-items: center;
+}
+.sc-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  color: #86EFAC;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.sc-left h2 {
+  font-family: var(--font-serif);
+  font-size: 1.95rem;
+  line-height: 1.15;
+  font-weight: 600;
+  margin-bottom: 14px;
+  color: #FFFFFF;
+}
+.sc-left p { color: #D6D3D1; margin-bottom: 16px; font-size: 0.95rem; }
+.sc-list { list-style: none; margin-bottom: 24px; }
+.sc-list li {
+  margin-bottom: 9px; padding-left: 20px; position: relative; color: #E7E5E4; font-size: 0.9rem;
+}
+.sc-list li::before { content: "—"; position: absolute; left: 0; color: #86EFAC; font-weight: 700; }
+.sc-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+
+.mini-preview {
+  background: #23221F;
+  border: 1px solid #3A3834;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.mp-head {
+  background: #2C2B27;
+  color: #A8A29E;
+  padding: 12px 18px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.mp-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 18px; border-top: 1px solid #33322E;
+  font-size: 0.87rem; color: #F5F5F4;
+}
+.mp-row b { color: #86EFAC; font-family: var(--font-mono); }
+
+/* FAQ & Guides */
+.faq-section { padding: 10px 0 68px; border-top: 1px solid var(--rule); padding-top: 48px; }
+.faq-section h2 {
+  font-family: var(--font-serif);
+  text-align: left;
+  font-size: 1.85rem;
+  font-weight: 600;
+  margin-bottom: 24px;
+  color: var(--ink);
+}
+.faq-list { display: flex; flex-direction: column; max-width: 820px; border-top: 1px solid var(--rule); }
+.faq-entry {
+  border-bottom: 1px solid var(--rule);
+  padding: 18px 0;
+}
+.faq-entry summary {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: var(--ink);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+.faq-entry summary::-webkit-details-marker { display: none; }
+.faq-entry summary::after {
+  content: '+';
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+.faq-entry[open] summary::after { content: '−'; color: var(--ink); }
+.faq-entry p { font-size: 0.92rem; color: var(--ink-soft); margin: 10px 0 0; line-height: 1.6; max-width: 72ch; }
+
+.guides-block { margin-top: 42px; padding-top: 32px; border-top: 1px solid var(--rule); }
+.guides-block h3 {
+  font-family: var(--font-serif);
+  text-align: left;
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 18px;
+  color: var(--ink);
+}
+.guides-grid { display: flex; flex-direction: column; max-width: 820px; border-top: 1px solid var(--rule); }
+.guide-card {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 4px 22px;
+  align-items: baseline;
+  text-decoration: none;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  padding: 16px 4px;
+  transition: background-color 0.15s ease;
+}
+.guide-card:hover { background: var(--forest-tint); }
+.g-tag {
+  grid-column: 1;
+  display: inline-block;
+  font-family: var(--font-mono);
+  color: var(--forest);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.guide-card strong {
+  grid-column: 2;
+  display: block;
+  font-family: var(--font-serif);
+  color: var(--ink);
+  font-size: 1.08rem;
+  font-weight: 600;
+  margin-bottom: 4px;
+  line-height: 1.28;
+}
+.guide-card p { grid-column: 2; font-size: 0.85rem; color: var(--ink-soft); margin: 0; }
+
+/* Article pages */
+.article-section { padding: 34px 0 64px; }
+.article-wrap {
+  max-width: 820px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  padding: 38px 44px;
+}
+.article-wrap h2 {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 26px 0 10px;
+}
+.article-wrap h2:first-child { margin-top: 0; }
+.article-wrap p { color: var(--ink-soft); margin-bottom: 14px; font-size: 0.98rem; }
+.seo-list { padding-left: 22px; margin-bottom: 16px; color: var(--ink-soft); }
+.seo-list li { margin-bottom: 8px; }
+.callout-seo {
+  background: var(--ochre-tint);
+  border: 1px solid var(--ochre-border);
+  border-radius: 6px;
+  padding: 14px 16px;
+  margin: 18px 0;
+  color: #5C2109;
+  font-size: 0.92rem;
+}
+.seo-table {
+  width: 100%; border-collapse: collapse; margin: 16px 0 10px;
+  font-size: 0.9rem; font-variant-numeric: tabular-nums;
+}
+.seo-table th {
+  background: var(--paper-alt);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-align: left;
+  padding: 10px 12px;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--rule-strong);
+}
+.seo-table td {
+  padding: 10px 12px; border-bottom: 1px solid var(--rule); color: var(--ink-soft);
+}
+.seo-table tr:nth-child(even) td { background: #FCFBFA; }
+.table-note { font-size: 0.82rem; color: var(--ink-muted); font-style: italic; margin-bottom: 18px; }
+.cta-box {
+  background: var(--ink);
+  color: #FAF8F4;
+  border-radius: 8px;
+  padding: 26px 28px;
+  margin: 28px 0 20px;
+}
+.cta-box h3 {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #FFFFFF;
+}
+.cta-box p { color: #D6D3D1; margin-bottom: 16px; font-size: 0.92rem; }
+.related-links {
+  padding-top: 16px; border-top: 1px solid var(--rule);
+  font-size: 0.88rem; color: var(--ink-muted);
+}
+.related-links a { color: var(--forest); font-weight: 600; text-decoration: none; }
+.related-links a:hover { text-decoration: underline; }
+
+/* Footer */
+.footer {
+  background: var(--paper-alt);
+  border-top: 1px solid var(--rule);
+  color: var(--ink-muted);
+  padding: 32px 0;
+  text-align: left;
+  font-size: 0.83rem;
+}
+.footer .copy { margin-top: 8px; color: var(--ink-muted); font-family: var(--font-mono); font-size: 0.76rem; }
+.footer-cross {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+}
+.footer-cross strong { color: var(--ink); font-weight: 600; }
+.footer-cross a { color: var(--forest); font-weight: 600; text-decoration: none; }
+.footer-cross a:hover { text-decoration: underline; }
+
+/* Affiliate Partner Recommendation Card */
+.partner-section { padding: 0 0 42px; }
+.partner-card {
+  background: var(--surface);
+  border: 1px solid var(--rule-strong);
+  border-radius: 8px;
+  padding: 22px 26px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.partner-card.in-article { margin: 18px 0 22px; padding: 18px 20px; }
+.partner-body { flex: 1 1 420px; }
+.partner-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--forest);
+  margin-bottom: 5px;
+}
+.partner-body h3 {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0 0 5px;
+}
+.partner-body p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+.partner-disclosure {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+.partner-actions { flex-shrink: 0; }
+
+@media (max-width: 900px) {
+  .calc-grid, .sc-card, .faq-grid, .guides-grid { grid-template-columns: 1fr; }
+  .sc-card { padding: 28px 24px; }
+  .article-wrap { padding: 26px 22px; }
+}
+@media (max-width: 560px) {
+  .field-row, .res-grid { grid-template-columns: 1fr; }
+  .nav-link { display: none; }
+}
+
+/* === OrdenTools Swiss Utility Overrides (0-2px sharp geometry, zero soft shadows) === */
+.brand {
+  font-family: var(--font-mono) !important;
+  font-size: 0.92rem !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase;
+}
+.brand-dot {
+  width: 10px !important;
+  height: 10px !important;
+  border-radius: 0 !important;
+  background: #FF4F00 !important;
+}
+.topbar { background: #E9ECEF !important; border-bottom: 1px solid #CBD2D9 !important; }
+.panel, .card, .kpi-card, .metric-card, .pro-box, .faq-item, .mode-tab, .cta-box {
+  border-radius: 0px !important;
+  box-shadow: none !important;
+}
+.btn, input, select {
+  border-radius: 2px !important;
+  box-shadow: none !important;
+}
+.hero h1, h1, h2 { letter-spacing: -0.025em; }
+.kpi-value, .metric-value, .amount, td, .mono { font-variant-numeric: tabular-nums; }
+
+/* === Test Conversión PRO20: Galería Excel + Tabla Comparativa Web/LITE vs PRO === */
+.sc-left, .sc-right { min-width: 0; }
+.excel-gallery { margin-bottom: 14px; }
+.eg-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+.eg-tab {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 5px 10px;
+  border: 1px solid #3A3834;
+  background: #23221F;
+  color: #D6D3D1;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.eg-tab:hover { border-color: #86EFAC; color: #FFFFFF; }
+.eg-tab.active {
+  background: #14532D;
+  border-color: #86EFAC;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+.eg-frame {
+  border: 1px solid #3A3834;
+  background: #FFFFFF;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.eg-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.eg-cap {
+  font-size: 0.74rem;
+  color: #A8A29E;
+  margin-top: 6px;
+  text-align: center;
+}
+
+.compare-table-wrap {
+  margin: 0 0 20px;
+  border: 1px solid #3A3834;
+  background: #23221F;
+  border-radius: 2px;
+  overflow-x: auto;
+}
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+  color: #E7E5E4;
+}
+.compare-table th,
+.compare-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #33312D;
+  text-align: left;
+  vertical-align: top;
+}
+.compare-table thead th {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #A8A29E;
+  background: #1C1B19;
+}
+.compare-table th.col-pro,
+.compare-table td.col-pro {
+  background: rgba(20, 83, 45, 0.28);
+  color: #ECFDF5;
+}
+.compare-table thead th.col-pro {
+  color: #86EFAC;
+}
+.compare-table del {
+  color: #A8A29E;
+  margin-right: 3px;
+}
+.compare-lite-foot {
+  padding: 8px 10px;
+  font-size: 0.75rem;
+  color: #A8A29E;
+  background: #1C1B19;
+}
+.compare-lite-foot a {
+  color: #D6D3D1;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.compare-lite-foot a:hover { color: #FFFFFF; }
+.sc-microcopy {
+  font-size: 0.8rem;
+  color: #D6D3D1;
+  line-height: 1.45;
+}
+@media (max-width: 560px) {
+  .sc-card { padding: 22px 16px; gap: 24px; }
+  .compare-table { font-size: 0.76rem; }
+  .compare-table th, .compare-table td { padding: 7px 7px; }
+  .eg-tab { font-size: 0.68rem; padding: 5px 8px; }
+  #btnProMain { width: 100%; text-align: center; justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* OrdenTools Reformas — Extensiones sobre Warm Studio */
+.reformas-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--surface);
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin-bottom: 20px;
+}
+
+.toolbar-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.preset-btn {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+}
+.preset-btn:hover { border-color: var(--rule-strong); background: var(--paper-alt); }
+.preset-btn.is-active { background: var(--ink); color: #fff; border-color: var(--ink); }
+
+.toggle-client {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1.5px solid var(--forest);
+  background: var(--forest-tint);
+  color: var(--forest);
+  cursor: pointer;
+}
+.toggle-client input { accent-color: var(--forest); width: 15px; height: 15px; cursor: pointer; }
+
+.reformas-grid {
+  display: grid;
+  grid-template-columns: 1.55fr 0.85fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.summary-sticky {
+  position: sticky;
+  top: 90px;
+}
+
+.meta-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.meta-grid .field { margin-bottom: 0; }
+.meta-grid input,
+.meta-grid select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--surface);
+}
+
+.ot-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.83rem;
+}
+.ot-table th {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-align: left;
+  padding: 9px 8px;
+  background: var(--paper-alt);
+  border-bottom: 1.5px solid var(--rule-strong);
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+.ot-table td {
+  padding: 7px 6px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: middle;
+}
+.ot-table tr:last-child td { border-bottom: none; }
+.ot-table .num {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ot-table input,
+.ot-table select {
+  width: 100%;
+  padding: 5px 6px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 0.82rem;
+  background: var(--surface);
+  color: var(--ink);
+}
+.ot-table input[type="number"] {
+  font-family: var(--font-mono);
+  text-align: right;
+}
+
+.icon-del {
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink-muted);
+  border-radius: 4px;
+  width: 26px;
+  height: 26px;
+  cursor: pointer;
+  font-weight: 700;
+}
+.icon-del:hover { border-color: var(--ochre); color: var(--ochre); background: var(--ochre-tint); }
+
+.section-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 22px 0 10px;
+}
+.section-bar h3 {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+/* Vista Cliente: oculta costes internos y márgenes */
+body.client-view .internal-only {
+  display: none !important;
+}
+.client-banner {
+  display: none;
+  margin-bottom: 14px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  background: var(--forest-tint);
+  border: 1.5px solid var(--forest);
+  color: var(--forest);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+body.client-view .client-banner { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+
+/* Alertas y badges de estado */
+.alert-box {
+  margin-top: 14px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  border: 1.5px solid var(--ochre);
+  background: var(--ochre-tint);
+  color: var(--ink);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+.alert-box strong { color: var(--ochre); font-family: var(--font-mono); font-size: 0.76rem; display: block; margin-bottom: 4px; text-transform: uppercase; }
+
+.status-chip {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 3px;
+  text-transform: uppercase;
+}
+.chip-overrun { background: var(--ochre-tint); color: var(--ochre); border: 1px solid var(--ochre-border); }
+.chip-under { background: var(--forest-tint); color: var(--forest); border: 1px solid var(--forest-border); }
+.chip-track { background: var(--paper-alt); color: var(--ink-soft); border: 1px solid var(--rule); }
+
+.kpi-stack {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.kpi-card {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 12px 14px;
+}
+.kpi-card.is-primary {
+  background: var(--forest-tint);
+  border: 1.5px solid var(--forest);
+}
+.kpi-card .k-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  display: block;
+}
+.kpi-card .k-val {
+  font-family: var(--font-mono);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.kpi-card.is-primary .k-val { color: var(--forest); }
+
+.summary-dl {
+  display: grid;
+  gap: 7px;
+  font-size: 0.84rem;
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 14px;
+}
+.summary-dl div { display: flex; justify-content: space-between; gap: 10px; }
+.summary-dl dt { color: var(--ink-soft); }
+.summary-dl dd { font-family: var(--font-mono); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.bridge-box {
+  background: var(--paper);
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin-top: 14px;
+}
+.bridge-box h4 {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+  color: var(--ink);
+}
+.bridge-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.bridge-kv {
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  padding: 7px 9px;
+}
+.bridge-kv span { display: block; font-size: 0.7rem; color: var(--ink-muted); font-family: var(--font-mono); }
+.bridge-kv strong { font-family: var(--font-mono); font-size: 0.96rem; color: var(--forest); }
+
+.dev-section {
+  margin-top: 28px;
+  padding-bottom: 48px;
+}
+.dev-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.print-only { display: none; }
+.signature-box {
+  margin-top: 28px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+}
+.signature-slot {
+  border-top: 1px solid var(--ink);
+  padding-top: 8px;
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 960px) {
+  .reformas-grid { grid-template-columns: 1fr; }
+  .summary-sticky { position: static; }
+  .meta-grid { grid-template-columns: 1fr 1fr; }
+  .dev-kpis { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .meta-grid { grid-template-columns: 1fr; }
+  .dev-kpis { grid-template-columns: 1fr; }
+}
+
+/* Configurador rápido de obra */
+.wizard-panel {
+  background: var(--surface);
+  border: 2px solid var(--rule-strong);
+  border-radius: 8px;
+  padding: 22px 24px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow-hard);
+}
+.wizard-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.wizard-grid .field { margin-bottom: 0; }
+.wizard-grid input,
+.wizard-grid select {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  background: var(--surface);
+  color: var(--ink);
+}
+.quality-pills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.quality-pill {
+  border: 1.5px solid var(--rule);
+  background: var(--paper);
+  border-radius: 6px;
+  padding: 10px 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+.quality-pill strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+.quality-pill span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+.quality-pill.is-active {
+  border-color: var(--forest);
+  background: var(--forest-tint);
+}
+.quality-pill.is-active strong { color: var(--forest); }
+
+.checks-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.check-chip {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--paper);
+  font-size: 0.8rem;
+  cursor: pointer;
+  user-select: none;
+}
+.check-chip input { accent-color: var(--forest); width: 15px; height: 15px; flex-shrink: 0; }
+
+.wizard-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid var(--rule);
+}
+.wizard-est {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: var(--ink-soft);
+}
+.wizard-est strong { color: var(--forest); font-size: 1.05rem; }
+
+/* Avisos orientativos y catálogo local de tarifas */
+.disclaimer-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  margin-bottom: 14px;
+  border-radius: 6px;
+  border: 1px solid var(--ochre-border);
+  background: var(--ochre-tint);
+  font-size: 0.79rem;
+  color: var(--ink);
+  line-height: 1.45;
+}
+.disclaimer-badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ochre);
+  background: #FFFFFF;
+  border: 1px solid var(--ochre);
+  border-radius: 3px;
+  padding: 2px 6px;
+  margin-right: 6px;
+}
+.catalog-panel {
+  margin-top: 22px;
+  background: var(--surface);
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 8px;
+  padding: 20px 22px;
+}
+.catalog-panel summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.catalog-panel summary::-webkit-details-marker { display: none; }
+.catalog-body { margin-top: 16px; }
+
+@media (max-width: 960px) {
+  .wizard-grid { grid-template-columns: 1fr 1fr; }
+  .checks-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 600px) {
+  .wizard-grid { grid-template-columns: 1fr; }
+  .quality-pills { grid-template-columns: 1fr; }
+  .checks-grid { grid-template-columns: 1fr; }
+}
+
+/* Impresión A4 limpia: siempre vista cliente, sin márgenes ni costes internos */
+@media print {
+  body { background: #FFFFFF !important; color: #111315 !important; }
+  .topbar, .hero, .wizard-panel, .reformas-toolbar, .no-print, .internal-only, .dev-section, .faq-section, .footer, .client-banner {
+    display: none !important;
+  }
+  .print-only { display: block !important; }
+  .calc-section { margin-top: 0 !important; padding-bottom: 0 !important; }
+  .container { max-width: 100% !important; padding: 0 !important; }
+  .reformas-grid { display: block !important; }
+  .panel { border: none !important; box-shadow: none !important; padding: 0 !important; }
+  .ot-table input, .ot-table select { border: none !important; padding: 0 !important; background: transparent !important; appearance: none; }
+  .summary-sticky { margin-top: 20px; border-top: 2px solid #111315; padding-top: 14px; }
+}
+
+/* OrdenTools Reformas Flip vs. Alquiler — Warm Studio */
+.tabs-bar {
+  display: inline-flex;
+  gap: 8px;
+  background: var(--surface);
+  border: 2px solid var(--rule-strong);
+  border-radius: 8px;
+  padding: 6px;
+  margin-bottom: 22px;
+  box-shadow: var(--shadow-hard);
+  flex-wrap: wrap;
+}
+.tab-btn {
+  appearance: none;
+  border: 1.5px solid transparent;
+  background: transparent;
+  color: var(--ink-soft);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 9px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+.tab-btn:hover { background: var(--paper-alt); color: var(--ink); }
+.tab-btn.is-active {
+  background: var(--forest);
+  color: #FFFFFF;
+  border-color: var(--rule-strong);
+}
+
+.tab-pane { display: none; }
+.tab-pane.is-active { display: block; }
+
+.flip-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.import-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  border: 1.5px dashed var(--forest);
+  background: var(--forest-tint);
+  margin-bottom: 18px;
+  font-size: 0.82rem;
+}
+.import-strip strong { color: var(--forest); font-family: var(--font-mono); font-size: 0.76rem; display: block; }
+
+.inputs-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.inputs-2col .field { margin-bottom: 0; }
+.inputs-2col input,
+.inputs-2col select {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  background: var(--surface);
+  color: var(--ink);
+}
+.inputs-2col input[type="number"] { font-family: var(--font-mono); }
+
+.subhead {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  margin: 18px 0 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.kpi-box {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.kpi-box.is-primary {
+  background: var(--forest-tint);
+  border: 1.5px solid var(--forest);
+}
+.kpi-box.is-warn {
+  background: var(--ochre-tint);
+  border: 1.5px solid var(--ochre);
+}
+.kpi-box .k-lbl {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.kpi-box .k-num {
+  font-family: var(--font-mono);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.kpi-box.is-primary .k-num { color: var(--forest); }
+.kpi-box.is-warn .k-num { color: var(--ochre); }
+
+.dl-ledger {
+  display: grid;
+  gap: 8px;
+  font-size: 0.85rem;
+  padding: 12px 0;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 14px;
+}
+.dl-ledger div { display: flex; justify-content: space-between; gap: 12px; }
+.dl-ledger dt { color: var(--ink-soft); }
+.dl-ledger dd { font-family: var(--font-mono); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.compare-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.scenario-card {
+  background: var(--surface);
+  border: 2px solid var(--rule-strong);
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: var(--shadow-hard);
+}
+.scenario-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 3px;
+  margin-bottom: 10px;
+}
+.tag-flip { background: var(--ochre-tint); color: var(--ochre); border: 1px solid var(--ochre-border); }
+.tag-rent { background: var(--forest-tint); color: var(--forest); border: 1px solid var(--forest-border); }
+
+.profile-pills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.profile-pill {
+  border: 1.5px solid var(--rule);
+  background: var(--paper);
+  border-radius: 6px;
+  padding: 9px 10px;
+  text-align: left;
+  cursor: pointer;
+}
+.profile-pill strong { display: block; font-family: var(--font-serif); font-size: 0.86rem; color: var(--ink); }
+.profile-pill span { display: block; font-family: var(--font-mono); font-size: 0.7rem; color: var(--ink-muted); margin-top: 2px; }
+.profile-pill.is-active { border-color: var(--forest); background: var(--forest-tint); }
+.profile-pill.is-active strong { color: var(--forest); }
+
+.tax-note {
+  font-size: 0.76rem;
+  color: var(--ink-soft);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 9px 11px;
+  margin-top: 12px;
+  line-height: 1.45;
+}
+
+@media (max-width: 900px) {
+  .flip-grid, .compare-2col { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .inputs-2col, .profile-pills { grid-template-columns: 1fr; }
+}
+
+.suite-bar { background: var(--paper); border-bottom: 2px solid var(--rule-strong); position: sticky; top: 0; z-index: 60; }
+.suite-inner { max-width: 1120px; margin: 0 auto; padding: 10px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.suite-tabs { display: inline-flex; gap: 6px; background: var(--surface); border: 1.5px solid var(--rule-strong); border-radius: 6px; padding: 4px; flex-wrap: wrap; }
+.suite-tab { appearance: none; border: 1.5px solid transparent; background: transparent; color: var(--ink-soft); font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; padding: 8px 14px; border-radius: 4px; cursor: pointer; }
+.suite-tab:hover { background: var(--paper-alt); color: var(--ink); }
+.suite-tab.is-active { background: var(--forest); color: #FFFFFF; border-color: var(--rule-strong); }
+.suite-pane { display: none; }
+.suite-pane.is-active { display: block; }
+@media (max-width: 680px) { .suite-tabs { width: 100%; } .suite-tab { flex: 1; text-align: center; padding: 8px; font-size: 0.72rem; } }
+@media print { .suite-bar { display: none !important; } }
+  </style>
+</head>
+<body>
+  <header class="suite-bar">
+    <div class="suite-inner">
+      <a href="https://ordentools.com/" class="brand" style="text-decoration:none;">
+        <svg width="32" height="32" viewBox="0 0 40 40" fill="none" aria-hidden="true" style="display:block;flex-shrink:0;filter:drop-shadow(2px 2px 0 #111315);"><rect x="2" y="2" width="36" height="36" rx="5" fill="#14532D" stroke="#111315" stroke-width="2.5"/><rect x="10" y="10" width="20" height="20" rx="2.5" stroke="#F4F5F7" stroke-width="4.2"/><rect x="24" y="8" width="8" height="8" rx="1.5" fill="#D9532F" stroke="#111315" stroke-width="1.5"/></svg>
+        <span style="display:inline-flex;align-items:baseline;gap:8px;flex-wrap:wrap;"><span>ORDEN<strong>TOOLS</strong></span><small style="font-family:var(--font-mono);font-size:0.68rem;color:#FFFFFF;background:#D9532F;border:1.5px solid #111315;padding:2px 6px;font-weight:700;">PREVIEW PRIVADA</small></span>
+      </a>
+      <div class="suite-tabs" role="tablist">
+        <button type="button" class="suite-tab is-active" data-suite="suite-reformas" role="tab" aria-selected="true">1. Presupuesto de Reformas</button>
+        <button type="button" class="suite-tab" data-suite="suite-flip" role="tab" aria-selected="false">2. Flip vs. Alquiler</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="suite-reformas" class="suite-pane is-active"><main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-badge">100 % local en tu navegador · Sin ERP ni suscripciones</div>
+          <h1>Presupuestos de reformas sin perder margen:<br /><span>Partidas, Extras y Desviaciones</span></h1>
+          <p class="hero-sub">Calcula tu presupuesto por capítulos con margen real, separa las modificaciones aprobadas en obra, imprime un PDF limpio para el cliente (sin tus costes) y compara el gasto real en 1 clic.</p>
+
+          <div class="hero-tiers">
+            <div class="tier-pill tier-free">
+              <div class="tier-top">
+                <span class="tier-tag">Gratis · Local-First</span>
+                <strong>Calculadora + Comparador Web</strong>
+              </div>
+              <p>Guardado automático en localStorage, vista cliente A4 y exportación JSON/CSV (<code>ordentools.reforma.v1</code>).</p>
+              <a href="#calculadora" class="tier-link">Abrir presupuesto ↓</a>
+            </div>
+            <div class="tier-pill tier-pro">
+              <div class="tier-top">
+                <span class="tier-tag">Puente fiscal · Sin ERP</span>
+                <strong>Conectable a Autónomos / PYME 2027</strong>
+              </div>
+              <p>Agrega tus obras en curso y extras aprobados en <code>ingMes</code>, <code>gasMes</code>, <code>ivaVentas</code> e <code>ivaGastos</code>.</p>
+              <a href="#desviaciones" class="tier-link">Ver comparador y puente ↓</a>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-example-card" aria-label="Resumen en vivo de la obra cargada">
+          <div class="hec-head">
+            <span class="hec-badge" id="heroStatusBadge">EJEMPLO ORIENTATIVO</span>
+            <span class="hec-meta" id="heroProjectRef">REF-2027-014</span>
+          </div>
+          <div style="font-family:var(--font-mono);font-size:0.7rem;color:var(--ochre);margin-bottom:8px;font-weight:600;">
+            Ejemplo orientativo (no tarifa real) · Todos los costes, IVA y porcentajes son editables
+          </div>
+          <div class="hec-kpi">
+            <span class="hec-kpi-label">Total cliente vigente (IVA incl.)</span>
+            <strong class="hec-kpi-val" id="heroTotalGross">0,00 €</strong>
+            <span class="hec-kpi-sub" id="heroMarginSub">Margen bruto previsto: 0,0 %</span>
+          </div>
+          <dl class="hec-rows">
+            <div><dt>Base imponible + extras aprobados</dt><dd id="heroBaseNet">0,00 €</dd></div>
+            <div><dt>Coste interno presupuestado</dt><dd id="heroCostNet">0,00 €</dd></div>
+            <div><dt>Desviación coste real vs. presupuesto</dt><dd id="heroVariance">0,00 €</dd></div>
+          </dl>
+          <a href="#calculadora" class="hec-foot">Pre-cargado abajo · Editar partidas o cargar plantilla ↓</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="calc-section" id="calculadora">
+      <div class="container">
+        <!-- Configurador paramétrico de presupuesto completo -->
+        <div class="wizard-panel no-print" id="configurador">
+          <div class="panel-header" style="margin-bottom:12px;">
+            <h2>0. Configura los datos de la obra y genera el presupuesto completo</h2>
+            <span class="disclaimer-badge">Ejemplo orientativo (no tarifa real)</span>
+          </div>
+          <div class="disclaimer-strip">
+            <span><strong class="disclaimer-badge">Aviso</strong> Los presets iniciales son un <strong>ejemplo orientativo (no tarifa real)</strong>. Todos los importes unitarios, márgenes y <strong>porcentajes fiscales/notariales (IVA, ITP/AJD, tasas, notaría/registro) son editables</strong> y puedes sustituirlos con tu catálogo local de tarifas.</span>
+          </div>
+
+          <div class="wizard-grid">
+            <div class="field">
+              <label for="wizScope">Tipo de reforma</label>
+              <select id="wizScope">
+                <option value="integral" selected>Reforma integral vivienda</option>
+                <option value="bano">Solo baño(s)</option>
+                <option value="cocina">Solo cocina</option>
+                <option value="lavado">Parcial / Lavado de cara</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="wizSqm">Superficie útil (m²)</label>
+              <input type="number" id="wizSqm" value="75" min="4" max="500" step="1" />
+            </div>
+            <div class="field">
+              <label for="wizBedrooms">Nº de habitaciones</label>
+              <input type="number" id="wizBedrooms" value="3" min="0" max="10" step="1" />
+            </div>
+            <div class="field">
+              <label for="wizBathrooms">Nº de baños</label>
+              <input type="number" id="wizBathrooms" value="2" min="0" max="6" step="1" />
+            </div>
+            <div class="field">
+              <label for="wizKitchen">Cocina</label>
+              <select id="wizKitchen">
+                <option value="completa" selected>Completa (obra + muebles)</option>
+                <option value="obra">Solo obra (sin muebles)</option>
+                <option value="no">Sin cocina</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="wizRegion">Zona / Coste mano de obra</label>
+              <select id="wizRegion">
+                <option value="media" selected>Media España (×1,00)</option>
+                <option value="alta">Madrid / Barcelona / País Vasco (×1,18)</option>
+                <option value="costa">Capital intermedia / Costa (×1,08)</option>
+                <option value="baja">Provincia económica (×0,90)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="wizMargin">Margen objetivo (%)</label>
+              <input type="number" id="wizMargin" value="25" min="0" max="65" step="1" />
+            </div>
+            <div class="field">
+              <label for="wizVat">IVA vivienda</label>
+              <select id="wizVat">
+                <option value="0.10" selected>10 % (Vivienda habitual)</option>
+                <option value="0.21">21 % (Local / General)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="quality-pills" role="radiogroup" aria-label="Gama de acabados">
+            <button type="button" class="quality-pill" data-quality="basica">
+              <strong>Básica / Económica</strong>
+              <span>Materiales estándar · ~450–600 €/m²</span>
+            </button>
+            <button type="button" class="quality-pill is-active" data-quality="media">
+              <strong>Media / Estándar</strong>
+              <span>Porcelánico y grifería media · ~650–850 €/m²</span>
+            </button>
+            <button type="button" class="quality-pill" data-quality="alta">
+              <strong>Alta / Premium</strong>
+              <span>Gran formato y gama alta · ~950–1.250 €/m²</span>
+            </button>
+          </div>
+
+          <div class="checks-grid">
+            <label class="check-chip"><input type="checkbox" id="wizElectric" checked /> Electricidad completa</label>
+            <label class="check-chip"><input type="checkbox" id="wizPlumbing" checked /> Fontanería y desagües</label>
+            <label class="check-chip"><input type="checkbox" id="wizFlooring" checked /> Suelos nuevos</label>
+            <label class="check-chip"><input type="checkbox" id="wizLayout" checked /> Tabiquería / Pladur</label>
+            <label class="check-chip"><input type="checkbox" id="wizWindows" /> Cambiar ventanas</label>
+            <label class="check-chip"><input type="checkbox" id="wizHvac" /> Aire acondicionado</label>
+            <label class="check-chip"><input type="checkbox" id="wizPermits" checked /> Licencia y contenedores</label>
+            <label class="check-chip"><input type="checkbox" id="wizNoElevator" /> Sin ascensor (+acarreo)</label>
+          </div>
+
+          <div class="wizard-foot">
+            <div class="wizard-est" id="wizardPreviewEst">Estimación: <strong>0,00 €</strong></div>
+            <button type="button" class="btn btn-emerald" id="btnGenerateBudget">Generar presupuesto completo ↓</button>
+          </div>
+        </div>
+
+        <!-- Toolbar -->
+        <div class="reformas-toolbar">
+          <div class="toolbar-group">
+            <span class="hint">Presets — Ejemplo orientativo (no tarifa real):</span>
+            <button type="button" class="preset-btn" data-preset="bano">Baño 6 m²</button>
+            <button type="button" class="preset-btn" data-preset="cocina">Cocina 10 m²</button>
+            <button type="button" class="preset-btn" data-preset="vacio">En blanco</button>
+            <button type="button" class="preset-btn" id="btnResetLocal" title="Restaurar ejemplo inicial">Restaurar</button>
+          </div>
+          <div class="toolbar-group">
+            <label class="toggle-client">
+              <input type="checkbox" id="toggleClientView" />
+              Vista Cliente (ocultar costes y margen)
+            </label>
+            <button type="button" class="btn btn-sm btn-outline" id="btnExportJson">JSON v1</button>
+            <button type="button" class="btn btn-sm btn-outline" id="btnExportCsvBudget">CSV Partidas (;)</button>
+            <label class="btn btn-sm btn-outline" style="cursor:pointer;">
+              Importar JSON
+              <input type="file" id="inputImportJson" accept=".json,application/json" hidden />
+            </label>
+          </div>
+        </div>
+
+        <div class="client-banner">
+          <span>MODO VISTA CLIENTE ACTIVO — Columnas de coste interno y margen ocultas. Listo para enseñar o imprimir.</span>
+          <button type="button" class="btn btn-sm btn-emerald" id="btnPrintBanner">Imprimir / Guardar PDF A4</button>
+        </div>
+
+        <!-- Cabecera solo visible al imprimir PDF A4 -->
+        <div class="print-only" style="margin-bottom:18px;border-bottom:2px solid #111315;padding-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;">
+            <div>
+              <strong style="font-family:var(--font-serif);font-size:1.35rem;">PRESUPUESTO DE REFORMA</strong>
+              <div id="printProjectTitle" style="font-size:0.95rem;margin-top:2px;"></div>
+            </div>
+            <div style="text-align:right;font-family:var(--font-mono);font-size:0.8rem;">
+              <div>Ref.: <span id="printProjectRef"></span></div>
+              <div>Cliente: <span id="printClientName"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="reformas-grid">
+          <!-- Columna izquierda: Datos + Partidas + Extras -->
+          <div class="panel">
+            <div class="panel-header no-print">
+              <h2>1. Datos de la obra y partidas</h2>
+              <span class="hint" id="saveIndicator">Guardado local</span>
+            </div>
+
+            <div class="meta-grid no-print">
+              <div class="field">
+                <label for="projName">Nombre de la obra</label>
+                <input type="text" id="projName" />
+              </div>
+              <div class="field">
+                <label for="projClient">Cliente</label>
+                <input type="text" id="projClient" />
+              </div>
+              <div class="field">
+                <label for="projId">Referencia</label>
+                <input type="text" id="projId" />
+              </div>
+              <div class="field">
+                <label for="projStatus">Estado de obra</label>
+                <select id="projStatus">
+                  <option value="borrador">Borrador (no entra en puente)</option>
+                  <option value="en_curso">En curso (entra en puente)</option>
+                  <option value="finalizado">Finalizado</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="pricingMode">Cálculo de precio</label>
+                <select id="pricingMode">
+                  <option value="margin">Margen sobre venta: Coste / (1 - %)</option>
+                  <option value="markup">Recargo (Markup): Coste × (1 + %)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="defaultVat">IVA por defecto</label>
+                <select id="defaultVat">
+                  <option value="0.10">10 % (Vivienda habitual)</option>
+                  <option value="0.21">21 % (General / Local)</option>
+                  <option value="0">0 % (Exento / ISP)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="section-bar">
+              <h3>Partidas del presupuesto</h3>
+              <button type="button" class="btn btn-sm btn-outline no-print" id="btnAddItem">+ Añadir partida</button>
+            </div>
+            <div class="table-scroll">
+              <table class="ot-table" id="budgetTable">
+                <thead>
+                  <tr>
+                    <th style="width:62px;">ID</th>
+                    <th style="width:110px;">Capítulo</th>
+                    <th>Descripción</th>
+                    <th style="width:58px;">Ud</th>
+                    <th class="num" style="width:68px;">Cant.</th>
+                    <th class="num internal-only" style="width:82px;">Mat./ud</th>
+                    <th class="num internal-only" style="width:82px;">MO+Sub/ud</th>
+                    <th class="num internal-only" style="width:66px;">% Mg</th>
+                    <th style="width:68px;">IVA</th>
+                    <th class="num" style="width:94px;">Base Cliente</th>
+                    <th class="no-print" style="width:34px;"></th>
+                  </tr>
+                </thead>
+                <tbody id="budgetTbody"></tbody>
+              </table>
+            </div>
+
+            <div class="section-bar">
+              <h3>Anexo de extras / modificaciones de obra</h3>
+              <button type="button" class="btn btn-sm btn-outline no-print" id="btnAddExtra">+ Añadir extra</button>
+            </div>
+            <div class="table-scroll">
+              <table class="ot-table" id="extrasTable">
+                <thead>
+                  <tr>
+                    <th style="width:70px;">Ref.</th>
+                    <th style="width:74px;">Partida</th>
+                    <th>Descripción del cambio</th>
+                    <th style="width:105px;">Estado</th>
+                    <th class="num internal-only" style="width:86px;">Coste (€)</th>
+                    <th class="num" style="width:90px;">Precio (€)</th>
+                    <th style="width:68px;">IVA</th>
+                    <th class="no-print" style="width:34px;"></th>
+                  </tr>
+                </thead>
+                <tbody id="extrasTbody"></tbody>
+              </table>
+            </div>
+
+            <div class="print-only signature-box">
+              <div class="signature-slot">Conforme Empresa / Profesional · Fecha</div>
+              <div class="signature-slot">Conforme Cliente · DNI y Firma</div>
+            </div>
+          </div>
+
+          <!-- Columna derecha: Resumen sticky + Alertas + Puente fiscal -->
+          <aside class="panel summary-sticky">
+            <div class="panel-header">
+              <h2>Resumen económico</h2>
+              <span class="hint">En vivo</span>
+            </div>
+
+            <div class="kpi-stack">
+              <div class="kpi-card is-primary">
+                <span class="k-label">Total cliente vigente (IVA incl.)</span>
+                <strong class="k-val" id="sumTotalGross">0,00 €</strong>
+              </div>
+              <div class="kpi-card internal-only">
+                <span class="k-label">Margen bruto previsto</span>
+                <strong class="k-val" id="sumMargin">0,00 € (0 %)</strong>
+              </div>
+            </div>
+
+            <dl class="summary-dl">
+              <div><dt>Presupuesto base (sin IVA)</dt><dd id="sumBaseNet">0,00 €</dd></div>
+              <div><dt>Extras aprobados (sin IVA)</dt><dd id="sumExtrasNet">0,00 €</dd></div>
+              <div class="internal-only"><dt>Extras propuestos (no sumados)</dt><dd id="sumProposedNet">0,00 €</dd></div>
+              <div class="internal-only"><dt>Coste interno total (base + aprob.)</dt><dd id="sumCostNet">0,00 €</dd></div>
+              <div id="sumVatRows"></div>
+              <div><dt><strong>Total IVA repercutido</strong></dt><dd id="sumTotalVat">0,00 €</dd></div>
+            </dl>
+
+            <div style="font-size:0.8rem;color:var(--ink-soft);">
+              <strong style="font-family:var(--font-mono);font-size:0.72rem;text-transform:uppercase;display:block;margin-bottom:6px;">Hitos de cobro orientativos (40 / 40 / 20)</strong>
+              <dl class="summary-dl" style="margin-bottom:0;padding:8px 0 0;border-bottom:none;">
+                <div><dt>40 % Aceptación e inicio</dt><dd id="hit40a">0,00 €</dd></div>
+                <div><dt>40 % Mitad de obra</dt><dd id="hit40b">0,00 €</dd></div>
+                <div><dt>20 % Entrega final</dt><dd id="hit20">0,00 €</dd></div>
+              </dl>
+            </div>
+
+            <div id="alertsContainer" class="internal-only"></div>
+
+            <!-- Puente fiscal a Autónomos / PYME 2027 -->
+            <div class="bridge-box internal-only no-print">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+                <h4 style="margin:0;">Puente Autónomos / PYME 2027</h4>
+                <label style="font-family:var(--font-mono);font-size:0.72rem;display:inline-flex;align-items:center;gap:4px;">
+                  Meses:
+                  <input type="number" id="bridgeMonths" value="1" min="0.5" max="12" step="0.5" style="width:54px;padding:2px 4px;border:1px solid var(--rule);border-radius:4px;font-family:var(--font-mono);text-align:right;" />
+                </label>
+              </div>
+              <div class="bridge-grid">
+                <div class="bridge-kv"><span>ingMes</span><strong id="brIngMes">0,00 €</strong></div>
+                <div class="bridge-kv"><span>gasMes</span><strong id="brGasMes">0,00 €</strong></div>
+                <div class="bridge-kv"><span>ivaVentas (pond.)</span><strong id="brIvaV">0,0 %</strong></div>
+                <div class="bridge-kv"><span>ivaGastos (pond.)</span><strong id="brIvaG">0,0 %</strong></div>
+              </div>
+              <p id="brNote" style="font-size:0.74rem;color:var(--ink-muted);margin-top:8px;line-height:1.4;"></p>
+            </div>
+            <p style="font-size:0.74rem;color:var(--ink-muted);margin-top:12px;line-height:1.4;">
+              <strong>Nota editable:</strong> Los tipos de IVA, márgenes y porcentajes fiscales/notariales mostrados son editables según tu comunidad autónoma y naturaleza de la obra.
+            </p>
+          </aside>
+        </div>
+
+        <!-- Catálogo local de tarifas (localStorage + CSV ;) -->
+        <details class="catalog-panel internal-only no-print" id="catalogoTarifas" open>
+          <summary>
+            <div>
+              <strong style="font-family:var(--font-serif);font-size:1.1rem;">Catálogo local de tarifas propias (<code>localStorage</code> + CSV <code>;</code>)</strong>
+              <span class="hint" id="catalogStatus" style="display:block;margin-top:2px;">Sustituye los costes unitarios orientativos por tus tarifas reales de material, mano de obra y subcontrata.</span>
+            </div>
+            <span class="btn btn-sm btn-outline">Abrir / Cerrar catálogo</span>
+          </summary>
+          <div class="catalog-body">
+            <div class="toolbar-group" style="margin-bottom:12px;">
+              <button type="button" class="btn btn-sm btn-emerald" id="btnApplyCatalogToBudget">Aplicar tarifas al presupuesto actual</button>
+              <button type="button" class="btn btn-sm btn-outline" id="btnAddTariff">+ Nueva tarifa</button>
+              <button type="button" class="btn btn-sm btn-outline" id="btnExportCsvTariffs">Exportar CSV Tarifas (;)</button>
+              <label class="btn btn-sm btn-outline" style="cursor:pointer;">
+                Importar CSV Tarifas
+                <input type="file" id="inputImportCsvTariffs" accept=".csv,text/csv" hidden />
+              </label>
+              <button type="button" class="preset-btn" id="btnResetTariffs">Restaurar ejemplo</button>
+            </div>
+            <div class="table-scroll">
+              <table class="ot-table">
+                <thead>
+                  <tr>
+                    <th style="width:72px;">Código</th>
+                    <th style="width:115px;">Capítulo</th>
+                    <th>Concepto</th>
+                    <th style="width:56px;">Ud</th>
+                    <th class="num" style="width:80px;">Material</th>
+                    <th class="num" style="width:80px;">Mano obra</th>
+                    <th class="num" style="width:86px;">Subcontrata</th>
+                    <th class="num" style="width:74px;">Otros</th>
+                    <th class="num" style="width:86px;">Coste/ud</th>
+                    <th style="width:68px;">IVA</th>
+                    <th style="width:86px;">Acción</th>
+                  </tr>
+                </thead>
+                <tbody id="tariffsTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Bloque 2: Comparador de costes reales y desviaciones -->
+    <section class="dev-section internal-only" id="desviaciones">
+      <div class="container">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>2. Control de costes reales y desviaciones (<code>ordentools.reforma.v1</code>)</h2>
+            <div class="toolbar-group">
+              <button type="button" class="btn btn-sm btn-outline" id="btnAddCost">+ Añadir gasto real</button>
+              <button type="button" class="btn btn-sm btn-outline" id="btnExportCsvCosts">CSV Costes (;)</button>
+              <label class="btn btn-sm btn-outline" style="cursor:pointer;">
+                Importar CSV Costes
+                <input type="file" id="inputImportCsvCosts" accept=".csv,text/csv" hidden />
+              </label>
+            </div>
+          </div>
+
+          <div class="dev-kpis">
+            <div class="kpi-card"><span class="k-label">Coste presupuestado</span><strong class="k-val" id="devBudget" style="font-size:1.2rem;">0,00 €</strong></div>
+            <div class="kpi-card"><span class="k-label">Coste real imputado</span><strong class="k-val" id="devActual" style="font-size:1.2rem;">0,00 €</strong></div>
+            <div class="kpi-card"><span class="k-label">Desviación total</span><strong class="k-val" id="devVariance" style="font-size:1.2rem;">0,00 €</strong></div>
+            <div class="kpi-card is-primary"><span class="k-label">Margen real restante</span><strong class="k-val" id="devRealMargin" style="font-size:1.2rem;">0,00 €</strong></div>
+          </div>
+
+          <div class="section-bar" style="margin-top:8px;">
+            <h3>Desviación por partida (Presupuesto + Extras aprobados vs. Real)</h3>
+          </div>
+          <div class="table-scroll" style="margin-bottom:20px;">
+            <table class="ot-table">
+              <thead>
+                <tr>
+                  <th>Partida</th>
+                  <th>Capítulo</th>
+                  <th class="num">Presupuestado</th>
+                  <th class="num">Coste Real</th>
+                  <th class="num">Desviación €</th>
+                  <th class="num">Desv. %</th>
+                  <th class="num">Margen Real</th>
+                  <th>Estado</th>
+                </tr>
+              </thead>
+              <tbody id="devItemTbody"></tbody>
+            </table>
+          </div>
+
+          <div class="section-bar">
+            <h3>Desviación por naturaleza de coste</h3>
+          </div>
+          <div class="table-scroll" style="margin-bottom:20px;">
+            <table class="ot-table">
+              <thead>
+                <tr>
+                  <th>Naturaleza</th>
+                  <th class="num">Presupuestado</th>
+                  <th class="num">Real</th>
+                  <th class="num">Desviación €</th>
+                  <th class="num">Desv. %</th>
+                </tr>
+              </thead>
+              <tbody id="devTypeTbody"></tbody>
+            </table>
+          </div>
+
+          <div class="section-bar">
+            <h3>Registro de costes reales (tickets, facturas de proveedor, partes de horas)</h3>
+          </div>
+          <div class="table-scroll">
+            <table class="ot-table">
+              <thead>
+                <tr>
+                  <th style="width:105px;">Fecha</th>
+                  <th style="width:74px;">Partida</th>
+                  <th style="width:118px;">Tipo</th>
+                  <th style="width:140px;">Proveedor / Operario</th>
+                  <th>Concepto</th>
+                  <th class="num" style="width:92px;">Base (€)</th>
+                  <th style="width:70px;">IVA</th>
+                  <th style="width:34px;"></th>
+                </tr>
+              </thead>
+              <tbody id="costsTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-section" id="faq">
+      <div class="container">
+        <h2>Preguntas frecuentes sobre presupuestos de reformas e IVA en España</h2>
+        <div class="faq-list">
+          <details class="faq-entry" open>
+            <summary>¿Cuándo aplica el IVA reducido del 10 % en reformas de vivienda?</summary>
+            <p>Según el art. 91.Uno.2.10º de la Ley del IVA, aplica el 10 % si el cliente es persona física (o comunidad de propietarios), la vivienda tiene más de 2 años desde su construcción/rehabilitación y el coste de los materiales aportados por el reformista <strong>no supera el 40 % de la base imponible</strong>. Esta herramienta te avisa automáticamente si cruzas ese umbral.</p>
+          </details>
+          <details class="faq-entry">
+            <summary>¿Cuál es la diferencia entre margen sobre venta y recargo (markup)?</summary>
+            <p>Un recargo del 25 % sobre un coste de 1.000 € da 1.250 € (tu margen real es solo 20 %). Un margen sobre venta del 25 % calcula <code>1.000 / (1 - 0,25) = 1.333,33 €</code>, garantizando que el 25 % de lo facturado es margen bruto.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main></div>
+  <div id="suite-flip" class="suite-pane"><main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-badge">Borrador paralelo · 100 % local · Compatible con ordentools.reforma.v1</div>
+          <h1>Compra + Reforma:<br /><span>Simulador Flip vs. Alquiler</span></h1>
+          <p class="hero-sub">Calcula el coste real todo incluido (compra, ITP/IVA, notaría, registro, gestoría y reforma importable) y compara al instante vender tras reformar frente a alquilar.</p>
+        </div>
+
+        <aside class="hero-example-card">
+          <div class="hec-head">
+            <span class="hec-badge">RESUMEN OPERACIÓN</span>
+            <span class="hec-meta" id="heroSqmMeta">75 m²</span>
+          </div>
+          <div class="hec-kpi">
+            <span class="hec-kpi-label">Coste total all-in (Compra + Reforma)</span>
+            <strong class="hec-kpi-val" id="heroAllIn">0,00 €</strong>
+            <span class="hec-kpi-sub" id="heroPerM2">0,00 €/m² todo incluido</span>
+          </div>
+          <dl class="hec-rows">
+            <div><dt>Flip · ROI neto / Beneficio</dt><dd id="heroFlipRoi">0,0 %</dd></div>
+            <div><dt>Flip · Umbral de salida (0 €)</dt><dd id="heroBreakEven">0,00 €</dd></div>
+            <div><dt>Alquiler · Yield bruto / neto</dt><dd id="heroRentYield">0,0 % / 0,0 %</dd></div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="calc-section">
+      <div class="container">
+        <div class="tabs-bar" role="tablist">
+          <button type="button" class="tab-btn is-active" data-tab="tab-coste" role="tab" aria-selected="true">1. Coste total Compra + Reforma</button>
+          <button type="button" class="tab-btn" data-tab="tab-flip" role="tab" aria-selected="false">2. Simulador Flip vs. Alquiler</button>
+        </div>
+
+        <!-- TAB 1: COMPRA + REFORMA -->
+        <div class="tab-pane is-active" id="tab-coste">
+          <div class="flip-grid">
+            <div class="panel">
+              <div class="panel-header">
+                <h2>1. Datos de compra y presupuesto de reforma</h2>
+                <span class="hint">Recálculo instantáneo</span>
+              </div>
+
+              <div class="import-strip">
+                <div>
+                  <strong>Puente directo con OrdenTools Reformas (ordentools.reforma.v1)</strong>
+                  <span id="importStatus">Importa un archivo .json de presupuesto o sincroniza desde localStorage.</span>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="btn btn-sm btn-outline" id="btnSyncLocal">Leer localStorage</button>
+                  <label class="btn btn-sm btn-emerald" style="cursor:pointer;">
+                    Importar JSON reforma
+                    <input type="file" id="inputReformJson" accept=".json,application/json" hidden />
+                  </label>
+                </div>
+              </div>
+
+              <div class="subhead">A. Compra y gastos de escritura</div>
+              <div class="inputs-2col">
+                <div class="field">
+                  <label for="purchasePrice">Precio de compra (€)</label>
+                  <input type="number" id="purchasePrice" value="140000" min="0" step="1000" />
+                </div>
+                <div class="field">
+                  <label for="sqm">Superficie útil (m²)</label>
+                  <input type="number" id="sqm" value="75" min="10" step="1" />
+                </div>
+                <div class="field">
+                  <label for="ccaaSelect">Comunidad Autónoma (Impuesto Transmisiones · ITP)</label>
+                  <select id="ccaaSelect">
+                    <option value="madrid">Comunidad de Madrid (6 %)</option>
+                    <option value="andalucia">Andalucía (7 %)</option>
+                    <option value="aragon">Aragón (8 %)</option>
+                    <option value="asturias">Asturias (8 %)</option>
+                    <option value="baleares">Islas Baleares (8 %)</option>
+                    <option value="canarias">Canarias (6,5 %)</option>
+                    <option value="cantabria">Cantabria (9 %)</option>
+                    <option value="castilla_la_mancha">Castilla-La Mancha (9 %)</option>
+                    <option value="castilla_y_leon">Castilla y León (8 %)</option>
+                    <option value="cataluna">Cataluña (10 %)</option>
+                    <option value="comunidad_valenciana">Comunitat Valenciana (10 %)</option>
+                    <option value="extremadura">Extremadura (8 %)</option>
+                    <option value="galicia">Galicia (8 %)</option>
+                    <option value="murcia" selected>Región de Murcia (8 %)</option>
+                    <option value="navarra">Navarra (6 %)</option>
+                    <option value="pais_vasco">País Vasco (7 % gen. · 4 % viv. hab.)</option>
+                    <option value="la_rioja">La Rioja (7 %)</option>
+                    <option value="ceuta_melilla">Ceuta y Melilla (6 %)</option>
+                    <option value="obra_nueva">Obra nueva (10 % IVA + ~1,2 % AJD)</option>
+                    <option value="personalizado">Personalizado (editar % abajo)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="purchaseTaxPct">ITP / Impuesto compra aplicado (% editable)</label>
+                  <input type="number" id="purchaseTaxPct" value="8" min="0" max="25" step="0.5" />
+                </div>
+                <div class="field">
+                  <label for="brokerBuyEur">Agencia / PSI compra (€)</label>
+                  <input type="number" id="brokerBuyEur" value="0" min="0" step="250" />
+                </div>
+                <div class="field">
+                  <label for="notaryEur">Notaría (€)</label>
+                  <input type="number" id="notaryEur" value="900" min="0" step="50" />
+                </div>
+                <div class="field">
+                  <label for="registryEur">Registro de la Propiedad (€)</label>
+                  <input type="number" id="registryEur" value="550" min="0" step="50" />
+                </div>
+                <div class="field">
+                  <label for="gestoriaEur">Gestoría / Tramitación (€)</label>
+                  <input type="number" id="gestoriaEur" value="450" min="0" step="50" />
+                </div>
+              </div>
+
+              <div class="subhead">B. Reforma y costes durante la obra</div>
+              <div class="profile-pills" role="radiogroup" aria-label="Perfil de coste de reforma">
+                <button type="button" class="profile-pill" data-profile="promotor">
+                  <strong>Ajustado / promotor</strong>
+                  <span>~420 €/m² · 5 % imprev.</span>
+                </button>
+                <button type="button" class="profile-pill" data-profile="estandar">
+                  <strong>Estándar</strong>
+                  <span>~650 €/m² · 10 % imprev.</span>
+                </button>
+                <button type="button" class="profile-pill is-active" data-profile="personalizado">
+                  <strong>Personalizado</strong>
+                  <span>Manual o JSON importado</span>
+                </button>
+              </div>
+              <div class="inputs-2col">
+                <div class="field">
+                  <label for="reformBaseEur">Presupuesto reforma base sin IVA (€)</label>
+                  <input type="number" id="reformBaseEur" value="36000" min="0" step="500" />
+                </div>
+                <div class="field">
+                  <label for="reformVatPct">IVA efectivo reforma (%)</label>
+                  <input type="number" id="reformVatPct" value="10" min="0" max="21" step="0.5" />
+                </div>
+                <div class="field">
+                  <label for="reformContingencyPct">Colchón imprevistos obra (%)</label>
+                  <input type="number" id="reformContingencyPct" value="10" min="0" max="30" step="1" />
+                </div>
+                <div class="field">
+                  <label for="holdingMonths">Duración obra + salida (meses)</label>
+                  <input type="number" id="holdingMonths" value="6" min="1" max="36" step="1" />
+                </div>
+                <div class="field">
+                  <label for="holdingMonthlyEur">Gastos mensuales tenencia (IBI/com./luz)</label>
+                  <input type="number" id="holdingMonthlyEur" value="200" min="0" step="20" />
+                </div>
+              </div>
+            </div>
+
+            <aside class="panel">
+              <div class="panel-header">
+                <h2>Desglose All-In</h2>
+                <span class="hint">Capital necesario</span>
+              </div>
+              <div class="kpi-box is-primary">
+                <span class="k-lbl">Coste total invertido (All-In)</span>
+                <strong class="k-num" id="outAllIn">0,00 €</strong>
+              </div>
+              <dl class="dl-ledger">
+                <div><dt>Valor de compra</dt><dd id="outPurchase">0,00 €</dd></div>
+                <div><dt>Impuestos compra (ITP / IVA+AJD)</dt><dd id="outTaxes">0,00 €</dd></div>
+                <div><dt>Notaría + Registro + Gestoría + PSI</dt><dd id="outClosing">0,00 €</dd></div>
+                <div><dt>Reforma base + imprevistos (sin IVA)</dt><dd id="outReformNet">0,00 €</dd></div>
+                <div><dt>IVA reforma</dt><dd id="outReformVat">0,00 €</dd></div>
+                <div><dt>Tenencia durante obra/venta</dt><dd id="outHolding">0,00 €</dd></div>
+                <div><dt><strong>Coste total por m²</strong></dt><dd id="outPerM2">0,00 €/m²</dd></div>
+              </dl>
+              <button type="button" class="btn btn-emerald" id="btnGoTab2" style="width:100%;">Simular Flip vs. Alquiler →</button>
+            </aside>
+          </div>
+        </div>
+
+        <!-- TAB 2: FLIP VS ALQUILER -->
+        <div class="tab-pane" id="tab-flip">
+          <div class="compare-2col" style="margin-bottom:20px;">
+            <div class="panel">
+              <div class="panel-header">
+                <h2>Parámetros de Venta (Flip)</h2>
+                <span class="scenario-tag tag-flip" style="margin:0;">FLIP</span>
+              </div>
+              <div class="inputs-2col">
+                <div class="field">
+                  <label for="salePriceEur">Precio de venta objetivo (€)</label>
+                  <input type="number" id="salePriceEur" value="255000" min="0" step="1000" />
+                </div>
+                <div class="field">
+                  <label for="saleAgencyPct">Agencia venta (% sin IVA)</label>
+                  <input type="number" id="saleAgencyPct" value="3" min="0" max="10" step="0.5" />
+                </div>
+                <div class="field">
+                  <label for="plusvaliaEur">Plusvalía municipal est. (€)</label>
+                  <input type="number" id="plusvaliaEur" value="1200" min="0" step="100" />
+                </div>
+                <div class="field">
+                  <label for="otherSaleCostsEur">CEE, staging y cancelación (€)</label>
+                  <input type="number" id="otherSaleCostsEur" value="600" min="0" step="100" />
+                </div>
+                <div class="field">
+                  <label for="taxRegime">Régimen fiscal de salida</label>
+                  <select id="taxRegime">
+                    <option value="persona_fisica" selected>Persona física (IRPF ahorro 19–30 %)</option>
+                    <option value="autonomo">Autónomo (IRPF actividad · tipo editable)</option>
+                    <option value="sociedad_sl">Sociedad SL (Impuesto Sociedades 25 % / 15 %)</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="capitalGainsTaxPct">Tipo aplicable (%) — editable en Autónomo/SL</label>
+                  <input type="number" id="capitalGainsTaxPct" value="25" min="0" max="55" step="0.5" />
+                </div>
+                <div class="field">
+                  <label for="deductibleImprovementsEur">Mejoras / obras justificadas deducibles (€, vacío = auto)</label>
+                  <input type="number" id="deductibleImprovementsEur" placeholder="Auto (total reforma)" min="0" step="500" />
+                </div>
+                <div class="field">
+                  <label for="deductibleSaleCostsEur">Gastos venta/agencia/plusvalía deducibles (€, vacío = auto)</label>
+                  <input type="number" id="deductibleSaleCostsEur" placeholder="Auto (total gastos venta)" min="0" step="100" />
+                </div>
+                <div class="field">
+                  <label for="taxableGainOverrideEur">Base imponible ganancia (€, vacío = auto)</label>
+                  <input type="number" id="taxableGainOverrideEur" placeholder="Auto (venta - compra - deducibles)" min="0" step="500" />
+                </div>
+              </div>
+              <div class="tax-note" id="taxRegimeNote">
+                <strong>Régimen fiscal editable:</strong> elige <code>persona_fisica</code> (escala ahorro IRPF 19–30 %), <code>autonomo</code> (actividad económica) o <code>sociedad_sl</code> (IS) y ajusta las mejoras justificadas o gastos de salida deducibles.
+              </div>
+            </div>
+
+            <div class="panel">
+              <div class="panel-header">
+                <h2>Parámetros de Alquiler</h2>
+                <span class="scenario-tag tag-rent" style="margin:0;">BUY & HOLD</span>
+              </div>
+              <div class="inputs-2col">
+                <div class="field">
+                  <label for="monthlyRentEur">Alquiler mensual estimado (€)</label>
+                  <input type="number" id="monthlyRentEur" value="1150" min="0" step="25" />
+                </div>
+                <div class="field">
+                  <label for="vacancyMonths">Vacío estimado (meses/año)</label>
+                  <input type="number" id="vacancyMonths" value="0.5" min="0" max="6" step="0.5" />
+                </div>
+                <div class="field">
+                  <label for="annualExpensesEur">Gastos anuales (IBI/com./seg./mant.)</label>
+                  <input type="number" id="annualExpensesEur" value="1500" min="0" step="100" />
+                </div>
+                <div class="field">
+                  <label for="managementPct">Gestión inmobiliaria (%)</label>
+                  <input type="number" id="managementPct" value="0" min="0" max="15" step="1" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="compare-2col">
+            <!-- Resultado Flip -->
+            <div class="scenario-card">
+              <span class="scenario-tag tag-flip">Escenario 1 · Reforma y Venta (Flip)</span>
+              <div class="kpi-box is-primary" id="flipKpiBox">
+                <span class="k-lbl">ROI neto sobre capital invertido</span>
+                <strong class="k-num" id="outFlipRoi">0,0 %</strong>
+              </div>
+              <dl class="dl-ledger">
+                <div><dt>Beneficio neto tras impuestos</dt><dd id="outFlipNetProfit">0,00 €</dd></div>
+                <div><dt>Beneficio bruto (antes de impuestos)</dt><dd id="outFlipGrossProfit">0,00 €</dd></div>
+                <div><dt>Deducibles salida (mejoras + venta)</dt><dd id="outFlipDeductibles">0,00 €</dd></div>
+                <div><dt>Base imponible ganancia</dt><dd id="outFlipTaxBase">0,00 €</dd></div>
+                <div><dt>Tipo efectivo fiscal aplicado</dt><dd id="outFlipEffRate">0,00 %</dd></div>
+                <div><dt id="outFlipTaxLabel">Impuesto salida</dt><dd id="outFlipTaxAmt">0,00 €</dd></div>
+                <div><dt>Margen bruto sobre venta</dt><dd id="outFlipMargin">0,0 %</dd></div>
+                <div><dt>ROI neto anualizado</dt><dd id="outFlipAnnRoi">0,0 %</dd></div>
+                <div><dt>Gastos de venta (agencia+IVA+plusv.)</dt><dd id="outFlipSaleCosts">0,00 €</dd></div>
+                <div><dt><strong>Umbral de salida (0 € beneficio)</strong></dt><dd id="outBreakEven">0,00 €</dd></div>
+                <div><dt>Margen de seguridad sobre salida</dt><dd id="outSafety">0,00 € (0,0 %)</dd></div>
+              </dl>
+            </div>
+
+            <!-- Resultado Alquiler -->
+            <div class="scenario-card">
+              <span class="scenario-tag tag-rent">Escenario 2 · Mantener en Alquiler</span>
+              <div class="kpi-box is-primary">
+                <span class="k-lbl">Rentabilidad neta (Yield Neto)</span>
+                <strong class="k-num" id="outRentNetYield">0,0 %</strong>
+              </div>
+              <dl class="dl-ledger">
+                <div><dt>Rentabilidad bruta (Yield Bruto)</dt><dd id="outRentGrossYield">0,0 %</dd></div>
+                <div><dt>Ingresos brutos anuales</dt><dd id="outRentGrossAnn">0,00 €</dd></div>
+                <div><dt>Gastos operativos anuales</dt><dd id="outRentExpAnn">0,00 €</dd></div>
+                <div><dt>Cashflow neto anual (NOI)</dt><dd id="outRentNetAnn">0,00 €</dd></div>
+                <div><dt>Cashflow neto mensual</dt><dd id="outRentNetMo">0,00 €/mes</dd></div>
+                <div><dt><strong>Retorno de inversión (Payback)</strong></dt><dd id="outPayback">0,0 años</dd></div>
+              </dl>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main></div>
+
+  <footer class="footer">
+    <div class="container">
+      <p><strong>Preview privada no indexable (<code>noindex</code>):</strong> Herramientas 100 % locales en tu navegador. Los presets son ejemplos orientativos y todos los importes y porcentajes fiscales/notariales son editables.</p>
+      <p class="copy">© 2027 OrdenTools · Suite Reformas + Flip vs. Alquiler · hola@ordentools.com</p>
+    </div>
+  </footer>
+
+  <script>/**
+ * OrdenTools Reformas — Pure Calculation & Tax Bridge Module
+ * Schema: ordentools.reforma.v1
+ * Compatible with Browser (window.OrdenToolsReformaBridge) and Node.js (CommonJS).
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory();
+  } else {
+    root.OrdenToolsReformaBridge = factory();
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  const SCHEMA_VERSION = 'ordentools.reforma.v1';
+  const COST_TYPES = ['material', 'subcontrata', 'mano_obra', 'maquinaria', 'otros'];
+  const DEFAULT_INCLUDED_STATUSES = ['en_curso'];
+  const IVA_10_MATERIAL_THRESHOLD = 0.40;
+
+  function round2(n) {
+    return Math.round((Number(n) || 0) * 100) / 100;
+  }
+
+  function round4(n) {
+    return Math.round((Number(n) || 0) * 10000) / 10000;
+  }
+
+  function safeNum(n, fallback) {
+    const v = Number(n);
+    return Number.isFinite(v) ? v : (fallback || 0);
+  }
+
+  function isVat10(rate) {
+    return Math.abs(safeNum(rate, 0) - 0.10) < 0.0005;
+  }
+
+  /**
+   * Computes net client price from internal net cost and margin/markup percentage.
+   * - margin: cost / (1 - m)
+   * - markup: cost * (1 + m)
+   */
+  function computePriceNet(costNet, marginPct, pricingMode) {
+    const cost = Math.max(0, safeNum(costNet, 0));
+    const pct = Math.max(0, safeNum(marginPct, 0)) / 100;
+    if (pricingMode === 'markup') {
+      return round2(cost * (1 + pct));
+    }
+    const clamped = Math.min(0.95, pct);
+    return round2(cost / (1 - clamped));
+  }
+
+  /**
+   * Computes full financial summary for a single ordentools.reforma.v1 document.
+   */
+  function computeProjectSummary(doc) {
+    const project = (doc && doc.project) || {};
+    const pricingMode = project.pricing_mode === 'markup' ? 'markup' : 'margin';
+    const defaultMargin = safeNum(project.default_margin_pct, 25);
+    const defaultVat = safeNum(project.default_vat_rate, 0.10);
+
+    const budgetItems = Array.isArray(doc && doc.budget_items) ? doc.budget_items : [];
+    const changeOrders = Array.isArray(doc && doc.change_orders) ? doc.change_orders : [];
+    const actualCosts = Array.isArray(doc && doc.actual_costs) ? doc.actual_costs : [];
+
+    let baseCostNet = 0;
+    let baseClientNet = 0;
+    let baseClientVat = 0;
+    let budgetMaterialNet = 0;
+    let base10Net = 0;
+    const vatBreakdown = {};
+
+    const itemsComputed = budgetItems.map(function (item) {
+      const qty = Math.max(0, safeNum(item.qty, 0));
+      const split = item.cost_split || {};
+      const splitSum =
+        Math.max(0, safeNum(split.material, 0)) +
+        Math.max(0, safeNum(split.mano_obra, 0)) +
+        Math.max(0, safeNum(split.subcontrata, 0)) +
+        Math.max(0, safeNum(split.otros, 0));
+      const unitCost = splitSum > 0 ? splitSum : Math.max(0, safeNum(item.unit_cost_net, 0));
+      const costNet = round2(qty * unitCost);
+      const marginPct = item.margin_pct !== undefined && item.margin_pct !== null && item.margin_pct !== ''
+        ? safeNum(item.margin_pct, defaultMargin)
+        : defaultMargin;
+      const vatRate = item.vat_rate !== undefined && item.vat_rate !== null && item.vat_rate !== ''
+        ? safeNum(item.vat_rate, defaultVat)
+        : defaultVat;
+
+      const priceNet = computePriceNet(costNet, marginPct, pricingMode);
+      const vatAmount = round2(priceNet * vatRate);
+      const priceGross = round2(priceNet + vatAmount);
+      const marginEur = round2(priceNet - costNet);
+      const realMarginPct = priceNet > 0 ? round2((marginEur / priceNet) * 100) : 0;
+      const itemMaterialNet = round2(qty * Math.max(0, safeNum(split.material, 0)));
+
+      baseCostNet = round2(baseCostNet + costNet);
+      baseClientNet = round2(baseClientNet + priceNet);
+      baseClientVat = round2(baseClientVat + vatAmount);
+      budgetMaterialNet = round2(budgetMaterialNet + itemMaterialNet);
+      if (isVat10(vatRate)) {
+        base10Net = round2(base10Net + priceNet);
+      }
+
+      const rateKey = String(round4(vatRate));
+      if (!vatBreakdown[rateKey]) {
+        vatBreakdown[rateKey] = { rate: vatRate, baseNet: 0, vatAmount: 0 };
+      }
+      vatBreakdown[rateKey].baseNet = round2(vatBreakdown[rateKey].baseNet + priceNet);
+      vatBreakdown[rateKey].vatAmount = round2(vatBreakdown[rateKey].vatAmount + vatAmount);
+
+      return {
+        item_id: item.item_id || '',
+        chapter: item.chapter || 'General',
+        description: item.description || '',
+        unit: item.unit || 'ud',
+        qty: qty,
+        unitCostNet: round2(unitCost),
+        costNet: costNet,
+        marginPct: marginPct,
+        priceNet: priceNet,
+        vatRate: vatRate,
+        vatAmount: vatAmount,
+        priceGross: priceGross,
+        marginEur: marginEur,
+        realMarginPct: realMarginPct,
+        materialNet: itemMaterialNet,
+      };
+    });
+
+    let approvedExtrasCostNet = 0;
+    let approvedExtrasClientNet = 0;
+    let approvedExtrasClientVat = 0;
+    let proposedExtrasClientNet = 0;
+    let approvedExtrasCount = 0;
+
+    changeOrders.forEach(function (ch) {
+      const status = String(ch.status || 'propuesto').toLowerCase();
+      const costNet = Math.max(0, safeNum(ch.cost_net, 0));
+      const priceNet = Math.max(0, safeNum(ch.price_net, 0));
+      const vatRate = ch.vat_rate !== undefined && ch.vat_rate !== null && ch.vat_rate !== ''
+        ? safeNum(ch.vat_rate, defaultVat)
+        : defaultVat;
+      const vatAmount = round2(priceNet * vatRate);
+
+      if (status === 'aprobado') {
+        approvedExtrasCount += 1;
+        approvedExtrasCostNet = round2(approvedExtrasCostNet + costNet);
+        approvedExtrasClientNet = round2(approvedExtrasClientNet + priceNet);
+        approvedExtrasClientVat = round2(approvedExtrasClientVat + vatAmount);
+        if (isVat10(vatRate)) {
+          base10Net = round2(base10Net + priceNet);
+        }
+        const rateKey = String(round4(vatRate));
+        if (!vatBreakdown[rateKey]) {
+          vatBreakdown[rateKey] = { rate: vatRate, baseNet: 0, vatAmount: 0 };
+        }
+        vatBreakdown[rateKey].baseNet = round2(vatBreakdown[rateKey].baseNet + priceNet);
+        vatBreakdown[rateKey].vatAmount = round2(vatBreakdown[rateKey].vatAmount + vatAmount);
+      } else if (status === 'propuesto') {
+        proposedExtrasClientNet = round2(proposedExtrasClientNet + priceNet);
+      }
+    });
+
+    const totalCostNet = round2(baseCostNet + approvedExtrasCostNet);
+    const totalClientNet = round2(baseClientNet + approvedExtrasClientNet);
+    const totalClientVat = round2(baseClientVat + approvedExtrasClientVat);
+    const totalClientGross = round2(totalClientNet + totalClientVat);
+    const totalMarginEur = round2(totalClientNet - totalCostNet);
+    const totalMarginPct = totalClientNet > 0 ? round2((totalMarginEur / totalClientNet) * 100) : 0;
+
+    let actualMaterialNet = 0;
+    actualCosts.forEach(function (c) {
+      if (String(c.cost_type || '').toLowerCase() === 'material') {
+        actualMaterialNet = round2(actualMaterialNet + Math.max(0, safeNum(c.amount_net, 0)));
+      }
+    });
+
+    const effectiveMaterialNet = actualMaterialNet > 0 ? actualMaterialNet : budgetMaterialNet;
+    const materialRatioOn10 = base10Net > 0 ? round4(effectiveMaterialNet / base10Net) : 0;
+    const alerts = [];
+    if (base10Net > 0 && materialRatioOn10 > IVA_10_MATERIAL_THRESHOLD) {
+      alerts.push({
+        code: 'IVA_10_MATERIAL_OVER_40',
+        severity: 'warning',
+        projectId: project.id || '',
+        projectName: project.name || 'Obra sin título',
+        materialCostNet: effectiveMaterialNet,
+        materialSource: actualMaterialNet > 0 ? 'actual' : 'budget',
+        base10Net: base10Net,
+        materialRatio: materialRatioOn10,
+        materialRatioPct: round2(materialRatioOn10 * 100),
+        message:
+          'Los materiales (' +
+          round2(materialRatioOn10 * 100) +
+          ' %) superan el límite del 40 % sobre la base al 10 % de IVA (art. 91.Uno.2.10º LIVA). Revisa si la obra debe tributar al 21 %.',
+      });
+    }
+
+    return {
+      items: itemsComputed,
+      baseCostNet: baseCostNet,
+      baseClientNet: baseClientNet,
+      baseClientVat: baseClientVat,
+      approvedExtrasCount: approvedExtrasCount,
+      approvedExtrasCostNet: approvedExtrasCostNet,
+      approvedExtrasClientNet: approvedExtrasClientNet,
+      approvedExtrasClientVat: approvedExtrasClientVat,
+      proposedExtrasClientNet: proposedExtrasClientNet,
+      totalCostNet: totalCostNet,
+      totalClientNet: totalClientNet,
+      totalClientVat: totalClientVat,
+      totalClientGross: totalClientGross,
+      totalMarginEur: totalMarginEur,
+      totalMarginPct: totalMarginPct,
+      vatBreakdown: Object.values(vatBreakdown).sort(function (a, b) {
+        return a.rate - b.rate;
+      }),
+      base10Net: base10Net,
+      budgetMaterialNet: budgetMaterialNet,
+      actualMaterialNet: actualMaterialNet,
+      effectiveMaterialNet: effectiveMaterialNet,
+      materialRatioOn10: materialRatioOn10,
+      alerts: alerts,
+    };
+  }
+
+  /**
+   * Compares budgeted costs (including approved change orders) vs actual_costs
+   * both by budget item (item_id) and by cost_type.
+   */
+  function computeDeviations(doc) {
+    const summary = computeProjectSummary(doc);
+    const budgetItems = Array.isArray(doc && doc.budget_items) ? doc.budget_items : [];
+    const changeOrders = Array.isArray(doc && doc.change_orders) ? doc.change_orders : [];
+    const actualCosts = Array.isArray(doc && doc.actual_costs) ? doc.actual_costs : [];
+
+    const byItemMap = {};
+    summary.items.forEach(function (it) {
+      byItemMap[it.item_id] = {
+        item_id: it.item_id,
+        chapter: it.chapter,
+        description: it.description,
+        budgetCostNet: it.costNet,
+        clientPriceNet: it.priceNet,
+        actualCostNet: 0,
+        byType: { material: 0, subcontrata: 0, mano_obra: 0, maquinaria: 0, otros: 0 },
+      };
+    });
+
+    changeOrders.forEach(function (ch) {
+      if (String(ch.status || '').toLowerCase() !== 'aprobado') return;
+      const key = ch.item_id && byItemMap[ch.item_id] ? ch.item_id : '__EXTRAS__';
+      if (!byItemMap[key]) {
+        byItemMap[key] = {
+          item_id: key,
+          chapter: 'Extras aprobados',
+          description: 'Modificaciones aprobadas sin partida asignada',
+          budgetCostNet: 0,
+          clientPriceNet: 0,
+          actualCostNet: 0,
+          byType: { material: 0, subcontrata: 0, mano_obra: 0, maquinaria: 0, otros: 0 },
+        };
+      }
+      byItemMap[key].budgetCostNet = round2(byItemMap[key].budgetCostNet + Math.max(0, safeNum(ch.cost_net, 0)));
+      byItemMap[key].clientPriceNet = round2(byItemMap[key].clientPriceNet + Math.max(0, safeNum(ch.price_net, 0)));
+    });
+
+    const byCostType = {};
+    COST_TYPES.forEach(function (t) {
+      byCostType[t] = { cost_type: t, budgetNet: 0, actualNet: 0, varianceEur: 0, variancePct: 0 };
+    });
+
+    budgetItems.forEach(function (item) {
+      const qty = Math.max(0, safeNum(item.qty, 0));
+      const split = item.cost_split || {};
+      const splitSum =
+        Math.max(0, safeNum(split.material, 0)) +
+        Math.max(0, safeNum(split.mano_obra, 0)) +
+        Math.max(0, safeNum(split.subcontrata, 0)) +
+        Math.max(0, safeNum(split.maquinaria, 0)) +
+        Math.max(0, safeNum(split.otros, 0));
+
+      if (splitSum > 0) {
+        COST_TYPES.forEach(function (t) {
+          const val = round2(qty * Math.max(0, safeNum(split[t], 0)));
+          byCostType[t].budgetNet = round2(byCostType[t].budgetNet + val);
+        });
+      } else {
+        const val = round2(qty * Math.max(0, safeNum(item.unit_cost_net, 0)));
+        byCostType.otros.budgetNet = round2(byCostType.otros.budgetNet + val);
+      }
+    });
+
+    let totalActualCostNet = 0;
+
+    actualCosts.forEach(function (c) {
+      const amt = Math.max(0, safeNum(c.amount_net, 0));
+      const rawType = String(c.cost_type || 'otros').toLowerCase();
+      const type = COST_TYPES.indexOf(rawType) >= 0 ? rawType : 'otros';
+      const itemKey = c.item_id && byItemMap[c.item_id] ? c.item_id : '__SIN_PARTIDA__';
+
+      if (!byItemMap[itemKey]) {
+        byItemMap[itemKey] = {
+          item_id: itemKey,
+          chapter: 'Sin asignar',
+          description: 'Costes reales sin partida vinculada',
+          budgetCostNet: 0,
+          clientPriceNet: 0,
+          actualCostNet: 0,
+          byType: { material: 0, subcontrata: 0, mano_obra: 0, maquinaria: 0, otros: 0 },
+        };
+      }
+
+      byItemMap[itemKey].actualCostNet = round2(byItemMap[itemKey].actualCostNet + amt);
+      byItemMap[itemKey].byType[type] = round2(byItemMap[itemKey].byType[type] + amt);
+      byCostType[type].actualNet = round2(byCostType[type].actualNet + amt);
+      totalActualCostNet = round2(totalActualCostNet + amt);
+    });
+
+    const byItem = Object.values(byItemMap).map(function (row) {
+      const varianceEur = round2(row.actualCostNet - row.budgetCostNet);
+      const variancePct = row.budgetCostNet > 0 ? round2((varianceEur / row.budgetCostNet) * 100) : (row.actualCostNet > 0 ? 100 : 0);
+      const realMarginEur = round2(row.clientPriceNet - row.actualCostNet);
+      const realMarginPct = row.clientPriceNet > 0 ? round2((realMarginEur / row.clientPriceNet) * 100) : 0;
+      const status = varianceEur > 0.01 ? 'overrun' : varianceEur < -0.01 ? 'under' : 'on_track';
+
+      return {
+        item_id: row.item_id,
+        chapter: row.chapter,
+        description: row.description,
+        budgetCostNet: row.budgetCostNet,
+        actualCostNet: row.actualCostNet,
+        varianceEur: varianceEur,
+        variancePct: variancePct,
+        clientPriceNet: row.clientPriceNet,
+        realMarginEur: realMarginEur,
+        realMarginPct: realMarginPct,
+        status: status,
+        byType: row.byType,
+      };
+    });
+
+    const byTypeList = COST_TYPES.map(function (t) {
+      const entry = byCostType[t];
+      entry.varianceEur = round2(entry.actualNet - entry.budgetNet);
+      entry.variancePct = entry.budgetNet > 0 ? round2((entry.varianceEur / entry.budgetNet) * 100) : (entry.actualNet > 0 ? 100 : 0);
+      return entry;
+    });
+
+    const totalBudgetCostNet = summary.totalCostNet;
+    const totalVarianceEur = round2(totalActualCostNet - totalBudgetCostNet);
+    const totalVariancePct = totalBudgetCostNet > 0 ? round2((totalVarianceEur / totalBudgetCostNet) * 100) : 0;
+    const realMarginEur = round2(summary.totalClientNet - totalActualCostNet);
+    const realMarginPct = summary.totalClientNet > 0 ? round2((realMarginEur / summary.totalClientNet) * 100) : 0;
+
+    return {
+      byItem: byItem,
+      byCostType: byTypeList,
+      totals: {
+        budgetCostNet: totalBudgetCostNet,
+        actualCostNet: totalActualCostNet,
+        varianceEur: totalVarianceEur,
+        variancePct: totalVariancePct,
+        clientPriceNet: summary.totalClientNet,
+        plannedMarginEur: summary.totalMarginEur,
+        plannedMarginPct: summary.totalMarginPct,
+        realMarginEur: realMarginEur,
+        realMarginPct: realMarginPct,
+      },
+    };
+  }
+
+  /**
+   * Pure tax bridge function for OrdenTools Autónomos 2027 & PYME / SL 2027.
+   * Aggregates active works ('en_curso' by default) and approved change orders into:
+   * - ingMes, gasMes, ivaVentas, ivaGastos
+   * - alerts (specifically IVA_10_MATERIAL_OVER_40 when materials > 40% on 10% VAT works)
+   */
+  function toOrdenToolsTaxBridge(projects, months, options) {
+    const list = Array.isArray(projects) ? projects : (projects ? [projects] : []);
+    const safeMonths = Math.max(0.1, safeNum(months, 1) || 1);
+    const opts = options || {};
+    const includedStatuses = Array.isArray(opts.includedStatuses) && opts.includedStatuses.length
+      ? opts.includedStatuses.map(function (s) { return String(s).toLowerCase(); })
+      : DEFAULT_INCLUDED_STATUSES;
+    const defaultExpenseVat = safeNum(opts.defaultExpenseVat, 0.21);
+
+    let totalSalesNet = 0;
+    let totalSalesVat = 0;
+    let totalExpensesNet = 0;
+    let totalExpensesVat = 0;
+    let projectsIncluded = 0;
+    const alerts = [];
+
+    list.forEach(function (doc) {
+      if (!doc || typeof doc !== 'object') return;
+      const proj = doc.project || {};
+      const status = String(proj.status || 'borrador').toLowerCase();
+      if (includedStatuses.indexOf(status) === -1) return;
+
+      projectsIncluded += 1;
+      const summary = computeProjectSummary(doc);
+      totalSalesNet = round2(totalSalesNet + summary.totalClientNet);
+      totalSalesVat = round2(totalSalesVat + summary.totalClientVat);
+
+      const actualCosts = Array.isArray(doc.actual_costs) ? doc.actual_costs : [];
+      if (actualCosts.length > 0) {
+        actualCosts.forEach(function (c) {
+          const amt = Math.max(0, safeNum(c.amount_net, 0));
+          const dedPct = c.deductible_pct !== undefined && c.deductible_pct !== null && c.deductible_pct !== ''
+            ? Math.min(1, Math.max(0, safeNum(c.deductible_pct, 1)))
+            : 1;
+          const vatRate = c.vat_rate !== undefined && c.vat_rate !== null && c.vat_rate !== ''
+            ? Math.max(0, safeNum(c.vat_rate, defaultExpenseVat))
+            : defaultExpenseVat;
+          const dedNet = round2(amt * dedPct);
+          const dedVat = round2(dedNet * vatRate);
+          totalExpensesNet = round2(totalExpensesNet + dedNet);
+          totalExpensesVat = round2(totalExpensesVat + dedVat);
+        });
+      } else {
+        // Fallback to budgeted cost when no actual tickets have been recorded yet
+        totalExpensesNet = round2(totalExpensesNet + summary.totalCostNet);
+        totalExpensesVat = round2(totalExpensesVat + round2(summary.totalCostNet * defaultExpenseVat));
+      }
+
+      summary.alerts.forEach(function (a) {
+        alerts.push(a);
+      });
+    });
+
+    const ingMes = round2(totalSalesNet / safeMonths);
+    const gasMes = round2(totalExpensesNet / safeMonths);
+    const ivaVentas = totalSalesNet > 0 ? round4(totalSalesVat / totalSalesNet) : 0;
+    const ivaGastos = totalExpensesNet > 0 ? round4(totalExpensesVat / totalExpensesNet) : 0;
+
+    return {
+      schema_version: SCHEMA_VERSION,
+      ingMes: ingMes,
+      gasMes: gasMes,
+      ivaVentas: ivaVentas,
+      ivaGastos: ivaGastos,
+      months: safeMonths,
+      projectsIncluded: projectsIncluded,
+      totals: {
+        salesNet: totalSalesNet,
+        salesVat: totalSalesVat,
+        expensesNet: totalExpensesNet,
+        expensesVat: totalExpensesVat,
+        netVatPosition: round2(totalSalesVat - totalExpensesVat),
+      },
+      alerts: alerts,
+    };
+  }
+
+  /**
+   * Generates a complete, realistic Spain 2026-2027 reform budget (ordentools.reforma.v1)
+   * from high-level project parameters (m2, bedrooms, bathrooms, kitchen, quality tier,
+   * region, elevator, and trade toggles).
+   */
+  function generateReformBudget(params) {
+    const p = params || {};
+    const scope = p.scope || 'integral';
+    const sqm = Math.max(4, Math.min(500, safeNum(p.sqm, scope === 'bano' ? 6 : scope === 'cocina' ? 10 : 75)));
+    const bedrooms = Math.max(0, Math.min(10, Math.round(safeNum(p.bedrooms, scope === 'integral' || scope === 'lavado' ? 3 : 0))));
+    const bathrooms = Math.max(0, Math.min(6, Math.round(safeNum(p.bathrooms, scope === 'cocina' ? 0 : scope === 'bano' ? 1 : 2))));
+    const kitchen = p.kitchen || (scope === 'bano' ? 'no' : 'completa');
+    const quality = p.quality || 'media';
+    const region = p.region || 'media';
+    const hasElevator = p.hasElevator !== false;
+    const marginPct = Math.max(0, Math.min(70, safeNum(p.marginPct, 25)));
+    const pricingMode = p.pricingMode === 'markup' ? 'markup' : 'margin';
+    const defaultVat = safeNum(p.defaultVat, 0.10);
+
+    const qMat = quality === 'basica' ? 0.75 : quality === 'alta' ? 1.48 : 1.00;
+    const qLab = quality === 'basica' ? 0.88 : quality === 'alta' ? 1.24 : 1.00;
+    const rMult = region === 'alta' ? 1.18 : region === 'costa' ? 1.08 : region === 'baja' ? 0.90 : 1.00;
+    const elevMult = hasElevator ? 1.00 : 1.22;
+
+    const qualityLabel = quality === 'basica' ? 'Básica' : quality === 'alta' ? 'Alta / Premium' : 'Media';
+    const scopeLabel =
+      scope === 'bano' ? 'Reforma de baño' :
+      scope === 'cocina' ? 'Reforma de cocina' :
+      scope === 'lavado' ? 'Reforma parcial / lavado de cara' :
+      'Reforma integral vivienda';
+
+    const items = [];
+    let seq = 1;
+    function pushItem(chapter, description, unit, qty, matU, moU, subU, vatRate) {
+      const m = round2(matU * qMat);
+      const mo = round2(moU * qLab * rMult);
+      const sub = round2(subU * qLab * rMult);
+      const unitCost = round2(m + mo + sub);
+      items.push({
+        item_id: 'P-' + String(seq++).padStart(2, '0'),
+        chapter: chapter,
+        description: description,
+        unit: unit,
+        qty: round2(qty),
+        unit_cost_net: unitCost,
+        cost_split: { material: m, mano_obra: mo, subcontrata: sub, otros: 0 },
+        margin_pct: marginPct,
+        vat_rate: vatRate !== undefined ? vatRate : defaultVat,
+      });
+    }
+
+    // 1. Demoliciones y trabajos previos
+    const demoRate = (scope === 'lavado' ? 16 : 32) * elevMult;
+    pushItem(
+      'Demoliciones',
+      'Protección zonas comunes, picado y desescombro' + (hasElevator ? '' : ' (sin ascensor, acarreo manual)'),
+      'm2',
+      sqm,
+      3.5,
+      demoRate * 0.75,
+      demoRate * 0.25,
+      defaultVat
+    );
+
+    // 2. Albañilería y redistribución
+    if (p.includeLayoutChange !== false && (scope === 'integral' || scope === 'cocina')) {
+      const tabiqueM2 = Math.max(8, round2(sqm * 0.35));
+      pushItem(
+        'Albañilería',
+        'Tabiquería de pladur con aislamiento acústico y ayudas de albañilería',
+        'm2',
+        tabiqueM2,
+        24,
+        34,
+        0,
+        defaultVat
+      );
+    }
+
+    // 3. Fontanería general
+    if (p.includePlumbing !== false && (bathrooms > 0 || kitchen !== 'no')) {
+      const wetRooms = Math.max(1, bathrooms + (kitchen !== 'no' ? 1 : 0));
+      pushItem(
+        'Fontanería',
+        'Renovación red de agua fría/caliente en multicapa y desagües PVC (' + wetRooms + ' estancias húmedas)',
+        'ud',
+        wetRooms,
+        240,
+        0,
+        620,
+        defaultVat
+      );
+    }
+
+    // 4. Electricidad e iluminación
+    if (p.includeElectric !== false) {
+      const pts = scope === 'bano' ? 6 : scope === 'cocina' ? 12 : Math.max(18, Math.round(sqm * 0.45 + bedrooms * 4));
+      pushItem(
+        'Electricidad',
+        'Cuadro eléctrico, cableado libre de halógenos, mecanismos e iluminación LED (' + pts + ' puntos)',
+        'ud',
+        pts,
+        26,
+        0,
+        48,
+        defaultVat
+      );
+    }
+
+    // 5. Baños (alicatado, sanitarios, ducha/mampara)
+    if (bathrooms > 0) {
+      pushItem(
+        'Baños',
+        'Reforma completa de baño: alicatado porcelánico, plato de ducha, mampara, inodoro, mueble y grifería',
+        'ud',
+        bathrooms,
+        1450,
+        980,
+        320,
+        defaultVat
+      );
+    }
+
+    // 6. Cocina
+    if (kitchen === 'completa' || kitchen === 'obra') {
+      pushItem(
+        'Cocina',
+        'Obra civil de cocina: alicatado, solado, falso techo y preparación de tomas',
+        'pa',
+        1,
+        850,
+        1250,
+        0,
+        defaultVat
+      );
+      if (kitchen === 'completa') {
+        pushItem(
+          'Cocina (Mobiliario)',
+          'Mobiliario de cocina a medida, encimera y montaje (suministro al 21 %)',
+          'pa',
+          1,
+          2900,
+          0,
+          750,
+          0.21
+        );
+      }
+    }
+
+    // 7. Suelos y revestimientos generales
+    if (p.includeFlooring !== false && scope !== 'bano') {
+      const floorArea = scope === 'cocina' ? sqm : Math.max(10, round2(sqm - bathrooms * 5));
+      pushItem(
+        'Suelos',
+        'Nivelación de solera e instalación de pavimento (' + (quality === 'alta' ? 'tarima madera / porcelánico gran formato' : 'laminado AC5 / porcelánico') + ')',
+        'm2',
+        floorArea,
+        28,
+        24,
+        0,
+        defaultVat
+      );
+    }
+
+    // 8. Carpintería interior (puertas + rodapié)
+    if (scope === 'integral' || (scope === 'lavado' && bedrooms > 0)) {
+      const doors = Math.max(2, bedrooms + bathrooms + 1);
+      pushItem(
+        'Carpintería Interior',
+        'Suministro e instalación de puertas interiores abatibles con herrajes y tapetas',
+        'ud',
+        doors,
+        235,
+        0,
+        125,
+        defaultVat
+      );
+    }
+
+    // 9. Ventanas / Carpintería exterior
+    if (p.includeWindows) {
+      const wins = Math.max(1, bedrooms + (scope === 'integral' || scope === 'lavado' ? 2 : 0));
+      pushItem(
+        'Ventanas',
+        'Ventanas PVC/aluminio RPT con doble acristalamiento bajo emisivo y persiana',
+        'ud',
+        wins,
+        460,
+        0,
+        180,
+        defaultVat
+      );
+    }
+
+    // 10. Climatización
+    if (p.includeHvac) {
+      const units = scope === 'integral' ? Math.max(1, Math.ceil(sqm / 45)) : 1;
+      pushItem(
+        'Climatización',
+        'Preinstalación y equipo de aire acondicionado inverter bomba de calor',
+        'ud',
+        units,
+        780,
+        0,
+        420,
+        defaultVat
+      );
+    }
+
+    // 11. Pintura y acabados
+    if (scope !== 'bano') {
+      const wallM2 = round2(sqm * 2.6);
+      pushItem(
+        'Pintura',
+        'Alisado de paredes/techos y dos manos de pintura plástica lavable',
+        'm2',
+        wallM2,
+        4.2,
+        11.5,
+        0,
+        defaultVat
+      );
+    }
+
+    // 12. Licencias y contenedores
+    if (p.includePermits !== false) {
+      const containers = Math.max(1, Math.ceil(sqm / 45));
+      pushItem(
+        'Residuos y Licencia',
+        'Contenedores de escombros, tasas municipales de licencia de obra menor y limpieza final',
+        'ud',
+        containers,
+        0,
+        160,
+        290,
+        0.21
+      );
+    }
+
+    const titleParts = [scopeLabel, sqm + ' m²'];
+    if (bedrooms > 0) titleParts.push(bedrooms + ' hab.');
+    if (bathrooms > 0) titleParts.push(bathrooms + (bathrooms === 1 ? ' baño' : ' baños'));
+    titleParts.push('Gama ' + qualityLabel);
+
+    return {
+      schema_version: SCHEMA_VERSION,
+      exported_at: new Date().toISOString(),
+      currency: 'EUR',
+      project: {
+        id: 'REF-2027-' + String(Math.floor(100 + (sqm * 7 + bathrooms * 13) % 899)),
+        name: titleParts.join(' · '),
+        client_name: p.clientName || 'Cliente reforma',
+        status: 'en_curso',
+        pricing_mode: pricingMode,
+        default_margin_pct: marginPct,
+        default_vat_rate: defaultVat,
+      },
+      budget_items: items,
+      change_orders: [],
+      actual_costs: [],
+    };
+  }
+
+  return {
+    SCHEMA_VERSION: SCHEMA_VERSION,
+    COST_TYPES: COST_TYPES,
+    IVA_10_MATERIAL_THRESHOLD: IVA_10_MATERIAL_THRESHOLD,
+    round2: round2,
+    round4: round4,
+    computePriceNet: computePriceNet,
+    computeProjectSummary: computeProjectSummary,
+    computeDeviations: computeDeviations,
+    toOrdenToolsTaxBridge: toOrdenToolsTaxBridge,
+    generateReformBudget: generateReformBudget,
+  };
+});
+</script>
+  <script>(function () {
+  'use strict';
+
+  const STORAGE_KEY = 'ordentools_reformas_v1';
+  const TARIFFS_STORAGE_KEY = 'ordentools_reformas_tarifas_v1';
+  const Bridge = window.OrdenToolsReformaBridge;
+
+  const DEFAULT_TARIFFS = [
+    { tariff_id: 'TAR-01', chapter: 'Demoliciones', concept: 'Picado y desescombro estándar', unit: 'm2', material: 4, mano_obra: 18, subcontrata: 6, otros: 0, vat_rate: 0.10 },
+    { tariff_id: 'TAR-02', chapter: 'Albañilería', concept: 'Alicatado porcelánico y solado', unit: 'm2', material: 30, mano_obra: 32, subcontrata: 0, otros: 0, vat_rate: 0.10 },
+    { tariff_id: 'TAR-03', chapter: 'Fontanería', concept: 'Renovación red agua y desagües por estancia', unit: 'pa', material: 450, mano_obra: 0, subcontrata: 900, otros: 0, vat_rate: 0.10 },
+    { tariff_id: 'TAR-04', chapter: 'Electricidad', concept: 'Punto de luz / enchufe completo', unit: 'ud', material: 26, mano_obra: 0, subcontrata: 48, otros: 0, vat_rate: 0.10 },
+    { tariff_id: 'TAR-05', chapter: 'Pintura', concept: 'Alisado y dos manos pintura plástica', unit: 'm2', material: 4.2, mano_obra: 11.5, subcontrata: 0, otros: 0, vat_rate: 0.10 },
+    { tariff_id: 'TAR-06', chapter: 'Suelos', concept: 'Suministro e instalación suelo laminado/porcelánico', unit: 'm2', material: 28, mano_obra: 24, subcontrata: 0, otros: 0, vat_rate: 0.10 },
+  ];
+
+  const fmtEUR = (n) =>
+    new Intl.NumberFormat('es-ES', {
+      style: 'currency',
+      currency: 'EUR',
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    }).format(Number(n) || 0);
+
+  const fmtPct = (n) =>
+    new Intl.NumberFormat('es-ES', {
+      minimumFractionDigits: 1,
+      maximumFractionDigits: 1,
+    }).format(Number(n) || 0) + ' %';
+
+  const $ = (id) => document.getElementById(id);
+
+  function clone(obj) {
+    return JSON.parse(JSON.stringify(obj));
+  }
+
+  const PRESETS = {
+    bano: {
+      schema_version: Bridge.SCHEMA_VERSION,
+      exported_at: new Date().toISOString(),
+      currency: 'EUR',
+      project: {
+        id: 'REF-2027-014',
+        name: 'Reforma integral baño 6 m²',
+        client_name: 'Elena Morales',
+        status: 'en_curso',
+        pricing_mode: 'margin',
+        default_margin_pct: 25,
+        default_vat_rate: 0.10,
+      },
+      budget_items: [
+        {
+          item_id: 'P-01',
+          chapter: 'Demoliciones',
+          description: 'Picado de alicatado y retirada de escombros a vertedero',
+          unit: 'm2',
+          qty: 24,
+          unit_cost_net: 28,
+          cost_split: { material: 4, mano_obra: 18, subcontrata: 6, otros: 0 },
+          margin_pct: 25,
+          vat_rate: 0.10,
+        },
+        {
+          item_id: 'P-02',
+          chapter: 'Fontanería',
+          description: 'Renovación tuberías multicapa, desagües PVC y plato de ducha',
+          unit: 'pa',
+          qty: 1,
+          unit_cost_net: 1350,
+          cost_split: { material: 450, mano_obra: 0, subcontrata: 900, otros: 0 },
+          margin_pct: 22,
+          vat_rate: 0.10,
+        },
+        {
+          item_id: 'P-03',
+          chapter: 'Albañilería',
+          description: 'Alicatado porcelánico y solado antideslizante',
+          unit: 'm2',
+          qty: 24,
+          unit_cost_net: 62,
+          cost_split: { material: 30, mano_obra: 32, subcontrata: 0, otros: 0 },
+          margin_pct: 25,
+          vat_rate: 0.10,
+        },
+        {
+          item_id: 'P-04',
+          chapter: 'Equipamiento',
+          description: 'Mueble lavabo suspendido + espejo LED (suministro 21 %)',
+          unit: 'ud',
+          qty: 1,
+          unit_cost_net: 680,
+          cost_split: { material: 680, mano_obra: 0, subcontrata: 0, otros: 0 },
+          margin_pct: 20,
+          vat_rate: 0.21,
+        },
+      ],
+      change_orders: [
+        {
+          change_id: 'EXT-01',
+          item_id: 'P-02',
+          date: '2027-01-22',
+          status: 'aprobado',
+          description: 'Desplazamiento toma radiador toallero',
+          cost_net: 140,
+          price_net: 210,
+          vat_rate: 0.10,
+        },
+        {
+          change_id: 'EXT-02',
+          item_id: 'P-04',
+          date: '2027-01-23',
+          status: 'propuesto',
+          description: 'Mampara perfil negro mate (pendiente OK cliente)',
+          cost_net: 320,
+          price_net: 430,
+          vat_rate: 0.21,
+        },
+      ],
+      actual_costs: [
+        {
+          cost_id: 'C-001',
+          date: '2027-01-16',
+          item_id: 'P-01',
+          cost_type: 'mano_obra',
+          supplier_or_worker: 'Oficial 1ª (16 h)',
+          description: 'Picado y bajada de escombros',
+          qty: 16,
+          unit: 'h',
+          amount_net: 480,
+          vat_rate: 0.0,
+          deductible_pct: 1.0,
+        },
+        {
+          cost_id: 'C-002',
+          date: '2027-01-18',
+          item_id: 'P-02',
+          cost_type: 'subcontrata',
+          supplier_or_worker: 'Fontanería Norte SL',
+          description: 'Instalación fontanería + cambio toallero',
+          qty: 1,
+          unit: 'pa',
+          amount_net: 1080,
+          vat_rate: 0.21,
+          deductible_pct: 1.0,
+        },
+        {
+          cost_id: 'C-003',
+          date: '2027-01-19',
+          item_id: 'P-03',
+          cost_type: 'material',
+          supplier_or_worker: 'Cerámicas Levante',
+          description: 'Porcelánico, cemento cola y crucetas',
+          qty: 1,
+          unit: 'pa',
+          amount_net: 820,
+          vat_rate: 0.21,
+          deductible_pct: 1.0,
+        },
+        {
+          cost_id: 'C-004',
+          date: '2027-01-21',
+          item_id: 'P-04',
+          cost_type: 'material',
+          supplier_or_worker: 'Baños Diseño SA',
+          description: 'Mueble lavabo + espejo LED',
+          qty: 1,
+          unit: 'ud',
+          amount_net: 690,
+          vat_rate: 0.21,
+          deductible_pct: 1.0,
+        },
+      ],
+    },
+    cocina: {
+      schema_version: Bridge.SCHEMA_VERSION,
+      exported_at: new Date().toISOString(),
+      currency: 'EUR',
+      project: {
+        id: 'REF-2027-018',
+        name: 'Reforma cocina 10 m²',
+        client_name: 'Carlos Navarro',
+        status: 'en_curso',
+        pricing_mode: 'margin',
+        default_margin_pct: 24,
+        default_vat_rate: 0.10,
+      },
+      budget_items: [
+        {
+          item_id: 'P-01',
+          chapter: 'Demoliciones',
+          description: 'Desmontaje mobiliario antiguo y picado paredes',
+          unit: 'pa',
+          qty: 1,
+          unit_cost_net: 950,
+          cost_split: { material: 80, mano_obra: 670, subcontrata: 200, otros: 0 },
+          margin_pct: 25,
+          vat_rate: 0.10,
+        },
+        {
+          item_id: 'P-02',
+          chapter: 'Instalaciones',
+          description: 'Electricidad (líneas horno/inducción) y fontanería cocina',
+          unit: 'pa',
+          qty: 1,
+          unit_cost_net: 1850,
+          cost_split: { material: 450, mano_obra: 0, subcontrata: 1400, otros: 0 },
+          margin_pct: 22,
+          vat_rate: 0.10,
+        },
+        {
+          item_id: 'P-03',
+          chapter: 'Albañilería',
+          description: 'Solado porcelánico, alicatado frente y falso techo pladur',
+          unit: 'm2',
+          qty: 30,
+          unit_cost_net: 58,
+          cost_split: { material: 26, mano_obra: 32, subcontrata: 0, otros: 0 },
+          margin_pct: 25,
+          vat_rate: 0.10,
+        },
+      ],
+      change_orders: [],
+      actual_costs: [],
+    },
+    vacio: {
+      schema_version: Bridge.SCHEMA_VERSION,
+      exported_at: new Date().toISOString(),
+      currency: 'EUR',
+      project: {
+        id: 'REF-2027-001',
+        name: 'Nueva reforma',
+        client_name: '',
+        status: 'en_curso',
+        pricing_mode: 'margin',
+        default_margin_pct: 25,
+        default_vat_rate: 0.10,
+      },
+      budget_items: [
+        {
+          item_id: 'P-01',
+          chapter: 'Albañilería',
+          description: 'Partida inicial',
+          unit: 'ud',
+          qty: 1,
+          unit_cost_net: 500,
+          cost_split: { material: 150, mano_obra: 350, subcontrata: 0, otros: 0 },
+          margin_pct: 25,
+          vat_rate: 0.10,
+        },
+      ],
+      change_orders: [],
+      actual_costs: [],
+    },
+  };
+
+  let state = loadState();
+  let tariffs = loadTariffs();
+
+  function loadTariffs() {
+    try {
+      const raw = localStorage.getItem(TARIFFS_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed) && parsed.length) return parsed;
+      }
+    } catch (e) {}
+    return clone(DEFAULT_TARIFFS);
+  }
+
+  function saveTariffs() {
+    try {
+      localStorage.setItem(TARIFFS_STORAGE_KEY, JSON.stringify(tariffs));
+    } catch (e) {}
+  }
+
+  function tariffUnitCost(t) {
+    return Bridge.round2(
+      (Number(t.material) || 0) +
+      (Number(t.mano_obra) || 0) +
+      (Number(t.subcontrata) || 0) +
+      (Number(t.otros) || 0)
+    );
+  }
+
+  function renderTariffsTable() {
+    const tbody = $('tariffsTbody');
+    if (!tbody) return;
+    tbody.innerHTML = '';
+    tariffs.forEach(function (t, idx) {
+      const uCost = tariffUnitCost(t);
+      const tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td><input type="text" data-tf="tariff_id" value="' + escapeHtml(t.tariff_id) + '" /></td>' +
+        '<td><input type="text" data-tf="chapter" value="' + escapeHtml(t.chapter) + '" /></td>' +
+        '<td><input type="text" data-tf="concept" value="' + escapeHtml(t.concept) + '" /></td>' +
+        '<td><input type="text" data-tf="unit" value="' + escapeHtml(t.unit || 'ud') + '" /></td>' +
+        '<td><input type="number" step="0.5" min="0" data-tf="material" value="' + Number(t.material || 0) + '" /></td>' +
+        '<td><input type="number" step="0.5" min="0" data-tf="mano_obra" value="' + Number(t.mano_obra || 0) + '" /></td>' +
+        '<td><input type="number" step="0.5" min="0" data-tf="subcontrata" value="' + Number(t.subcontrata || 0) + '" /></td>' +
+        '<td><input type="number" step="0.5" min="0" data-tf="otros" value="' + Number(t.otros || 0) + '" /></td>' +
+        '<td class="num"><strong>' + fmtEUR(uCost) + '</strong></td>' +
+        '<td><select data-tf="vat_rate">' +
+          '<option value="0.10"' + (Math.abs(Number(t.vat_rate) - 0.10) < 0.001 ? ' selected' : '') + '>10 %</option>' +
+          '<option value="0.21"' + (Math.abs(Number(t.vat_rate) - 0.21) < 0.001 ? ' selected' : '') + '>21 %</option>' +
+          '<option value="0"' + (Number(t.vat_rate) === 0 ? ' selected' : '') + '>0 %</option>' +
+        '</select></td>' +
+        '<td style="white-space:nowrap;">' +
+          '<button type="button" class="preset-btn" data-use-tariff="' + idx + '" title="Añadir al presupuesto" style="padding:3px 6px;">+ Usar</button> ' +
+          '<button type="button" class="icon-del" data-del-tariff="' + idx + '" aria-label="Eliminar tarifa">&times;</button>' +
+        '</td>';
+
+      tr.addEventListener('change', function (e) {
+        const f = e.target.getAttribute('data-tf');
+        if (!f) return;
+        const val = e.target.value;
+        t[f] = ['material', 'mano_obra', 'subcontrata', 'otros', 'vat_rate'].indexOf(f) >= 0 ? (Number(val) || 0) : val;
+        saveTariffs();
+        renderTariffsTable();
+      });
+
+      tbody.appendChild(tr);
+    });
+    const st = $('catalogStatus');
+    if (st) st.textContent = tariffs.length + ' tarifas guardadas en localStorage. Pulsa "Aplicar tarifas" para sustituir costes en el presupuesto.';
+  }
+
+  function applyCatalogToBudget() {
+    const byChapter = {};
+    tariffs.forEach(function (t) {
+      const key = String(t.chapter || '').trim().toLowerCase();
+      if (key && !byChapter[key]) byChapter[key] = t;
+    });
+    let updated = 0;
+    state.budget_items.forEach(function (item) {
+      const key = String(item.chapter || '').trim().toLowerCase();
+      const match = byChapter[key];
+      if (!match) return;
+      item.cost_split = {
+        material: Number(match.material) || 0,
+        mano_obra: Number(match.mano_obra) || 0,
+        subcontrata: Number(match.subcontrata) || 0,
+        otros: Number(match.otros) || 0,
+      };
+      item.unit_cost_net = tariffUnitCost(match);
+      item.vat_rate = Number(match.vat_rate ?? item.vat_rate);
+      updated += 1;
+    });
+    renderAll();
+    const st = $('catalogStatus');
+    if (st) {
+      st.textContent = updated > 0
+        ? 'Tarifas aplicadas a ' + updated + ' partida(s) del presupuesto actual por coincidencia de capítulo.'
+        : 'Ninguna partida coincidió por capítulo con el catálogo. Usa "+ Usar" para añadir filas directas.';
+    }
+  }
+
+  function exportTariffsCsv() {
+    const header = ['tariff_id', 'chapter', 'concept', 'unit', 'cost_material', 'cost_mano_obra', 'cost_subcontrata', 'cost_otros', 'unit_cost_net', 'vat_rate'];
+    const rows = tariffs.map(function (t) {
+      return [
+        t.tariff_id, t.chapter, t.concept, t.unit || 'ud',
+        t.material || 0, t.mano_obra || 0, t.subcontrata || 0, t.otros || 0,
+        tariffUnitCost(t), t.vat_rate ?? 0.10,
+      ].map(csvEscape).join(';');
+    });
+    downloadFile('ordentools_catalogo_tarifas.csv', '\uFEFF' + header.join(';') + '\n' + rows.join('\n'), 'text/csv;charset=utf-8');
+  }
+
+  function parseCsvTariffs(text) {
+    const clean = text.replace(/^\uFEFF/, '').trim();
+    const lines = clean.split(/\r?\n/).filter(Boolean);
+    if (lines.length < 2) return [];
+    const sep = lines[0].indexOf(';') >= 0 ? ';' : ',';
+    const cols = lines[0].split(sep).map(function (h) { return h.trim().toLowerCase(); });
+    return lines.slice(1).map(function (line, i) {
+      const vals = line.split(sep).map(function (v) { return v.trim().replace(/^"|"$/g, ''); });
+      const row = {};
+      cols.forEach(function (c, idx) { row[c] = vals[idx] || ''; });
+      const num = (k) => Number(String(row[k] || '0').replace(',', '.')) || 0;
+      return {
+        tariff_id: row.tariff_id || ('TAR-' + String(i + 1).padStart(2, '0')),
+        chapter: row.chapter || 'General',
+        concept: row.concept || row.description || 'Tarifa importada',
+        unit: row.unit || 'ud',
+        material: num('cost_material') || num('material'),
+        mano_obra: num('cost_mano_obra') || num('mano_obra'),
+        subcontrata: num('cost_subcontrata') || num('subcontrata'),
+        otros: num('cost_otros') || num('otros'),
+        vat_rate: row.vat_rate !== undefined && row.vat_rate !== '' ? num('vat_rate') : 0.10,
+      };
+    });
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && parsed.project && Array.isArray(parsed.budget_items)) {
+          return parsed;
+        }
+      }
+    } catch (e) {
+      // Fallback to default preset
+    }
+    return clone(PRESETS.bano);
+  }
+
+  function saveState() {
+    state.schema_version = Bridge.SCHEMA_VERSION;
+    state.exported_at = new Date().toISOString();
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      const ind = $('saveIndicator');
+      if (ind) ind.textContent = 'Guardado ' + new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    } catch (e) {
+      // Ignore storage quota errors
+    }
+  }
+
+  function syncHeaderInputs() {
+    $('projName').value = state.project.name || '';
+    $('projClient').value = state.project.client_name || '';
+    $('projId').value = state.project.id || '';
+    $('projStatus').value = state.project.status || 'en_curso';
+    $('pricingMode').value = state.project.pricing_mode || 'margin';
+    $('defaultVat').value = String(state.project.default_vat_rate ?? 0.10);
+  }
+
+  function escapeHtml(str) {
+    return String(str ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function renderBudgetTable(summary) {
+    const tbody = $('budgetTbody');
+    tbody.innerHTML = '';
+    state.budget_items.forEach(function (item, idx) {
+      const comp = summary.items[idx] || {};
+      const split = item.cost_split || {};
+      const matUnit = Number(split.material || 0);
+      const otherUnit = Number(split.mano_obra || 0) + Number(split.subcontrata || 0) + Number(split.otros || 0);
+      const fallbackOther = matUnit === 0 && otherUnit === 0 ? Number(item.unit_cost_net || 0) : otherUnit;
+
+      const tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td><input type="text" data-field="item_id" value="' + escapeHtml(item.item_id) + '" /></td>' +
+        '<td><input type="text" data-field="chapter" value="' + escapeHtml(item.chapter) + '" /></td>' +
+        '<td><input type="text" data-field="description" value="' + escapeHtml(item.description) + '" /></td>' +
+        '<td><input type="text" data-field="unit" value="' + escapeHtml(item.unit || 'ud') + '" /></td>' +
+        '<td><input type="number" step="0.5" min="0" data-field="qty" value="' + Number(item.qty || 0) + '" /></td>' +
+        '<td class="internal-only"><input type="number" step="1" min="0" data-field="mat_unit" value="' + matUnit + '" /></td>' +
+        '<td class="internal-only"><input type="number" step="1" min="0" data-field="other_unit" value="' + fallbackOther + '" /></td>' +
+        '<td class="internal-only"><input type="number" step="0.5" min="0" max="90" data-field="margin_pct" value="' + Number(item.margin_pct ?? 25) + '" /></td>' +
+        '<td><select data-field="vat_rate">' +
+          '<option value="0.10"' + (Math.abs(Number(item.vat_rate) - 0.10) < 0.001 ? ' selected' : '') + '>10 %</option>' +
+          '<option value="0.21"' + (Math.abs(Number(item.vat_rate) - 0.21) < 0.001 ? ' selected' : '') + '>21 %</option>' +
+          '<option value="0"' + (Number(item.vat_rate) === 0 ? ' selected' : '') + '>0 %</option>' +
+        '</select></td>' +
+        '<td class="num"><strong>' + fmtEUR(comp.priceNet || 0) + '</strong></td>' +
+        '<td class="no-print"><button type="button" class="icon-del" data-del-item="' + idx + '" aria-label="Eliminar partida">&times;</button></td>';
+
+      tr.addEventListener('change', function (e) {
+        const f = e.target.getAttribute('data-field');
+        if (!f) return;
+        const val = e.target.value;
+        if (f === 'qty' || f === 'margin_pct' || f === 'vat_rate') {
+          item[f] = Number(val) || 0;
+        } else if (f === 'mat_unit' || f === 'other_unit') {
+          item.cost_split = item.cost_split || { material: 0, mano_obra: 0, subcontrata: 0, otros: 0 };
+          if (f === 'mat_unit') {
+            item.cost_split.material = Math.max(0, Number(val) || 0);
+          } else {
+            item.cost_split.mano_obra = Math.max(0, Number(val) || 0);
+            item.cost_split.subcontrata = 0;
+            item.cost_split.otros = 0;
+          }
+          item.unit_cost_net = Bridge.round2(
+            Number(item.cost_split.material || 0) +
+            Number(item.cost_split.mano_obra || 0) +
+            Number(item.cost_split.subcontrata || 0) +
+            Number(item.cost_split.otros || 0)
+          );
+        } else {
+          item[f] = val;
+        }
+        renderAll();
+      });
+
+      tbody.appendChild(tr);
+    });
+  }
+
+  function renderExtrasTable() {
+    const tbody = $('extrasTbody');
+    tbody.innerHTML = '';
+    const isClient = document.body.classList.contains('client-view');
+    const extras = state.change_orders || [];
+    if (!extras.length) {
+      tbody.innerHTML = '<tr><td colspan="8" style="color:var(--ink-muted);text-align:center;padding:12px;">Sin extras ni modificaciones registradas.</td></tr>';
+      return;
+    }
+
+    extras.forEach(function (ch, idx) {
+      if (isClient && String(ch.status).toLowerCase() !== 'aprobado') return;
+      const tr = document.createElement('tr');
+      tr.innerHTML =
+        '<td><input type="text" data-field="change_id" value="' + escapeHtml(ch.change_id) + '" /></td>' +
+        '<td><input type="text" data-field="item_id" value="' + escapeHtml(ch.item_id || '') + '" /></td>' +
+        '<td><input type="text" data-field="description" value="' + escapeHtml(ch.description) + '" /></td>' +
+        '<td><select data-field="status">' +
+          '<option value="propuesto"' + (ch.status === 'propuesto' ? ' selected' : '') + '>Propuesto</option>' +
+          '<option value="aprobado"' + (ch.status === 'aprobado' ? ' selected' : '') + '>Aprobado</option>' +
+          '<option value="rechazado"' + (ch.status === 'rechazado' ? ' selected' : '') + '>Rechazado</option>' +
+        '</select></td>' +
+        '<td class="internal-only"><input type="number" step="5" min="0" data-field="cost_net" value="' + Number(ch.cost_net || 0) + '" /></td>' +
+        '<td><input type="number" step="5" min="0" data-field="price_net" value="' + Number(ch.price_net || 0) + '" /></td>' +
+        '<td><select data-field="vat_rate">' +
+          '<option value="0.10"' + (Math.abs(Number(ch.vat_rate) - 0.10) < 0.001 ? ' selected' : '') + '>10 %</option>' +
+          '<option value="0.21"' + (Math.abs(Number(ch.vat_rate) - 0.21) < 0.001 ? ' selected' : '') + '>21 %</option>' +
+          '<option value="0"' + (Number(ch.vat_rate) === 0 ? ' selected' : '') + '>0 %</option>' +
+        '</select></td>' +
+        '<td class="no-print"><button type="button" class="icon-del" data-del-extra="' + idx + '" aria-label="Eliminar extra">&times;</button></td>';
+
+      tr.addEventListener('change', function (e) {
+        const f = e.target.getAttribute('data-field');
+        if (!f) return;
+        const val = e.target.value;
+        ch[f] = (f === 'cost_net' || f === 'price_net' || f === 'vat_rate') ? (Number(val) || 0) : val;
+        renderAll();
+      });
+
+      tbody.appendChild(tr);
+    });
+  }
+
+  function renderCostsTable() {
+    const tbody = $('costsTbody');
+    tbody.innerHTML = '';
+    const costs = state.actual_costs || [];
+    if (!costs.length) {
+      tbody.innerHTML = '<tr><td colspan="8" style="color:var(--ink-muted);text-align:center;padding:12px;">Sin costes reales imputados todavía.</td></tr>';
+      return;
+    }
+
+    costs.forEach(function (c, idx) {
+      const tr = document.createElement('tr');
+      const typeOpts = Bridge.COST_TYPES.map(function (t) {
+        return '<option value="' + t + '"' + (c.cost_type === t ? ' selected' : '') + '>' + t + '</option>';
+      }).join('');
+
+      tr.innerHTML =
+        '<td><input type="date" data-field="date" value="' + escapeHtml(c.date || '') + '" /></td>' +
+        '<td><input type="text" data-field="item_id" value="' + escapeHtml(c.item_id || '') + '" /></td>' +
+        '<td><select data-field="cost_type">' + typeOpts + '</select></td>' +
+        '<td><input type="text" data-field="supplier_or_worker" value="' + escapeHtml(c.supplier_or_worker || '') + '" /></td>' +
+        '<td><input type="text" data-field="description" value="' + escapeHtml(c.description || '') + '" /></td>' +
+        '<td><input type="number" step="5" min="0" data-field="amount_net" value="' + Number(c.amount_net || 0) + '" /></td>' +
+        '<td><select data-field="vat_rate">' +
+          '<option value="0.21"' + (Math.abs(Number(c.vat_rate) - 0.21) < 0.001 ? ' selected' : '') + '>21 %</option>' +
+          '<option value="0.10"' + (Math.abs(Number(c.vat_rate) - 0.10) < 0.001 ? ' selected' : '') + '>10 %</option>' +
+          '<option value="0"' + (Number(c.vat_rate) === 0 ? ' selected' : '') + '>0 %</option>' +
+        '</select></td>' +
+        '<td><button type="button" class="icon-del" data-del-cost="' + idx + '" aria-label="Eliminar gasto">&times;</button></td>';
+
+      tr.addEventListener('change', function (e) {
+        const f = e.target.getAttribute('data-field');
+        if (!f) return;
+        const val = e.target.value;
+        c[f] = (f === 'amount_net' || f === 'vat_rate') ? (Number(val) || 0) : val;
+        renderAll();
+      });
+
+      tbody.appendChild(tr);
+    });
+  }
+
+  function renderSummaryAndDeviations(summary, dev, bridgeRes) {
+    // Print header
+    $('printProjectTitle').textContent = state.project.name || '';
+    $('printProjectRef').textContent = state.project.id || '';
+    $('printClientName').textContent = state.project.client_name || '-';
+
+    // Hero card
+    $('heroStatusBadge').textContent = String(state.project.status || 'en_curso').replace('_', ' ').toUpperCase();
+    $('heroProjectRef').textContent = (state.project.id || 'REF') + ' · ' + (state.project.name || '');
+    $('heroTotalGross').textContent = fmtEUR(summary.totalClientGross);
+    $('heroMarginSub').textContent = 'Margen bruto previsto: ' + fmtPct(summary.totalMarginPct) + ' (' + fmtEUR(summary.totalMarginEur) + ')';
+    $('heroBaseNet').textContent = fmtEUR(summary.totalClientNet);
+    $('heroCostNet').textContent = fmtEUR(summary.totalCostNet);
+    const vSign = dev.totals.varianceEur > 0 ? '+' : '';
+    $('heroVariance').textContent = vSign + fmtEUR(dev.totals.varianceEur) + ' (' + vSign + fmtPct(dev.totals.variancePct) + ')';
+
+    // Sticky summary
+    $('sumTotalGross').textContent = fmtEUR(summary.totalClientGross);
+    $('sumMargin').textContent = fmtEUR(summary.totalMarginEur) + ' (' + fmtPct(summary.totalMarginPct) + ')';
+    $('sumBaseNet').textContent = fmtEUR(summary.baseClientNet);
+    $('sumExtrasNet').textContent = fmtEUR(summary.approvedExtrasClientNet);
+    $('sumProposedNet').textContent = fmtEUR(summary.proposedExtrasClientNet);
+    $('sumCostNet').textContent = fmtEUR(summary.totalCostNet);
+    $('sumTotalVat').textContent = fmtEUR(summary.totalClientVat);
+
+    $('sumVatRows').innerHTML = summary.vatBreakdown
+      .map(function (b) {
+        return '<div><dt>IVA ' + Math.round(b.rate * 100) + ' % (sobre ' + fmtEUR(b.baseNet) + ')</dt><dd>' + fmtEUR(b.vatAmount) + '</dd></div>';
+      })
+      .join('');
+
+    $('hit40a').textContent = fmtEUR(summary.totalClientGross * 0.40);
+    $('hit40b').textContent = fmtEUR(summary.totalClientGross * 0.40);
+    $('hit20').textContent = fmtEUR(summary.totalClientGross * 0.20);
+
+    // Alerts
+    const alertsEl = $('alertsContainer');
+    alertsEl.innerHTML = summary.alerts
+      .map(function (a) {
+        return '<div class="alert-box"><strong>Alerta IVA 10 % · Regla 40 % materiales</strong>' + escapeHtml(a.message) + '</div>';
+      })
+      .join('');
+
+    // Bridge preview
+    $('brIngMes').textContent = fmtEUR(bridgeRes.ingMes);
+    $('brGasMes').textContent = fmtEUR(bridgeRes.gasMes);
+    $('brIvaV').textContent = fmtPct(bridgeRes.ivaVentas * 100);
+    $('brIvaG').textContent = fmtPct(bridgeRes.ivaGastos * 100);
+    $('brNote').textContent =
+      bridgeRes.projectsIncluded > 0
+        ? 'Obra en curso agregada. Posición IVA neta estimada: ' + fmtEUR(bridgeRes.totals.netVatPosition) + '.'
+        : 'Cambia el estado a "En curso" para que la obra entre en el puente Autónomos / PYME.';
+
+    // Deviations KPIs
+    $('devBudget').textContent = fmtEUR(dev.totals.budgetCostNet);
+    $('devActual').textContent = fmtEUR(dev.totals.actualCostNet);
+    $('devVariance').textContent = (dev.totals.varianceEur > 0 ? '+' : '') + fmtEUR(dev.totals.varianceEur);
+    $('devVariance').style.color = dev.totals.varianceEur > 0 ? 'var(--ochre)' : 'var(--forest)';
+    $('devRealMargin').textContent = fmtEUR(dev.totals.realMarginEur) + ' (' + fmtPct(dev.totals.realMarginPct) + ')';
+
+    // Deviations by item
+    $('devItemTbody').innerHTML = dev.byItem
+      .map(function (r) {
+        const chipClass = r.status === 'overrun' ? 'chip-overrun' : r.status === 'under' ? 'chip-under' : 'chip-track';
+        const chipLabel = r.status === 'overrun' ? 'Sobrecoste' : r.status === 'under' ? 'Ahorro' : 'En línea';
+        const sign = r.varianceEur > 0 ? '+' : '';
+        return (
+          '<tr>' +
+          '<td><code>' + escapeHtml(r.item_id) + '</code></td>' +
+          '<td>' + escapeHtml(r.chapter) + '</td>' +
+          '<td class="num">' + fmtEUR(r.budgetCostNet) + '</td>' +
+          '<td class="num">' + fmtEUR(r.actualCostNet) + '</td>' +
+          '<td class="num" style="color:' + (r.varianceEur > 0 ? 'var(--ochre)' : 'var(--forest)') + ';font-weight:700;">' + sign + fmtEUR(r.varianceEur) + '</td>' +
+          '<td class="num">' + sign + fmtPct(r.variancePct) + '</td>' +
+          '<td class="num">' + fmtEUR(r.realMarginEur) + ' (' + fmtPct(r.realMarginPct) + ')</td>' +
+          '<td><span class="status-chip ' + chipClass + '">' + chipLabel + '</span></td>' +
+          '</tr>'
+        );
+      })
+      .join('');
+
+    // Deviations by cost_type
+    $('devTypeTbody').innerHTML = dev.byCostType
+      .map(function (r) {
+        const sign = r.varianceEur > 0 ? '+' : '';
+        return (
+          '<tr>' +
+          '<td><code>' + escapeHtml(r.cost_type) + '</code></td>' +
+          '<td class="num">' + fmtEUR(r.budgetNet) + '</td>' +
+          '<td class="num">' + fmtEUR(r.actualNet) + '</td>' +
+          '<td class="num" style="color:' + (r.varianceEur > 0 ? 'var(--ochre)' : 'var(--forest)') + ';font-weight:700;">' + sign + fmtEUR(r.varianceEur) + '</td>' +
+          '<td class="num">' + sign + fmtPct(r.variancePct) + '</td>' +
+          '</tr>'
+        );
+      })
+      .join('');
+  }
+
+  function renderAll() {
+    saveState();
+    const summary = Bridge.computeProjectSummary(state);
+    const dev = Bridge.computeDeviations(state);
+    const months = Number($('bridgeMonths').value) || 1;
+    const bridgeRes = Bridge.toOrdenToolsTaxBridge([state], months);
+    renderBudgetTable(summary);
+    renderExtrasTable();
+    renderCostsTable();
+    renderSummaryAndDeviations(summary, dev, bridgeRes);
+  }
+
+  function downloadFile(filename, content, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  function csvEscape(v) {
+    const s = String(v ?? '');
+    return /[;"\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  }
+
+  function exportBudgetCsv() {
+    const header = ['item_id', 'chapter', 'description', 'unit', 'qty', 'unit_cost_net', 'cost_material', 'cost_mano_obra', 'cost_subcontrata', 'cost_otros', 'margin_pct', 'vat_rate'];
+    const rows = state.budget_items.map(function (it) {
+      const sp = it.cost_split || {};
+      return [
+        it.item_id, it.chapter, it.description, it.unit, it.qty, it.unit_cost_net,
+        sp.material || 0, sp.mano_obra || 0, sp.subcontrata || 0, sp.otros || 0,
+        it.margin_pct, it.vat_rate,
+      ].map(csvEscape).join(';');
+    });
+    downloadFile((state.project.id || 'reforma') + '_presupuesto_partidas.csv', '\uFEFF' + header.join(';') + '\n' + rows.join('\n'), 'text/csv;charset=utf-8');
+  }
+
+  function exportCostsCsv() {
+    const header = ['cost_id', 'date', 'item_id', 'change_id', 'cost_type', 'supplier_or_worker', 'description', 'qty', 'unit', 'amount_net', 'vat_rate', 'deductible_pct'];
+    const rows = (state.actual_costs || []).map(function (c) {
+      return [
+        c.cost_id, c.date, c.item_id, c.change_id || '', c.cost_type, c.supplier_or_worker || '',
+        c.description || '', c.qty || 1, c.unit || 'ud', c.amount_net || 0, c.vat_rate ?? 0.21, c.deductible_pct ?? 1,
+      ].map(csvEscape).join(';');
+    });
+    downloadFile((state.project.id || 'reforma') + '_costes_reales.csv', '\uFEFF' + header.join(';') + '\n' + rows.join('\n'), 'text/csv;charset=utf-8');
+  }
+
+  function parseCsvCosts(text) {
+    const clean = text.replace(/^\uFEFF/, '').trim();
+    const lines = clean.split(/\r?\n/).filter(Boolean);
+    if (lines.length < 2) return [];
+    const sep = lines[0].indexOf(';') >= 0 ? ';' : ',';
+    const cols = lines[0].split(sep).map(function (h) { return h.trim().toLowerCase(); });
+    return lines.slice(1).map(function (line, i) {
+      const vals = line.split(sep).map(function (v) { return v.trim().replace(/^"|"$/g, ''); });
+      const row = {};
+      cols.forEach(function (c, idx) { row[c] = vals[idx] || ''; });
+      return {
+        cost_id: row.cost_id || ('IMP-' + (i + 1)),
+        date: row.date || new Date().toISOString().slice(0, 10),
+        item_id: row.item_id || '',
+        change_id: row.change_id || null,
+        cost_type: row.cost_type || 'otros',
+        supplier_or_worker: row.supplier_or_worker || '',
+        description: row.description || 'Coste importado CSV',
+        qty: Number(String(row.qty || '1').replace(',', '.')) || 1,
+        unit: row.unit || 'ud',
+        amount_net: Number(String(row.amount_net || '0').replace(',', '.')) || 0,
+        vat_rate: Number(String(row.vat_rate || '0.21').replace(',', '.')) || 0,
+        deductible_pct: Number(String(row.deductible_pct || '1').replace(',', '.')) || 1,
+      };
+    });
+  }
+
+  // Event bindings
+  let selectedQuality = 'media';
+
+  function getWizardParams() {
+    return {
+      scope: $('wizScope').value,
+      sqm: Number($('wizSqm').value) || 75,
+      bedrooms: Number($('wizBedrooms').value) || 0,
+      bathrooms: Number($('wizBathrooms').value) || 0,
+      kitchen: $('wizKitchen').value,
+      quality: selectedQuality,
+      region: $('wizRegion').value,
+      marginPct: Number($('wizMargin').value) || 25,
+      defaultVat: Number($('wizVat').value) || 0.10,
+      pricingMode: $('pricingMode').value || 'margin',
+      includeElectric: $('wizElectric').checked,
+      includePlumbing: $('wizPlumbing').checked,
+      includeFlooring: $('wizFlooring').checked,
+      includeLayoutChange: $('wizLayout').checked,
+      includeWindows: $('wizWindows').checked,
+      includeHvac: $('wizHvac').checked,
+      includePermits: $('wizPermits').checked,
+      hasElevator: !$('wizNoElevator').checked,
+      clientName: $('projClient').value || 'Cliente reforma',
+    };
+  }
+
+  function updateWizardPreview() {
+    const p = getWizardParams();
+    const draft = Bridge.generateReformBudget(p);
+    const sum = Bridge.computeProjectSummary(draft);
+    const perM2 = p.sqm > 0 ? sum.totalClientNet / p.sqm : 0;
+    const el = $('wizardPreviewEst');
+    if (el) {
+      el.innerHTML =
+        'Estimación (' + draft.budget_items.length + ' partidas): <strong>' +
+        fmtEUR(sum.totalClientGross) + '</strong> <span style="font-size:0.78rem;">(IVA incl. · ' +
+        fmtEUR(perM2) + '/m² base)</span>';
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    syncHeaderInputs();
+    renderAll();
+    renderTariffsTable();
+    updateWizardPreview();
+
+    $('wizScope').addEventListener('change', function () {
+      const sc = $('wizScope').value;
+      if (sc === 'bano') {
+        $('wizSqm').value = 6;
+        $('wizBedrooms').value = 0;
+        $('wizBathrooms').value = 1;
+        $('wizKitchen').value = 'no';
+        $('wizLayout').checked = false;
+        $('wizFlooring').checked = false;
+      } else if (sc === 'cocina') {
+        $('wizSqm').value = 10;
+        $('wizBedrooms').value = 0;
+        $('wizBathrooms').value = 0;
+        $('wizKitchen').value = 'completa';
+        $('wizFlooring').checked = true;
+      } else if (sc === 'integral') {
+        $('wizSqm').value = 75;
+        $('wizBedrooms').value = 3;
+        $('wizBathrooms').value = 2;
+        $('wizKitchen').value = 'completa';
+        $('wizLayout').checked = true;
+        $('wizFlooring').checked = true;
+      } else {
+        $('wizSqm').value = 70;
+        $('wizBedrooms').value = 2;
+        $('wizBathrooms').value = 1;
+        $('wizKitchen').value = 'no';
+        $('wizLayout').checked = false;
+        $('wizFlooring').checked = true;
+      }
+      updateWizardPreview();
+    });
+
+    [
+      'wizSqm', 'wizBedrooms', 'wizBathrooms', 'wizKitchen', 'wizRegion', 'wizMargin', 'wizVat',
+      'wizElectric', 'wizPlumbing', 'wizFlooring', 'wizLayout', 'wizWindows', 'wizHvac', 'wizPermits', 'wizNoElevator',
+    ].forEach(function (id) {
+      $(id).addEventListener('input', updateWizardPreview);
+      $(id).addEventListener('change', updateWizardPreview);
+    });
+
+    document.querySelectorAll('[data-quality]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        selectedQuality = btn.getAttribute('data-quality') || 'media';
+        document.querySelectorAll('[data-quality]').forEach(function (b) {
+          b.classList.toggle('is-active', b === btn);
+        });
+        updateWizardPreview();
+      });
+    });
+
+    $('btnGenerateBudget').addEventListener('click', function () {
+      state = Bridge.generateReformBudget(getWizardParams());
+      syncHeaderInputs();
+      renderAll();
+      const tbl = $('budgetTable');
+      if (tbl) tbl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    ['projName', 'projClient', 'projId', 'projStatus', 'pricingMode', 'defaultVat'].forEach(function (id) {
+      $(id).addEventListener('change', function () {
+        state.project.name = $('projName').value;
+        state.project.client_name = $('projClient').value;
+        state.project.id = $('projId').value;
+        state.project.status = $('projStatus').value;
+        state.project.pricing_mode = $('pricingMode').value;
+        state.project.default_vat_rate = Number($('defaultVat').value) || 0;
+        renderAll();
+      });
+    });
+
+    $('bridgeMonths').addEventListener('input', renderAll);
+
+    $('toggleClientView').addEventListener('change', function (e) {
+      document.body.classList.toggle('client-view', e.target.checked);
+      renderExtrasTable();
+    });
+
+    if ($('btnPrintTop')) $('btnPrintTop').addEventListener('click', function () { window.print(); });
+    $('btnPrintBanner').addEventListener('click', function () { window.print(); });
+
+    document.querySelectorAll('[data-preset]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const key = btn.getAttribute('data-preset');
+        if (PRESETS[key]) {
+          state = clone(PRESETS[key]);
+          syncHeaderInputs();
+          renderAll();
+        }
+      });
+    });
+
+    $('btnResetLocal').addEventListener('click', function () {
+      localStorage.removeItem(STORAGE_KEY);
+      state = clone(PRESETS.bano);
+      syncHeaderInputs();
+      renderAll();
+    });
+
+    $('btnAddItem').addEventListener('click', function () {
+      const nextNum = state.budget_items.length + 1;
+      state.budget_items.push({
+        item_id: 'P-' + String(nextNum).padStart(2, '0'),
+        chapter: 'General',
+        description: 'Nueva partida',
+        unit: 'ud',
+        qty: 1,
+        unit_cost_net: 200,
+        cost_split: { material: 50, mano_obra: 150, subcontrata: 0, otros: 0 },
+        margin_pct: state.project.default_margin_pct || 25,
+        vat_rate: state.project.default_vat_rate ?? 0.10,
+      });
+      renderAll();
+    });
+
+    $('btnAddExtra').addEventListener('click', function () {
+      const nextNum = (state.change_orders || []).length + 1;
+      state.change_orders = state.change_orders || [];
+      state.change_orders.push({
+        change_id: 'EXT-' + String(nextNum).padStart(2, '0'),
+        item_id: state.budget_items[0] ? state.budget_items[0].item_id : '',
+        date: new Date().toISOString().slice(0, 10),
+        status: 'propuesto',
+        description: 'Modificación adicional en obra',
+        cost_net: 100,
+        price_net: 140,
+        vat_rate: state.project.default_vat_rate ?? 0.10,
+      });
+      renderAll();
+    });
+
+    $('btnAddCost').addEventListener('click', function () {
+      const nextNum = (state.actual_costs || []).length + 1;
+      state.actual_costs = state.actual_costs || [];
+      state.actual_costs.push({
+        cost_id: 'C-' + String(nextNum).padStart(3, '0'),
+        date: new Date().toISOString().slice(0, 10),
+        item_id: state.budget_items[0] ? state.budget_items[0].item_id : '',
+        cost_type: 'material',
+        supplier_or_worker: '',
+        description: 'Nuevo gasto real',
+        qty: 1,
+        unit: 'ud',
+        amount_net: 100,
+        vat_rate: 0.21,
+        deductible_pct: 1.0,
+      });
+      renderAll();
+    });
+
+    document.addEventListener('click', function (e) {
+      const delItem = e.target.getAttribute('data-del-item');
+      if (delItem !== null) {
+        state.budget_items.splice(Number(delItem), 1);
+        renderAll();
+        return;
+      }
+      const delExtra = e.target.getAttribute('data-del-extra');
+      if (delExtra !== null) {
+        state.change_orders.splice(Number(delExtra), 1);
+        renderAll();
+        return;
+      }
+      const delCost = e.target.getAttribute('data-del-cost');
+      if (delCost !== null) {
+        state.actual_costs.splice(Number(delCost), 1);
+        renderAll();
+        return;
+      }
+      const delTariff = e.target.getAttribute('data-del-tariff');
+      if (delTariff !== null) {
+        tariffs.splice(Number(delTariff), 1);
+        saveTariffs();
+        renderTariffsTable();
+        return;
+      }
+      const useTariff = e.target.getAttribute('data-use-tariff');
+      if (useTariff !== null) {
+        const t = tariffs[Number(useTariff)];
+        if (t) {
+          const nextNum = state.budget_items.length + 1;
+          state.budget_items.push({
+            item_id: 'P-' + String(nextNum).padStart(2, '0'),
+            chapter: t.chapter,
+            description: t.concept,
+            unit: t.unit || 'ud',
+            qty: 1,
+            unit_cost_net: tariffUnitCost(t),
+            cost_split: {
+              material: Number(t.material) || 0,
+              mano_obra: Number(t.mano_obra) || 0,
+              subcontrata: Number(t.subcontrata) || 0,
+              otros: Number(t.otros) || 0,
+            },
+            margin_pct: state.project.default_margin_pct || 25,
+            vat_rate: Number(t.vat_rate ?? 0.10),
+          });
+          renderAll();
+        }
+      }
+    });
+
+    $('btnApplyCatalogToBudget').addEventListener('click', applyCatalogToBudget);
+    $('btnAddTariff').addEventListener('click', function () {
+      tariffs.push({
+        tariff_id: 'TAR-' + String(tariffs.length + 1).padStart(2, '0'),
+        chapter: 'General',
+        concept: 'Nueva tarifa propia',
+        unit: 'ud',
+        material: 50,
+        mano_obra: 100,
+        subcontrata: 0,
+        otros: 0,
+        vat_rate: 0.10,
+      });
+      saveTariffs();
+      renderTariffsTable();
+    });
+    $('btnExportCsvTariffs').addEventListener('click', exportTariffsCsv);
+    $('btnResetTariffs').addEventListener('click', function () {
+      localStorage.removeItem(TARIFFS_STORAGE_KEY);
+      tariffs = clone(DEFAULT_TARIFFS);
+      saveTariffs();
+      renderTariffsTable();
+    });
+    $('inputImportCsvTariffs').addEventListener('change', function (e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function () {
+        const imported = parseCsvTariffs(String(reader.result || ''));
+        if (!imported.length) {
+          alert('No se encontraron tarifas válidas en el CSV.');
+          return;
+        }
+        tariffs = imported;
+        saveTariffs();
+        renderTariffsTable();
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    $('btnExportJson').addEventListener('click', function () {
+      saveState();
+      downloadFile((state.project.id || 'reforma') + '.ordentools-reforma.json', JSON.stringify(state, null, 2), 'application/json');
+    });
+
+    $('btnExportCsvBudget').addEventListener('click', exportBudgetCsv);
+    $('btnExportCsvCosts').addEventListener('click', exportCostsCsv);
+
+    $('inputImportJson').addEventListener('change', function (e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function () {
+        try {
+          const doc = JSON.parse(String(reader.result || ''));
+          if (doc.schema_version !== Bridge.SCHEMA_VERSION || !doc.project) {
+            alert('El archivo no cumple el esquema ' + Bridge.SCHEMA_VERSION);
+            return;
+          }
+          state = doc;
+          syncHeaderInputs();
+          renderAll();
+        } catch (err) {
+          alert('JSON inválido: ' + err.message);
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    $('inputImportCsvCosts').addEventListener('change', function (e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function () {
+        const imported = parseCsvCosts(String(reader.result || ''));
+        if (!imported.length) {
+          alert('No se encontraron filas válidas en el CSV.');
+          return;
+        }
+        state.actual_costs = (state.actual_costs || []).concat(imported);
+        renderAll();
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+  });
+})();
+</script>
+  <script>/**
+ * OrdenTools Reformas Flip vs. Alquiler — Pure Financial Engine
+ * Integrates with ordentools.reforma.v1 JSON exports without coupling to any ERP.
+ * Compatible with Browser (window.OrdenToolsFlipEngine) and Node.js (CommonJS).
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) {
+    module.exports = factory();
+  } else {
+    root.OrdenToolsFlipEngine = factory();
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  const REFORMA_SCHEMA = 'ordentools.reforma.v1';
+
+  // Escala base del ahorro IRPF España (ganancias patrimoniales persona física)
+  const IRPF_SAVINGS_BRACKETS = [
+    { upTo: 6000, rate: 0.19 },
+    { upTo: 50000, rate: 0.21 },
+    { upTo: 200000, rate: 0.23 },
+    { upTo: 300000, rate: 0.27 },
+    { upTo: Infinity, rate: 0.30 },
+  ];
+
+  // Perfiles orientativos de coste de reforma (editables)
+  const REFORM_PROFILES = {
+    promotor: { label: 'Ajustado / promotor', eurPerM2: 420, contingencyPct: 5 },
+    estandar: { label: 'Estándar', eurPerM2: 650, contingencyPct: 10 },
+    personalizado: { label: 'Personalizado', eurPerM2: null, contingencyPct: null },
+  };
+
+  // Tipos generales orientativos de ITP por Comunidad Autónoma (2ª mano, 100 % editables)
+  const CCAA_ITP_RATES = {
+    andalucia: { label: 'Andalucía (7 %)', rate: 7.0 },
+    aragon: { label: 'Aragón (8 %)', rate: 8.0 },
+    asturias: { label: 'Asturias (8 %)', rate: 8.0 },
+    baleares: { label: 'Islas Baleares (8 %)', rate: 8.0 },
+    canarias: { label: 'Canarias (6,5 %)', rate: 6.5 },
+    cantabria: { label: 'Cantabria (9 %)', rate: 9.0 },
+    castilla_la_mancha: { label: 'Castilla-La Mancha (9 %)', rate: 9.0 },
+    castilla_y_leon: { label: 'Castilla y León (8 %)', rate: 8.0 },
+    cataluna: { label: 'Cataluña (10 %)', rate: 10.0 },
+    comunidad_valenciana: { label: 'Comunitat Valenciana (10 %)', rate: 10.0 },
+    extremadura: { label: 'Extremadura (8 %)', rate: 8.0 },
+    galicia: { label: 'Galicia (8 %)', rate: 8.0 },
+    madrid: { label: 'Comunidad de Madrid (6 %)', rate: 6.0 },
+    murcia: { label: 'Región de Murcia (8 %)', rate: 8.0 },
+    navarra: { label: 'Navarra (6 %)', rate: 6.0 },
+    pais_vasco: { label: 'País Vasco (7 % general · 4 % viv. hab.)', rate: 7.0 },
+    la_rioja: { label: 'La Rioja (7 %)', rate: 7.0 },
+    ceuta_melilla: { label: 'Ceuta y Melilla (6 %)', rate: 6.0 },
+    obra_nueva: { label: 'Obra nueva (10 % IVA + ~1,2 % AJD)', rate: 11.2 },
+    personalizado: { label: 'Personalizado (editar %)', rate: null },
+  };
+
+  function getCcaaItpRate(ccaaKey) {
+    const entry = CCAA_ITP_RATES[ccaaKey];
+    return entry ? entry.rate : null;
+  }
+
+  function computeIrpfSavingsTax(baseEur) {
+    const safeBase = Math.max(0, safeNum(baseEur, 0));
+    let tax = 0;
+    let prev = 0;
+    for (let i = 0; i < IRPF_SAVINGS_BRACKETS.length; i++) {
+      const b = IRPF_SAVINGS_BRACKETS[i];
+      if (safeBase <= prev) break;
+      const slice = Math.min(safeBase, b.upTo) - prev;
+      tax += slice * b.rate;
+      prev = b.upTo;
+    }
+    return round2(tax);
+  }
+
+  function applyReformProfile(profileKey, sqm) {
+    const prof = REFORM_PROFILES[profileKey] || REFORM_PROFILES.personalizado;
+    if (prof.eurPerM2 === null) return null;
+    const safeSqm = Math.max(1, safeNum(sqm, 75));
+    return {
+      profile: profileKey,
+      reformBaseEur: round2(safeSqm * prof.eurPerM2),
+      reformContingencyPct: prof.contingencyPct,
+    };
+  }
+
+  function round2(n) {
+    return Math.round((Number(n) || 0) * 100) / 100;
+  }
+
+  function safeNum(n, fallback) {
+    const v = Number(n);
+    return Number.isFinite(v) ? v : (fallback || 0);
+  }
+
+  function computePriceNet(costNet, marginPct, pricingMode) {
+    const cost = Math.max(0, safeNum(costNet, 0));
+    const pct = Math.max(0, safeNum(marginPct, 0)) / 100;
+    if (pricingMode === 'markup') return round2(cost * (1 + pct));
+    return round2(cost / (1 - Math.min(0.95, pct)));
+  }
+
+  /**
+   * Parses an ordentools.reforma.v1 JSON document and extracts its reform cost
+   * (client price net + VAT, including approved change orders).
+   */
+  function parseReformJsonForFlip(doc) {
+    if (!doc || typeof doc !== 'object' || !doc.project || !Array.isArray(doc.budget_items)) {
+      throw new Error('JSON no válido: se esperaba esquema ' + REFORMA_SCHEMA);
+    }
+    const proj = doc.project;
+    const pricingMode = proj.pricing_mode === 'markup' ? 'markup' : 'margin';
+    const defaultMargin = safeNum(proj.default_margin_pct, 25);
+    const defaultVat = safeNum(proj.default_vat_rate, 0.10);
+
+    let netTotal = 0;
+    let vatTotal = 0;
+
+    doc.budget_items.forEach(function (item) {
+      const qty = Math.max(0, safeNum(item.qty, 0));
+      const split = item.cost_split || {};
+      const splitSum =
+        Math.max(0, safeNum(split.material, 0)) +
+        Math.max(0, safeNum(split.mano_obra, 0)) +
+        Math.max(0, safeNum(split.subcontrata, 0)) +
+        Math.max(0, safeNum(split.otros, 0));
+      const unitCost = splitSum > 0 ? splitSum : Math.max(0, safeNum(item.unit_cost_net, 0));
+      const costNet = round2(qty * unitCost);
+      const marginPct = item.margin_pct !== undefined && item.margin_pct !== null ? safeNum(item.margin_pct, defaultMargin) : defaultMargin;
+      const vatRate = item.vat_rate !== undefined && item.vat_rate !== null ? safeNum(item.vat_rate, defaultVat) : defaultVat;
+      const priceNet = computePriceNet(costNet, marginPct, pricingMode);
+      netTotal = round2(netTotal + priceNet);
+      vatTotal = round2(vatTotal + round2(priceNet * vatRate));
+    });
+
+    let approvedExtras = 0;
+    (doc.change_orders || []).forEach(function (ch) {
+      if (String(ch.status || '').toLowerCase() !== 'aprobado') return;
+      approvedExtras += 1;
+      const priceNet = Math.max(0, safeNum(ch.price_net, 0));
+      const vatRate = ch.vat_rate !== undefined && ch.vat_rate !== null ? safeNum(ch.vat_rate, defaultVat) : defaultVat;
+      netTotal = round2(netTotal + priceNet);
+      vatTotal = round2(vatTotal + round2(priceNet * vatRate));
+    });
+
+    const effectiveVatPct = netTotal > 0 ? round2((vatTotal / netTotal) * 100) : round2(defaultVat * 100);
+
+    return {
+      projectId: proj.id || '',
+      projectName: proj.name || 'Reforma importada',
+      itemsCount: doc.budget_items.length,
+      approvedExtrasCount: approvedExtras,
+      reformBaseEur: netTotal,
+      reformVatEur: vatTotal,
+      reformVatPct: effectiveVatPct,
+      reformGrossEur: round2(netTotal + vatTotal),
+    };
+  }
+
+  /**
+   * Tab 1: Total Acquisition + Reform + Holding cost calculation.
+   */
+  function computeAcquisitionAndReform(inp) {
+    const x = inp || {};
+    const purchasePrice = Math.max(0, safeNum(x.purchasePrice, 0));
+    const sqm = Math.max(1, safeNum(x.sqm, 75));
+    const purchaseTaxPct = Math.max(0, safeNum(x.purchaseTaxPct, 8));
+    const notaryEur = Math.max(0, safeNum(x.notaryEur, 900));
+    const registryEur = Math.max(0, safeNum(x.registryEur, 550));
+    const gestoriaEur = Math.max(0, safeNum(x.gestoriaEur, 450));
+    const brokerBuyEur = Math.max(0, safeNum(x.brokerBuyEur, 0));
+
+    const reformBaseEur = Math.max(0, safeNum(x.reformBaseEur, 0));
+    const reformContingencyPct = Math.max(0, safeNum(x.reformContingencyPct, 10));
+    const reformVatPct = Math.max(0, safeNum(x.reformVatPct, 10));
+
+    const holdingMonths = Math.max(0, safeNum(x.holdingMonths, 6));
+    const holdingMonthlyEur = Math.max(0, safeNum(x.holdingMonthlyEur, 180));
+
+    const purchaseTaxesEur = round2(purchasePrice * (purchaseTaxPct / 100));
+    const closingCostsEur = round2(notaryEur + registryEur + gestoriaEur + brokerBuyEur);
+    const acquisitionTotalEur = round2(purchasePrice + purchaseTaxesEur + closingCostsEur);
+
+    const reformContingencyEur = round2(reformBaseEur * (reformContingencyPct / 100));
+    const reformSubtotalNetEur = round2(reformBaseEur + reformContingencyEur);
+    const reformVatEur = round2(reformSubtotalNetEur * (reformVatPct / 100));
+    const reformTotalEur = round2(reformSubtotalNetEur + reformVatEur);
+
+    const holdingTotalEur = round2(holdingMonths * holdingMonthlyEur);
+    const totalAllInCostEur = round2(acquisitionTotalEur + reformTotalEur + holdingTotalEur);
+    const allInPerM2 = round2(totalAllInCostEur / sqm);
+
+    return {
+      purchasePrice: purchasePrice,
+      sqm: sqm,
+      purchaseTaxPct: purchaseTaxPct,
+      purchaseTaxesEur: purchaseTaxesEur,
+      closingCostsEur: closingCostsEur,
+      acquisitionTotalEur: acquisitionTotalEur,
+      reformBaseEur: reformBaseEur,
+      reformContingencyEur: reformContingencyEur,
+      reformSubtotalNetEur: reformSubtotalNetEur,
+      reformVatEur: reformVatEur,
+      reformTotalEur: reformTotalEur,
+      holdingMonths: holdingMonths,
+      holdingTotalEur: holdingTotalEur,
+      totalAllInCostEur: totalAllInCostEur,
+      allInPerM2: allInPerM2,
+    };
+  }
+
+  /**
+   * Tab 2: Flip vs. Rent comparison (Net ROI, Sale Margin, Gross/Net Yield, Break-even Exit).
+   */
+  function computeFlipVsRent(acq, sim) {
+    const s = sim || {};
+    const totalInvested = Math.max(0, safeNum(acq && acq.totalAllInCostEur, 0));
+    const holdingMonths = Math.max(1, safeNum(acq && acq.holdingMonths, 6));
+
+    // --- FLIP ---
+    const salePriceEur = Math.max(0, safeNum(s.salePriceEur, 0));
+    const saleAgencyPct = Math.max(0, safeNum(s.saleAgencyPct, 3));
+    const saleAgencyIncludesVat = s.saleAgencyIncludesVat !== false;
+    const effectiveAgencyRate = (saleAgencyPct / 100) * (saleAgencyIncludesVat ? 1.21 : 1);
+    const saleAgencyEur = round2(salePriceEur * effectiveAgencyRate);
+    const plusvaliaEur = Math.max(0, safeNum(s.plusvaliaEur, 1200));
+    const otherSaleCostsEur = Math.max(0, safeNum(s.otherSaleCostsEur, 600));
+    const rawRegime = String(s.taxRegime || 'persona_fisica').toLowerCase();
+    const taxRegime =
+      rawRegime === 'irpf_pf' || rawRegime === 'persona_fisica' ? 'persona_fisica' :
+      rawRegime === 'autonomo' ? 'autonomo' :
+      rawRegime === 'is_sl' || rawRegime === 'sociedad_sl' ? 'sociedad_sl' :
+      'custom';
+    const defaultPctByRegime = taxRegime === 'sociedad_sl' ? 25 : taxRegime === 'autonomo' ? 30 : 21;
+    const capitalGainsTaxPct = Math.max(0, Math.min(55, safeNum(s.capitalGainsTaxPct, defaultPctByRegime)));
+
+    const saleCostsTotalEur = round2(saleAgencyEur + plusvaliaEur + otherSaleCostsEur);
+    const grossProfitEur = round2(salePriceEur - totalInvested - saleCostsTotalEur);
+    const grossMarginPct = salePriceEur > 0 ? round2((grossProfitEur / salePriceEur) * 100) : 0;
+
+    // Desglose editable de gastos deducibles en la salida (mejoras/obras justificadas + gastos de venta/agencia/plusvalía)
+    const hasCustomImp = s.deductibleImprovementsEur !== undefined && s.deductibleImprovementsEur !== null && s.deductibleImprovementsEur !== '';
+    const hasCustomSaleDed = s.deductibleSaleCostsEur !== undefined && s.deductibleSaleCostsEur !== null && s.deductibleSaleCostsEur !== '';
+    const reformTotalRef = Math.max(0, safeNum(acq && acq.reformTotalEur, 0));
+    const acqTotalRef = Math.max(0, safeNum(acq && acq.acquisitionTotalEur, 0));
+    const holdingTotalRef = Math.max(0, safeNum(acq && acq.holdingTotalEur, 0));
+
+    const deductibleImprovementsEur = hasCustomImp ? Math.max(0, safeNum(s.deductibleImprovementsEur, 0)) : reformTotalRef;
+    const deductibleSaleCostsEur = hasCustomSaleDed ? Math.max(0, safeNum(s.deductibleSaleCostsEur, 0)) : saleCostsTotalEur;
+    const totalDeductibleExitEur = round2(deductibleImprovementsEur + deductibleSaleCostsEur);
+
+    // Base imponible ganancia patrimonial / rendimiento (override manual opcional)
+    const hasCustomBase = s.taxableGainOverrideEur !== undefined && s.taxableGainOverrideEur !== null && s.taxableGainOverrideEur !== '';
+    const computedTaxBase = Math.max(0, round2(salePriceEur - acqTotalRef - holdingTotalRef - deductibleImprovementsEur - deductibleSaleCostsEur));
+    const taxableGainBaseEur = hasCustomBase
+      ? Math.max(0, safeNum(s.taxableGainOverrideEur, 0))
+      : computedTaxBase;
+
+    let taxOnProfitEur = 0;
+    let effectiveTaxRatePct = 0;
+    let taxRegimeLabel = 'Ganancia patrimonial (tipo manual)';
+
+    if (taxRegime === 'persona_fisica') {
+      taxRegimeLabel = 'IRPF Persona Física (escala ahorro 19–30 %)';
+      taxOnProfitEur = computeIrpfSavingsTax(taxableGainBaseEur);
+      effectiveTaxRatePct = taxableGainBaseEur > 0 ? round2((taxOnProfitEur / taxableGainBaseEur) * 100) : 0;
+    } else if (taxRegime === 'autonomo') {
+      taxRegimeLabel = 'IRPF Autónomo (actividad económica · ' + capitalGainsTaxPct + ' %)';
+      taxOnProfitEur = taxableGainBaseEur > 0 ? round2(taxableGainBaseEur * (capitalGainsTaxPct / 100)) : 0;
+      effectiveTaxRatePct = taxableGainBaseEur > 0 ? capitalGainsTaxPct : 0;
+    } else if (taxRegime === 'sociedad_sl') {
+      taxRegimeLabel = 'Impuesto de Sociedades SL (' + capitalGainsTaxPct + ' %)';
+      taxOnProfitEur = taxableGainBaseEur > 0 ? round2(taxableGainBaseEur * (capitalGainsTaxPct / 100)) : 0;
+      effectiveTaxRatePct = taxableGainBaseEur > 0 ? capitalGainsTaxPct : 0;
+    } else {
+      taxRegimeLabel = 'Ganancia patrimonial (' + capitalGainsTaxPct + ' % editable)';
+      taxOnProfitEur = taxableGainBaseEur > 0 ? round2(taxableGainBaseEur * (capitalGainsTaxPct / 100)) : 0;
+      effectiveTaxRatePct = taxableGainBaseEur > 0 ? capitalGainsTaxPct : 0;
+    }
+
+    const netProfitEur = round2(grossProfitEur - taxOnProfitEur);
+    const roiNetPct = totalInvested > 0 ? round2((netProfitEur / totalInvested) * 100) : 0;
+    const annualizedRoiPct = round2(roiNetPct * (12 / holdingMonths));
+
+    // Break-even exit price: S - totalInvested - (S * effectiveAgencyRate + plusvalia + otherSaleCosts) = 0
+    const denom = Math.max(0.05, 1 - effectiveAgencyRate);
+    const breakEvenSalePriceEur = round2((totalInvested + plusvaliaEur + otherSaleCostsEur) / denom);
+    const safetyMarginEur = round2(salePriceEur - breakEvenSalePriceEur);
+    const safetyMarginPct = salePriceEur > 0 ? round2((safetyMarginEur / salePriceEur) * 100) : 0;
+
+    // --- ALQUILER (BUY & HOLD) ---
+    const monthlyRentEur = Math.max(0, safeNum(s.monthlyRentEur, 0));
+    const vacancyMonths = Math.max(0, Math.min(12, safeNum(s.vacancyMonths, 0.5)));
+    const annualExpensesEur = Math.max(0, safeNum(s.annualExpensesEur, 1400));
+    const managementPct = Math.max(0, Math.min(30, safeNum(s.managementPct, 0)));
+
+    const grossAnnualRentEur = round2(monthlyRentEur * 12);
+    const effectiveAnnualRentEur = round2(monthlyRentEur * Math.max(0, 12 - vacancyMonths));
+    const managementEur = round2(effectiveAnnualRentEur * (managementPct / 100));
+    const netAnnualRentEur = round2(effectiveAnnualRentEur - annualExpensesEur - managementEur);
+    const monthlyNetCashflowEur = round2(netAnnualRentEur / 12);
+
+    const grossYieldPct = totalInvested > 0 ? round2((grossAnnualRentEur / totalInvested) * 100) : 0;
+    const netYieldPct = totalInvested > 0 ? round2((netAnnualRentEur / totalInvested) * 100) : 0;
+    const paybackYears = netAnnualRentEur > 0 ? round2(totalInvested / netAnnualRentEur) : 0;
+
+    return {
+      flip: {
+        salePriceEur: salePriceEur,
+        saleAgencyEur: saleAgencyEur,
+        plusvaliaEur: plusvaliaEur,
+        otherSaleCostsEur: otherSaleCostsEur,
+        saleCostsTotalEur: saleCostsTotalEur,
+        grossProfitEur: grossProfitEur,
+        grossMarginPct: grossMarginPct,
+        taxRegime: taxRegime,
+        taxRegimeLabel: taxRegimeLabel,
+        deductibleImprovementsEur: deductibleImprovementsEur,
+        deductibleSaleCostsEur: deductibleSaleCostsEur,
+        totalDeductibleExitEur: totalDeductibleExitEur,
+        taxableGainBaseEur: taxableGainBaseEur,
+        effectiveTaxRatePct: effectiveTaxRatePct,
+        taxOnProfitEur: taxOnProfitEur,
+        netProfitEur: netProfitEur,
+        roiNetPct: roiNetPct,
+        annualizedRoiPct: annualizedRoiPct,
+        breakEvenSalePriceEur: breakEvenSalePriceEur,
+        safetyMarginEur: safetyMarginEur,
+        safetyMarginPct: safetyMarginPct,
+      },
+      rent: {
+        monthlyRentEur: monthlyRentEur,
+        grossAnnualRentEur: grossAnnualRentEur,
+        effectiveAnnualRentEur: effectiveAnnualRentEur,
+        annualExpensesEur: round2(annualExpensesEur + managementEur),
+        netAnnualRentEur: netAnnualRentEur,
+        monthlyNetCashflowEur: monthlyNetCashflowEur,
+        grossYieldPct: grossYieldPct,
+        netYieldPct: netYieldPct,
+        paybackYears: paybackYears,
+      },
+    };
+  }
+
+  return {
+    REFORMA_SCHEMA: REFORMA_SCHEMA,
+    REFORM_PROFILES: REFORM_PROFILES,
+    CCAA_ITP_RATES: CCAA_ITP_RATES,
+    round2: round2,
+    getCcaaItpRate: getCcaaItpRate,
+    computeIrpfSavingsTax: computeIrpfSavingsTax,
+    applyReformProfile: applyReformProfile,
+    parseReformJsonForFlip: parseReformJsonForFlip,
+    computeAcquisitionAndReform: computeAcquisitionAndReform,
+    computeFlipVsRent: computeFlipVsRent,
+  };
+});
+</script>
+  <script>(function () {
+  'use strict';
+
+  const STORAGE_KEY = 'ordentools_reformas_flip_v1';
+  const REFORMA_STORAGE_KEY = 'ordentools_reformas_v1';
+  const Engine = window.OrdenToolsFlipEngine;
+
+  const fmtEUR = (n) =>
+    new Intl.NumberFormat('es-ES', {
+      style: 'currency',
+      currency: 'EUR',
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    }).format(Number(n) || 0);
+
+  const fmtPct = (n) =>
+    new Intl.NumberFormat('es-ES', {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    }).format(Number(n) || 0) + ' %';
+
+  const $ = (id) => document.getElementById(id);
+
+  const DEFAULT_STATE = {
+    purchasePrice: 140000,
+    sqm: 75,
+    ccaa: 'murcia',
+    purchaseTaxPct: 8,
+    brokerBuyEur: 0,
+    notaryEur: 900,
+    registryEur: 550,
+    gestoriaEur: 450,
+    reformBaseEur: 36000,
+    reformVatPct: 10,
+    reformContingencyPct: 10,
+    reformProfile: 'personalizado',
+    holdingMonths: 6,
+    holdingMonthlyEur: 200,
+    salePriceEur: 255000,
+    saleAgencyPct: 3,
+    plusvaliaEur: 1200,
+    otherSaleCostsEur: 600,
+    taxRegime: 'persona_fisica',
+    capitalGainsTaxPct: 25,
+    deductibleImprovementsEur: '',
+    deductibleSaleCostsEur: '',
+    taxableGainOverrideEur: '',
+    monthlyRentEur: 1150,
+    vacancyMonths: 0.5,
+    annualExpensesEur: 1500,
+    managementPct: 0,
+    importedReformName: '',
+  };
+
+  const FIELD_IDS = [
+    'purchasePrice', 'sqm', 'purchaseTaxPct', 'brokerBuyEur', 'notaryEur', 'registryEur', 'gestoriaEur',
+    'reformBaseEur', 'reformVatPct', 'reformContingencyPct', 'holdingMonths', 'holdingMonthlyEur',
+    'salePriceEur', 'saleAgencyPct', 'plusvaliaEur', 'otherSaleCostsEur', 'capitalGainsTaxPct',
+    'monthlyRentEur', 'vacancyMonths', 'annualExpensesEur', 'managementPct',
+  ];
+
+  let state = loadState();
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) return Object.assign({}, DEFAULT_STATE, JSON.parse(raw));
+    } catch (e) {}
+    return Object.assign({}, DEFAULT_STATE);
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  }
+
+  function syncInputs() {
+    FIELD_IDS.forEach(function (id) {
+      const el = $(id);
+      if (el) el.value = state[id];
+    });
+    if ($('ccaaSelect')) $('ccaaSelect').value = state.ccaa || 'personalizado';
+    const reg = state.taxRegime === 'irpf_pf' ? 'persona_fisica' : state.taxRegime === 'is_sl' ? 'sociedad_sl' : (state.taxRegime || 'persona_fisica');
+    state.taxRegime = reg;
+    if ($('taxRegime')) $('taxRegime').value = reg;
+    if ($('deductibleImprovementsEur')) $('deductibleImprovementsEur').value = state.deductibleImprovementsEur ?? '';
+    if ($('deductibleSaleCostsEur')) $('deductibleSaleCostsEur').value = state.deductibleSaleCostsEur ?? '';
+    if ($('taxableGainOverrideEur')) $('taxableGainOverrideEur').value = state.taxableGainOverrideEur ?? '';
+    if ($('capitalGainsTaxPct')) $('capitalGainsTaxPct').disabled = reg === 'persona_fisica';
+    document.querySelectorAll('[data-profile]').forEach(function (b) {
+      b.classList.toggle('is-active', b.getAttribute('data-profile') === (state.reformProfile || 'personalizado'));
+    });
+    if (state.importedReformName) {
+      $('importStatus').textContent = 'Importado: ' + state.importedReformName;
+    }
+  }
+
+  function readInputs() {
+    FIELD_IDS.forEach(function (id) {
+      const el = $(id);
+      if (el) state[id] = Number(el.value) || 0;
+    });
+    if ($('taxRegime')) state.taxRegime = $('taxRegime').value;
+    if ($('deductibleImprovementsEur')) state.deductibleImprovementsEur = $('deductibleImprovementsEur').value.trim();
+    if ($('deductibleSaleCostsEur')) state.deductibleSaleCostsEur = $('deductibleSaleCostsEur').value.trim();
+    if ($('taxableGainOverrideEur')) state.taxableGainOverrideEur = $('taxableGainOverrideEur').value.trim();
+  }
+
+  function switchTab(tabId) {
+    document.querySelectorAll('.tab-btn').forEach(function (btn) {
+      const active = btn.getAttribute('data-tab') === tabId;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    document.querySelectorAll('.tab-pane').forEach(function (pane) {
+      pane.classList.toggle('is-active', pane.id === tabId);
+    });
+  }
+
+  function render() {
+    saveState();
+    const acq = Engine.computeAcquisitionAndReform(state);
+    const res = Engine.computeFlipVsRent(acq, state);
+
+    // Hero
+    $('heroSqmMeta').textContent = acq.sqm + ' m² · ' + acq.holdingMonths + ' meses';
+    $('heroAllIn').textContent = fmtEUR(acq.totalAllInCostEur);
+    $('heroPerM2').textContent = fmtEUR(acq.allInPerM2) + '/m² todo incluido';
+    $('heroFlipRoi').textContent = fmtPct(res.flip.roiNetPct) + ' (' + fmtEUR(res.flip.netProfitEur) + ')';
+    $('heroBreakEven').textContent = fmtEUR(res.flip.breakEvenSalePriceEur);
+    $('heroRentYield').textContent = fmtPct(res.rent.grossYieldPct) + ' / ' + fmtPct(res.rent.netYieldPct);
+
+    // Tab 1
+    $('outAllIn').textContent = fmtEUR(acq.totalAllInCostEur);
+    $('outPurchase').textContent = fmtEUR(acq.purchasePrice);
+    $('outTaxes').textContent = fmtEUR(acq.purchaseTaxesEur);
+    $('outClosing').textContent = fmtEUR(acq.closingCostsEur);
+    $('outReformNet').textContent = fmtEUR(acq.reformSubtotalNetEur);
+    $('outReformVat').textContent = fmtEUR(acq.reformVatEur);
+    $('outHolding').textContent = fmtEUR(acq.holdingTotalEur);
+    $('outPerM2').textContent = fmtEUR(acq.allInPerM2) + '/m²';
+
+    // Tab 2 - Flip
+    const flipBox = $('flipKpiBox');
+    flipBox.classList.toggle('is-warn', res.flip.netProfitEur <= 0);
+    flipBox.classList.toggle('is-primary', res.flip.netProfitEur > 0);
+
+    $('outFlipRoi').textContent = fmtPct(res.flip.roiNetPct);
+    $('outFlipNetProfit').textContent = fmtEUR(res.flip.netProfitEur);
+    $('outFlipGrossProfit').textContent = fmtEUR(res.flip.grossProfitEur);
+    $('outFlipDeductibles').textContent = fmtEUR(res.flip.totalDeductibleExitEur) + ' (' + fmtEUR(res.flip.deductibleImprovementsEur) + ' + ' + fmtEUR(res.flip.deductibleSaleCostsEur) + ')';
+    $('outFlipTaxBase').textContent = fmtEUR(res.flip.taxableGainBaseEur);
+    $('outFlipEffRate').textContent = fmtPct(res.flip.effectiveTaxRatePct);
+    $('outFlipTaxLabel').textContent = res.flip.taxRegimeLabel;
+    $('outFlipTaxAmt').textContent = fmtEUR(res.flip.taxOnProfitEur);
+    $('outFlipMargin').textContent = fmtPct(res.flip.grossMarginPct);
+    $('outFlipAnnRoi').textContent = fmtPct(res.flip.annualizedRoiPct);
+    $('outFlipSaleCosts').textContent = fmtEUR(res.flip.saleCostsTotalEur);
+    $('outBreakEven').textContent = fmtEUR(res.flip.breakEvenSalePriceEur);
+    $('outSafety').textContent = fmtEUR(res.flip.safetyMarginEur) + ' (' + fmtPct(res.flip.safetyMarginPct) + ')';
+
+    // Tab 2 - Rent
+    $('outRentNetYield').textContent = fmtPct(res.rent.netYieldPct);
+    $('outRentGrossYield').textContent = fmtPct(res.rent.grossYieldPct);
+    $('outRentGrossAnn').textContent = fmtEUR(res.rent.grossAnnualRentEur);
+    $('outRentExpAnn').textContent = fmtEUR(res.rent.annualExpensesEur);
+    $('outRentNetAnn').textContent = fmtEUR(res.rent.netAnnualRentEur);
+    $('outRentNetMo').textContent = fmtEUR(res.rent.monthlyNetCashflowEur) + '/mes';
+    $('outPayback').textContent = res.rent.paybackYears > 0 ? res.rent.paybackYears.toFixed(1) + ' años' : '—';
+  }
+
+  function applyImportedReform(doc) {
+    const parsed = Engine.parseReformJsonForFlip(doc);
+    state.reformBaseEur = parsed.reformBaseEur;
+    state.reformVatPct = parsed.reformVatPct;
+    state.reformProfile = 'personalizado';
+    state.importedReformName = parsed.projectName + ' (' + parsed.itemsCount + ' part., ' + fmtEUR(parsed.reformGrossEur) + ')';
+    syncInputs();
+    render();
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    syncInputs();
+    render();
+
+    FIELD_IDS.forEach(function (id) {
+      const el = $(id);
+      if (!el) return;
+      el.addEventListener('input', function () {
+        readInputs();
+        if (id === 'purchaseTaxPct') {
+          state.ccaa = 'personalizado';
+          if ($('ccaaSelect')) $('ccaaSelect').value = 'personalizado';
+        } else if (id === 'reformBaseEur' || id === 'reformContingencyPct') {
+          state.reformProfile = 'personalizado';
+          document.querySelectorAll('[data-profile]').forEach(function (b) {
+            b.classList.toggle('is-active', b.getAttribute('data-profile') === 'personalizado');
+          });
+        } else if (id === 'sqm' && state.reformProfile && state.reformProfile !== 'personalizado') {
+          const applied = Engine.applyReformProfile(state.reformProfile, state.sqm);
+          if (applied) {
+            state.reformBaseEur = applied.reformBaseEur;
+            $('reformBaseEur').value = state.reformBaseEur;
+          }
+        }
+        render();
+      });
+    });
+
+    if ($('ccaaSelect')) {
+      $('ccaaSelect').addEventListener('change', function () {
+        state.ccaa = $('ccaaSelect').value;
+        const rate = Engine.getCcaaItpRate(state.ccaa);
+        if (rate !== null) {
+          state.purchaseTaxPct = rate;
+          $('purchaseTaxPct').value = rate;
+        }
+        render();
+      });
+    }
+
+    $('taxRegime').addEventListener('change', function () {
+      state.taxRegime = $('taxRegime').value;
+      if (state.taxRegime === 'sociedad_sl') state.capitalGainsTaxPct = 25;
+      else if (state.taxRegime === 'autonomo') state.capitalGainsTaxPct = 30;
+      syncInputs();
+      render();
+    });
+
+    ['deductibleImprovementsEur', 'deductibleSaleCostsEur', 'taxableGainOverrideEur'].forEach(function (id) {
+      $(id).addEventListener('input', function () {
+        state[id] = $(id).value.trim();
+        render();
+      });
+    });
+
+    document.querySelectorAll('[data-profile]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const key = btn.getAttribute('data-profile') || 'personalizado';
+        state.reformProfile = key;
+        const applied = Engine.applyReformProfile(key, state.sqm);
+        if (applied) {
+          state.reformBaseEur = applied.reformBaseEur;
+          state.reformContingencyPct = applied.reformContingencyPct;
+        }
+        syncInputs();
+        render();
+      });
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        switchTab(btn.getAttribute('data-tab'));
+      });
+    });
+
+    $('btnGoTab2').addEventListener('click', function () {
+      switchTab('tab-flip');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    $('btnSyncLocal').addEventListener('click', function () {
+      try {
+        const raw = localStorage.getItem(REFORMA_STORAGE_KEY);
+        if (!raw) {
+          alert('No se encontró un presupuesto guardado en localStorage (' + REFORMA_STORAGE_KEY + '). Exporta el JSON desde Reformas e impórtalo aquí.');
+          return;
+        }
+        applyImportedReform(JSON.parse(raw));
+      } catch (err) {
+        alert('Error al leer localStorage: ' + err.message);
+      }
+    });
+
+    $('inputReformJson').addEventListener('change', function (e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function () {
+        try {
+          applyImportedReform(JSON.parse(String(reader.result || '')));
+        } catch (err) {
+          alert(err.message);
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    if ($('btnResetOp')) $('btnResetOp').addEventListener('click', function () {
+      localStorage.removeItem(STORAGE_KEY);
+      state = Object.assign({}, DEFAULT_STATE);
+      $('importStatus').textContent = 'Importa un archivo .json de presupuesto o sincroniza desde localStorage.';
+      syncInputs();
+      render();
+    });
+
+    if ($('btnExportOp')) $('btnExportOp').addEventListener('click', function () {
+      const acq = Engine.computeAcquisitionAndReform(state);
+      const res = Engine.computeFlipVsRent(acq, state);
+      const payload = {
+        schema_version: 'ordentools.reforma-flip.v1',
+        exported_at: new Date().toISOString(),
+        inputs: state,
+        acquisition: acq,
+        simulation: res,
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'ordentools-flip-vs-alquiler.json';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    });
+  });
+})();
+</script>
+  <script>
+    (function () {
+      var tabs = document.querySelectorAll('.suite-tab');
+      var panes = document.querySelectorAll('.suite-pane');
+      function activateSuite(id) {
+        tabs.forEach(function (t) {
+          var on = t.getAttribute('data-suite') === id;
+          t.classList.toggle('is-active', on);
+          t.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+        panes.forEach(function (p) { p.classList.toggle('is-active', p.id === id); });
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        if (id === 'suite-flip') {
+          var syncBtn = document.getElementById('btnSyncLocal');
+          if (syncBtn && localStorage.getItem('ordentools_reformas_v1')) syncBtn.click();
+        }
+      }
+      tabs.forEach(function (t) {
+        t.addEventListener('click', function () { activateSuite(t.getAttribute('data-suite')); });
+      });
+      if (location.hash === '#flip') activateSuite('suite-flip');
+    })();
+  </script>
+</body>
+</html>
