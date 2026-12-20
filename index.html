@@ -682,6 +682,29 @@
       .app-card { padding: 18px; }
       .status-pill { display: none; }
     }
+    .card-preview {
+      margin: 2px 0 0;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      overflow: hidden;
+      background: var(--bg);
+      aspect-ratio: 16 / 9;
+    }
+    .card-preview img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 <body>
@@ -757,6 +780,9 @@
               <h3 class="app-title">Redakto</h3>
               <span class="app-domain">redakto.ordentools.com</span>
             </div>
+            <figure class="card-preview">
+              <img src="/assets/previews/redakto-preview.webp" alt="Captura real de Redakto censurando datos sensibles en un PDF 100 % offline con detección Auto-PII" width="800" height="450" loading="lazy" decoding="async" />
+            </figure>
             <p class="app-desc" data-i18n="app1_desc">
               Permanent PDF &amp; image redaction 100% offline on your device: run locally as a PWA or open the standalone .html app without internet. True pixel-burn sanitization, metadata wipe, and 0-text verification.
             </p>
@@ -788,6 +814,9 @@
               <h3 class="app-title">BatchUA</h3>
               <span class="app-domain">batchua.ordentools.com</span>
             </div>
+            <figure class="card-preview">
+              <img src="/assets/previews/batchua-preview.webp" alt="Captura real del panel de auditoría masiva de BatchUA con puntuación 0-100 y triaje de accesibilidad PDF/UA" width="800" height="450" loading="lazy" decoding="async" />
+            </figure>
             <p class="app-desc" data-i18n="app2_desc">
               Bulk PDF accessibility triage for ADA Title II, WCAG 2.1 AA, and EU EAA. Audit entire folders locally with 0–100 Triage Scores and 1-click metadata Quick-Fix.
             </p>
@@ -824,6 +853,9 @@
               <h3 class="app-title">Autónomos 2027</h3>
               <span class="app-domain">autonomos.ordentools.com</span>
             </div>
+            <figure class="card-preview">
+              <img src="/assets/previews/autonomos-preview.webp" alt="Captura real del Dashboard Ejecutivo en Excel del Pack Autónomos España 2027 con IVA 303, IRPF 130 y RETA" width="800" height="450" loading="lazy" decoding="async" />
+            </figure>
             <p class="app-desc" data-i18n="app3_desc">
               Spanish self-employed tax simulator: income-based social security, IRPF, VAT, and net monthly take-home pay, with updated guides and a PRO Excel workbook.
             </p>
@@ -859,6 +891,9 @@
               <h3 class="app-title">PYME / SL 2027</h3>
               <span class="app-domain">pymes.ordentools.com</span>
             </div>
+            <figure class="card-preview">
+              <img src="/assets/previews/pymes-preview.webp" alt="Captura real del Dashboard Ejecutivo en Excel del Pack PYME / SL España 2027 con tesorería y Hucha Fiscal" width="800" height="450" loading="lazy" decoding="async" />
+            </figure>
             <p class="app-desc" data-i18n="app4_desc">
               Sole trader vs. Spanish SL (LLC) comparator: corporate tax for micro-SMEs, director salary optimization, and dividend breakdown.
             </p>
