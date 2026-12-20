@@ -58,6 +58,58 @@
       "sizeBytes": 502031,
       "altText": "Infografía comparativa Autónomo vs SL 2027 y enlace al hub gratuito OrdenTools",
       "keywords": "ordentools,autonomos 2027,pymes espana,herramientas gratis,excel fiscalidad"
+    },
+    {
+      "id": "pin-2027-01-02-autonomos-tramos-reta",
+      "publishAt": "2027-01-02T11:00:00Z",
+      "board": "Plantillas Excel Autónomos España 2027",
+      "boardId": "221450575366575536",
+      "title": "¿Subes de tramo RETA en 2027? Calcula tu cuota + MEI 1 % (303 y 130)",
+      "description": "No calcules tu cuota de autónomo a ojo en enero. Simula en 10 segundos los 15 tramos RETA 2027 con MEI 1 %, tu Modelo 303 (IVA), Modelo 130 (IRPF) y tu neto real 100 % en local en tu equipo, gratis, sin registro y sin suscripciones. Calculadora + Excel offline en autonomos.ordentools.com",
+      "link": "https://autonomos.ordentools.com/?utm_source=pinterest&utm_medium=rss&utm_campaign=lote-02-08ene-2027&utm_content=pin-2027-01-02-autonomos-tramos-reta",
+      "imageFile": "pin_08_autonomos_tramos_reta_2027_es.png",
+      "sizeBytes": 303187,
+      "altText": "Tabla de 15 tramos RETA 2027 con MEI 1 % y calculadora gratuita de autónomos en España",
+      "keywords": "autonomos 2027,tramos reta,cuota autonomos,modelo 303,modelo 130,hacienda,ordentools"
+    },
+    {
+      "id": "pin-2027-01-04-redakto-alquiler-dni",
+      "publishAt": "2027-01-04T11:00:00Z",
+      "board": "Plantillas Excel Autónomos España 2027",
+      "boardId": "221450575366575536",
+      "title": "Alquilar piso en 2027: censura tu DNI y nómina en PDF 100 % offline",
+      "description": "Pintar un cuadro negro en un PDF NO borra tu DNI ni tu nómina: el texto sigue copiable debajo. Con Redakto todo ocurre 100 % offline en tu equipo (PWA o app .html descargable): quema cada censura en píxeles a 250 DPI, borra metadatos y verifica 0 caracteres extraíbles. Gratis en redakto.ordentools.com/es/",
+      "link": "https://redakto.ordentools.com/es/?utm_source=pinterest&utm_medium=rss&utm_campaign=lote-02-08ene-2027&utm_content=pin-2027-01-04-redakto-alquiler-dni",
+      "imageFile": "pin_09_redakto_alquiler_dni_nomina_es.png",
+      "sizeBytes": 259778,
+      "altText": "Censura irreversible de DNI y nómina en PDF a 250 DPI con 0 texto oculto 100 % offline en Redakto",
+      "keywords": "privacidad,dni,nomina,alquiler seguro,censurar pdf,offline,ordentools"
+    },
+    {
+      "id": "pin-2027-01-06-pymes-umbral-sl",
+      "publishAt": "2027-01-06T11:00:00Z",
+      "board": "Plantillas Excel Autónomos España 2027",
+      "boardId": "221450575366575536",
+      "title": "¿Cuándo compensa pasar a SL en 2027? IS 17 % / 20 % vs IRPF + Hucha",
+      "description": "No decidas a ojo si seguir como autónomo o crear una Sociedad Limitada en 2027. Compara IRPF frente al Impuesto de Sociedades micropymes (17 % / 20 %), calcula tu Hucha Fiscal mensual (Modelos 303, 111, 115 y 202) y proyecta EBITDA y caja a 12 meses 100 % en local sin cuotas SaaS en pymes.ordentools.com",
+      "link": "https://pymes.ordentools.com/?utm_source=pinterest&utm_medium=rss&utm_campaign=lote-02-08ene-2027&utm_content=pin-2027-01-06-pymes-umbral-sl",
+      "imageFile": "pin_10_pymes_umbral_autonomo_sl_2027_es.png",
+      "sizeBytes": 416856,
+      "altText": "Simulador de umbral Autónomo vs Sociedad Limitada 2027 con Impuesto de Sociedades 17 % y 20 % y Hucha Fiscal",
+      "keywords": "sociedad limitada,autonomo vs sl,impuesto de sociedades 2027,pymes espana,hucha fiscal,ebitda,ordentools"
+    },
+    {
+      "id": "pin-2027-01-08-hub-checklist-enero",
+      "publishAt": "2027-01-08T11:00:00Z",
+      "board": "Plantillas Excel Autónomos España 2027",
+      "boardId": "221450575366575536",
+      "title": "Checklist fiscal enero 2027 (303, 130, 390, 190): 3 herramientas offline",
+      "description": "Empieza 2027 ahorrando cientos de euros en suscripciones SaaS: reúne Calculadora Autónomos 2027, Simulador PYME/SL y Redakto (PWA y app .html descargable para censurar DNI y nóminas) 100 % offline en tu equipo, gratis sin registro y con packs PRO de pago único en ordentools.com",
+      "link": "https://ordentools.com/?utm_source=pinterest&utm_medium=rss&utm_campaign=lote-02-08ene-2027&utm_content=pin-2027-01-08-hub-checklist-enero",
+      "imageFile": "pin_11_hub_checklist_enero_2027_es.png",
+      "sizeBytes": 433183,
+      "altText": "Checklist fiscal enero 2027 y 3 herramientas 100 % offline de OrdenTools para autónomos y pymes en España",
+      "keywords": "ordentools,cierre fiscal 2027,modelo 303,modelo 130,autonomos 2027,herramientas offline"
     }
   ]
 }
