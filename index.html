@@ -18,6 +18,87 @@
   <meta name="theme-color" content="#F4F5F7" />
   <meta name="p:domain_verify" content="bb13250a1eb38ccaf41148c33825d8a0" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://ordentools.com/#organization",
+        "name": "OrdenTools",
+        "url": "https://ordentools.com/",
+        "logo": "https://ordentools.com/ordentools-avatar-512.png",
+        "email": "hola@ordentools.com"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://ordentools.com/#website",
+        "url": "https://ordentools.com/",
+        "name": "OrdenTools",
+        "inLanguage": ["en", "es"],
+        "publisher": { "@id": "https://ordentools.com/#organization" }
+      },
+      {
+        "@type": "ItemList",
+        "name": "OrdenTools Local-First Web Tools",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "Redakto",
+              "applicationCategory": "SecurityApplication",
+              "operatingSystem": "Web, Windows, macOS, Linux, iOS, Android",
+              "url": "https://redakto.ordentools.com/",
+              "inLanguage": ["en", "es"],
+              "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "BatchUA",
+              "applicationCategory": "UtilitiesApplication",
+              "operatingSystem": "Web, Windows, macOS, Linux, ChromeOS",
+              "url": "https://batchua.ordentools.com/",
+              "inLanguage": ["en", "es", "de", "fr", "it", "nl"],
+              "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "Calculadora Autónomos España 2027",
+              "applicationCategory": "FinanceApplication",
+              "operatingSystem": "Web",
+              "url": "https://autonomos.ordentools.com/",
+              "inLanguage": "es-ES",
+              "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "Calculadora PYME / SL España 2027",
+              "applicationCategory": "FinanceApplication",
+              "operatingSystem": "Web",
+              "url": "https://pymes.ordentools.com/",
+              "inLanguage": "es-ES",
+              "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -658,7 +739,7 @@
       <main class="catalog-canvas">
         <div class="catalog-grid">
           <!-- Redakto -->
-          <a class="app-card card-lead" data-category="pdf" href="https://redakto.ordentools.com/">
+          <a class="app-card card-lead" data-category="pdf" href="https://redakto.ordentools.com/" data-href-en="https://redakto.ordentools.com/" data-href-es="https://redakto.ordentools.com/es/">
             <div class="card-top">
               <div class="app-icon-wrap tone-terracotta" aria-hidden="true">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -691,7 +772,7 @@
           </a>
 
           <!-- BatchUA -->
-          <a class="app-card card-compact" data-category="pdf" href="https://batchua.ordentools.com/">
+          <a class="app-card card-compact" data-category="pdf" href="https://batchua.ordentools.com/" data-href-en="https://batchua.ordentools.com/" data-href-es="https://batchua.ordentools.com/es/accesibilidad-pdf-lote-eaa/">
             <div class="card-top">
               <div class="app-icon-wrap tone-forest" aria-hidden="true">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
@@ -816,6 +897,10 @@
     <footer>
       <span data-i18n="footer_copy">&copy; 2026 ORDENTOOLS — INDEPENDENT SOFTWARE STUDIO</span>
       <span>
+        <a href="https://redakto.ordentools.com/es/">Redakto ES</a>
+        &middot;
+        <a href="https://batchua.ordentools.com/es/accesibilidad-pdf-lote-eaa/">BatchUA ES</a>
+        &middot;
         <span data-i18n="footer_support">Support:</span> <a href="mailto:support@ordentools.com">support@ordentools.com</a>
         &middot;
         <span data-i18n="footer_general">General:</span> <a href="mailto:hola@ordentools.com">hola@ordentools.com</a>
@@ -948,6 +1033,11 @@
           }
         }
 
+        var localizedLinks = document.querySelectorAll('[data-href-en][data-href-es]');
+        for (var l = 0; l < localizedLinks.length; l++) {
+          localizedLinks[l].setAttribute('href', lang === 'es' ? localizedLinks[l].getAttribute('data-href-es') : localizedLinks[l].getAttribute('data-href-en'));
+        }
+
         var btns = document.querySelectorAll('[data-set-lang]');
         for (var j = 0; j < btns.length; j++) {
           var isActive = btns[j].getAttribute('data-set-lang') === lang;
@@ -989,5 +1079,6 @@
       }
     })();
   </script>
+  <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "826170cd787f4069b55a8050f18182ec"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
