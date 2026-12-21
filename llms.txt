@@ -1,0 +1,42 @@
+# OrdenTools
+
+> Estudio independiente de herramientas web local-first (100 % en navegador / offline, sin cuentas ni subida de archivos) para privacidad PDF, accesibilidad documental PDF/UA y planificación fiscal en España (2026–2027).
+
+Contacto y soporte: hola@ordentools.com
+Web principal: https://ordentools.com/
+Actualizado: 2026-12-21
+
+## Productos y URLs canónicas
+
+### 1. Calculadora y Guías Autónomos España 2027
+Herramienta gratuita sin registro para calcular IVA (Modelo 303), IRPF (Modelo 130 con Regla del 70 %), cuota RETA 2027 (15 tramos, tipo 31,6 % con MEI 1,0 %) y sueldo neto real, más Pack PRO Excel + Google Sheets (24 € + IVA, pago único, garantía 14 días).
+- Simulador principal: https://autonomos.ordentools.com/
+- Guía Anual de Autónomos España 2027 (alta 036/RETA, Tarifa Plana 80 €, calendario 1T–4T, Hucha Fiscal): https://autonomos.ordentools.com/guia-anual-autonomos-2027.html
+- Tabla oficial de los 15 tramos RETA 2027 (31,6 % con MEI): https://autonomos.ordentools.com/tramos-cuota-autonomos-2027.html
+- IVA anual para autónomos (< 85.000 €) en España 2026–2027: https://autonomos.ordentools.com/iva-anual-autonomos-85000.html
+- Gastos de difícil justificación (5 % al 10 %, tope 2.000 €/3.000 € sujeto a BOE): https://autonomos.ordentools.com/gastos-dificil-justificacion-10.html
+- Sitemap: https://autonomos.ordentools.com/sitemap.xml
+
+### 2. Calculadora PYME / SL España 2027
+Simulador gratuito de tesorería mensual y Hucha Fiscal para Sociedades Limitadas en España (Modelos 303, 111, 115, 202, 200; Impuesto de Sociedades micropymes 2027 al 17 % primeros 50.000 € y 20 % exceso según Ley 7/2024) y comparador Autónomo vs. SL, más Pack PRO Excel + Google Sheets (39 € + IVA, pago único, garantía 14 días).
+- Simulador y comparador: https://pymes.ordentools.com/
+- Guía Autónomo vs. SL 2027 (punto orientativo 45.000–55.000 €): https://pymes.ordentools.com/autonomo-vs-sl-2027.html
+- Guía Impuesto de Sociedades Micropymes 2027 (17 % / 20 %): https://pymes.ordentools.com/impuesto-sociedades-micropymes-2027.html
+- Sitemap: https://pymes.ordentools.com/sitemap.xml
+
+### 3. Redakto — Censura y anonimización offline de PDF e imágenes (DNI, nóminas, contratos)
+App 100 % local en navegador (zero upload, pixel-burn irreversible, marca de agua y borrado de metadatos). Gratis para imágenes ilimitadas y PDFs hasta 3 páginas; Redakto PRO de por vida (15 € + IVA, pago único, incluye versión .html offline).
+- Home EN: https://redakto.ordentools.com/
+- Home ES: https://redakto.ordentools.com/es/
+- Proteger DNI online: https://redakto.ordentools.com/es/proteger-dni-online/
+- Censurar PDF sin subirlo a la nube: https://redakto.ordentools.com/es/censurar-pdf-sin-subir/
+- Anonimizar contratos RGPD: https://redakto.ordentools.com/es/anonimizar-contratos-rgpd/
+- Sitemap (20 URLs EN/ES): https://redakto.ordentools.com/sitemap.xml
+
+### 4. BatchUA — Auditoría de accesibilidad PDF en lote offline (ADA Title II & EU EAA)
+Auditoría local en lote (10 a 500+ PDFs) para ADA Title II (abril 2027), WCAG 2.1 AA, PDF/UA y EU EAA (UNE-EN 301 549, BFSG, RGAA) con puntuación 0–100 y 1-Click Metadata Quick-Fix. Gratis para triaje básico; PRO ($39 + IVA) y Agency ($99 + IVA, pago único).
+- Home EN: https://batchua.ordentools.com/
+- Home ES (EAA / UNE-EN 301 549): https://batchua.ordentools.com/es/accesibilidad-pdf-lote-eaa/
+- ADA Title II (April 2027): https://batchua.ordentools.com/ada-title-ii-pdf-checker/
+- Alternativa a PAC 2024 en lote y Mac: https://batchua.ordentools.com/pac-2024-bulk-alternative/
+- Sitemap (12 URLs EN/ES/DE/FR/IT/NL): https://batchua.ordentools.com/sitemap.xml
