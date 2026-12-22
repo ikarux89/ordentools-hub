@@ -60,6 +60,58 @@
       "keywords": "ordentools,autonomos 2027,pymes espana,herramientas gratis,excel fiscalidad"
     },
     {
+      "id": "pin-2026-12-24-redakto-nomina-iban",
+      "publishAt": "2026-12-24T11:00:00Z",
+      "board": "Plantillas Excel Autónomos España 2027",
+      "boardId": "221450575366575536",
+      "title": "Tachar un PDF con un cuadro negro NO borra tus datos: censura nómina e IBAN 100 % offline",
+      "description": "Problema: pintar un recuadro negro en un editor normal deja el texto copiable debajo (efecto «sándwich») y subir tu nómina, IBAN o DNI a webs gratis expone tus datos. Solución: Redakto funciona 100 % offline en tu equipo (PWA o app .html descargable sin internet), quema cada censura en píxeles a 250 DPI, borra metadatos y verifica 0 texto recuperable. Gratis sin registro en redakto.ordentools.com/es/",
+      "link": "https://redakto.ordentools.com/es/?utm_source=pinterest&utm_medium=rss&utm_campaign=lote-24-30dic&utm_content=pin-2026-12-24-redakto-nomina-iban",
+      "imageFile": "pin_04_redakto_nomina_iban_es.png",
+      "sizeBytes": 1837257,
+      "altText": "Comparativa problema y solución para censurar nómina, IBAN y DNI en PDF 100 % offline sin texto oculto con Redakto",
+      "keywords": "privacidad,pdf,nomina,iban,dni,censurar pdf,offline,ordentools"
+    },
+    {
+      "id": "pin-2026-12-26-autonomos-regla-70-irpf",
+      "publishAt": "2026-12-26T11:00:00Z",
+      "board": "Plantillas Excel Autónomos España 2027",
+      "boardId": "221450575366575536",
+      "title": "¿Cobras 3.000 € de autónomo en 2027? Cuánto es tuyo tras IVA 303, IRPF 130 y RETA (Regla del 70 %)",
+      "description": "Problema: cobrar una factura y gastar el saldo sin apartar impuestos acaba en susto trimestral (o pagando 30–50 €/mes en software). Solución: aplica la Regla del 70 % y calcula al instante tu reserva exacta de Modelo 303, Modelo 130 y los 15 tramos RETA 2027 con MEI 1 %, 100 % en local sin registro ni suscripciones. Calculadora gratis + Excel offline en autonomos.ordentools.com",
+      "link": "https://autonomos.ordentools.com/?utm_source=pinterest&utm_medium=rss&utm_campaign=lote-24-30dic&utm_content=pin-2026-12-26-autonomos-regla-70-irpf",
+      "imageFile": "pin_05_autonomos_regla_70_es.png",
+      "sizeBytes": 257427,
+      "altText": "Esquema problema y solución de la Regla del 70 % para autónomos en España 2027: IVA 303, IRPF 130 y tramos RETA",
+      "keywords": "autonomos 2027,modelo 130,modelo 303,cuota autonomos,tramos reta,excel fiscalidad,ordentools"
+    },
+    {
+      "id": "pin-2026-12-28-pymes-hucha-fiscal-sl",
+      "publishAt": "2026-12-28T11:00:00Z",
+      "board": "Plantillas Excel Autónomos España 2027",
+      "boardId": "221450575366575536",
+      "title": "Sustos de caja en tu SL en 2027: calcula tu Hucha Fiscal mensual (IS 17 % / 20 % y Autónomo vs SL)",
+      "description": "Problema: mezclar el dinero de caja con los impuestos de tu Sociedad Limitada (Modelos 303, 111, 115, 202 e IS 17 % / 20 %) vacía la tesorería cada trimestre. Solución: simula Autónomo vs SL, EBITDA y tu Hucha Fiscal mensual a 12 meses 100 % offline en tu equipo, gratis, sin registro y sin cuotas SaaS de 40–80 €/mes. Simulador + Excel SL en pymes.ordentools.com",
+      "link": "https://pymes.ordentools.com/?utm_source=pinterest&utm_medium=rss&utm_campaign=lote-24-30dic&utm_content=pin-2026-12-28-pymes-hucha-fiscal-sl",
+      "imageFile": "pin_06_pymes_hucha_fiscal_es.png",
+      "sizeBytes": 314180,
+      "altText": "Esquema problema y solución de Hucha Fiscal mensual, Autónomo vs SL, EBITDA e Impuesto de Sociedades 2027",
+      "keywords": "sociedad limitada,pymes espana,impuesto de sociedades 2027,hucha fiscal,ebitda,tesoreria,ordentools"
+    },
+    {
+      "id": "pin-2026-12-30-hub-cierre-fiscal-2027",
+      "publishAt": "2026-12-30T11:00:00Z",
+      "board": "Plantillas Excel Autónomos España 2027",
+      "boardId": "221450575366575536",
+      "title": "Deja de pagar ~500 €/año en suscripciones en 2027: 3 herramientas 100 % offline para autónomos y SL",
+      "description": "Problema: entre software fiscal, hojas de tesorería y editores PDF en la nube se van cientos de euros al año en cuotas y tus documentos pasan por servidores externos. Solución: centraliza 2027 con 3 herramientas 100 % offline en tu equipo —Calculadora Autónomos 2027, Simulador PYME/SL y Redakto (PWA + app .html descargable)— gratis sin registro y packs PRO de pago único en ordentools.com",
+      "link": "https://ordentools.com/?utm_source=pinterest&utm_medium=rss&utm_campaign=lote-24-30dic&utm_content=pin-2026-12-30-hub-cierre-fiscal-2027",
+      "imageFile": "pin_07_hub_pack_offline_2027_es.png",
+      "sizeBytes": 246954,
+      "altText": "Resumen problema y solución de las 3 herramientas 100 % offline de OrdenTools para autónomos y pymes en España 2027",
+      "keywords": "ordentools,autonomos 2027,pymes,herramientas offline,plantillas excel,privacidad pdf"
+    },
+    {
       "id": "pin-2027-01-02-autonomos-tramos-reta",
       "publishAt": "2027-01-02T11:00:00Z",
       "board": "Plantillas Excel Autónomos España 2027",
