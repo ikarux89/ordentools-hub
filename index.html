@@ -1107,6 +1107,26 @@
           }
         });
       }
+
+      // Propagate incoming UTM attribution from Hub to *.ordentools.com subdomains
+      try {
+        var inParams = new URLSearchParams(window.location.search);
+        var utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+        var hasUtm = utmKeys.some(function (k) { return !!inParams.get(k); });
+        if (hasUtm) {
+          var subLinks = document.querySelectorAll('a[href*=".ordentools.com"]');
+          for (var s = 0; s < subLinks.length; s++) {
+            var dest = new URL(subLinks[s].href, window.location.href);
+            for (var u = 0; u < utmKeys.length; u++) {
+              var val = inParams.get(utmKeys[u]);
+              if (val && !dest.searchParams.get(utmKeys[u])) {
+                dest.searchParams.set(utmKeys[u], val);
+              }
+            }
+            subLinks[s].href = dest.toString();
+          }
+        }
+      } catch (e) {}
     })();
   </script>
   <!-- Cloudflare Web Analytics --><script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "826170cd787f4069b55a8050f18182ec"}'></script><!-- End Cloudflare Web Analytics -->
