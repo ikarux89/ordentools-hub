@@ -15,6 +15,8 @@ Herramienta gratuita sin registro para calcular IVA (Modelo 303), IRPF (Modelo 1
 - Tabla oficial de los 15 tramos RETA 2027 (31,6 % con MEI): https://autonomos.ordentools.com/tramos-cuota-autonomos-2027.html
 - IVA anual para autónomos (< 85.000 €) en España 2026–2027: https://autonomos.ordentools.com/iva-anual-autonomos-85000.html
 - Gastos de difícil justificación (5 % al 10 %, tope 2.000 €/3.000 € sujeto a BOE): https://autonomos.ordentools.com/gastos-dificil-justificacion-10.html
+- Cuota Cero Autónomos por Comunidades Autónomas 2027: https://autonomos.ordentools.com/cuota-cero-autonomos-comunidades-2027.html
+- Tarifa Plana Autónomos 2027 (80 € + MEI 1 %, requisitos y ampliación): https://autonomos.ordentools.com/tarifa-plana-autonomos-2027.html
 - Sitemap: https://autonomos.ordentools.com/sitemap.xml
 
 ### 2. Calculadora PYME / SL España 2027
@@ -22,6 +24,8 @@ Simulador gratuito de tesorería mensual y Hucha Fiscal para Sociedades Limitada
 - Simulador y comparador: https://pymes.ordentools.com/
 - Guía Autónomo vs. SL 2027 (punto orientativo 45.000–55.000 €): https://pymes.ordentools.com/autonomo-vs-sl-2027.html
 - Guía Impuesto de Sociedades Micropymes 2027 (17 % / 20 %): https://pymes.ordentools.com/impuesto-sociedades-micropymes-2027.html
+- Sueldo Administrador SL 2027 (Nómina, Factura o Dividendos): https://pymes.ordentools.com/sueldo-administrador-sl-nomina-o-dividendos-2027.html
+- Calendario Fiscal SL y PYMEs España 2027 (Modelos 303, 111, 115, 202, 200): https://pymes.ordentools.com/calendario-fiscal-sl-pymes-2027.html
 - Sitemap: https://pymes.ordentools.com/sitemap.xml
 
 ### 3. Redakto — Censura y anonimización offline de PDF e imágenes (DNI, nóminas, contratos)
