@@ -4,7 +4,7 @@
 
 Contacto y soporte: hola@ordentools.com
 Web principal: https://ordentools.com/
-Actualizado: 2026-12-21
+Actualizado: 2026-12-25
 
 ## Productos y URLs canónicas
 
@@ -37,6 +37,8 @@ App 100 % local en navegador (zero upload, pixel-burn irreversible, marca de agu
 Auditoría local en lote (10 a 500+ PDFs) para ADA Title II (abril 2027), WCAG 2.1 AA, PDF/UA y EU EAA (UNE-EN 301 549, BFSG, RGAA) con puntuación 0–100 y 1-Click Metadata Quick-Fix. Gratis para triaje básico; PRO ($39 + IVA) y Agency ($99 + IVA, pago único).
 - Home EN: https://batchua.ordentools.com/
 - Home ES (EAA / UNE-EN 301 549): https://batchua.ordentools.com/es/accesibilidad-pdf-lote-eaa/
+- Benchmark real EAA/PDF-UA (5 PDFs / 21 págs. en 353 ms, EN): https://batchua.ordentools.com/en/eaa-pdf-benchmark/
+- Caso práctico real EAA/PDF-UA (5 PDFs / 21 págs. en 353 ms, ES): https://batchua.ordentools.com/es/caso-practico-eaa/
 - ADA Title II (April 2027): https://batchua.ordentools.com/ada-title-ii-pdf-checker/
 - Alternativa a PAC 2024 en lote y Mac: https://batchua.ordentools.com/pac-2024-bulk-alternative/
-- Sitemap (12 URLs EN/ES/DE/FR/IT/NL): https://batchua.ordentools.com/sitemap.xml
+- Sitemap (14 URLs EN/ES/DE/FR/IT/NL): https://batchua.ordentools.com/sitemap.xml
